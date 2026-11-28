@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마지오 MARGIO</title>
+<meta name="description" content="수출의 다음 수, 마지오. 관세 영향부터 가격 협상까지 수출 의사결정을 돕는 AI">
+<link rel="icon" href="assets/margio_icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#classify" aria-label="마지오 처음으로">
+      <img src="assets/margio_symbol.png" alt="" width="40" height="29">
+      <span class="word">margio</span>
+      <span class="tagline">수출의 다음 수, 마지오</span>
+    </a>
+    <nav class="tabs" id="nav" aria-label="화면">
+      <a href="#classify">품목 분류</a>
+      <a href="#analysis">관세 분석</a>
+      <a href="#negotiate">가격 협상</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<p class="sample">예시 회사 (가상) 한빛정밀금형 · 숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요.</p>
+
+<!-- 1. 품목 분류 -->
+<section id="classify">
+  <h1>품목 분류</h1>
+  <p class="lead">품목을 고르면 미국 HTS 후보와 판단 근거가 나와요. AI 추천은 사용자가 확인해야 계산에 확정돼요.</p>
+  <div class="split">
+    <aside class="panel list-panel">
+      <div class="panel-head"><h2>품목 목록</h2><span class="muted" id="listCount"></span></div>
+      <ul class="item-list" id="itemList"></ul>
+      <details class="add" id="addBox">
+        <summary>+ 품목 추가</summary>
+        <form id="addForm" class="form">
+          <label>품목명<input name="name" required placeholder="예: 냉장고 도어 사출금형"></label>
+          <label>제품 설명<textarea name="desc" required placeholder="무엇을 만드는 금형인지, 재질, 방식"></textarea></label>
+          <div class="two">
+            <label>한국 HS<select name="kr"><option value="">모름</option><option>8480.71-0000</option><option>8480.79-0000</option><option>8480.41-0000</option><option>8480.49-0000</option><option>8480.20-0000</option></select></label>
+            <label>금속 무게 비율 (%)<input name="metal" type="number" min="0" max="100" value="90"></label>
+            <label>단가 (USD)<input name="price" type="number" min="0" step="100" value="50000"></label>
+            <label>원가 (USD)<input name="cost" type="number" min="0" step="100" value="38000"></label>
+            <label>연간 수량<input name="qty" type="number" min="1" value="1"></label>
+            <label>바이어<input name="buyer" value="신규 바이어"></label>
+          </div>
+          <button type="submit" class="btn">AI로 분류하고 추가</button>
+        </form>
+      </details>
+    </aside>
+    <div class="panel detail" id="detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 2. 관세 분석 -->
+<section id="analysis" hidden>
+  <h1>관세 분석</h1>
+  <p class="lead">2028년 1월 1일 세율이 바뀌면 품목별로 관세와 이익이 어떻게 달라지는지 봐요. 품목을 누르면 계산 근거가 펼쳐져요.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="panel">
+    <div class="panel-head"><h2>품목별 비교</h2><span class="muted">연간 기준 · 회사가 관세를 전부 낼 때</span></div>
+    <div class="scroll"><table class="tbl" id="anaTbl"></table></div>
+  </div>
+  <details class="panel assume">
+    <summary>세율 가정 바꾸기</summary>
+    <div class="scroll"><table class="tbl" id="rateTbl"></table></div>
+    <p class="muted">부속서 III는 한국 합산 최대 15%(2027년까지) → 2028년 1월 1일부터 25%로 가정했어요.</p>
+    <button class="btn ghost" id="reset" type="button">예시 데이터로 되돌리기</button>
+  </details>
+</section>
+
+<!-- 3. 가격 협상 -->
+<section id="negotiate" hidden>
+  <h1>가격 협상</h1>
+  <p class="lead">바이어와 부담 기준을 고르고 비율을 바꾸면 2028년 이익이 바로 다시 계산돼요.</p>
+  <div class="split neg">
+    <div class="panel form">
+      <label>바이어<select id="buyer"></select></label>
+      <fieldset class="seg">
+        <legend>부담 기준</legend>
+        <label><input type="radio" name="basis" value="inc" checked> 늘어난 관세만 나누기</label>
+        <label><input type="radio" name="basis" value="all"> 관세 전체 나누기</label>
+      </fieldset>
+      <label>바이어 부담 비율 <b id="ratioV"></b><input id="ratio" type="range" min="0" max="100" step="5" value="50"></label>
+      <p class="muted" id="basisNote"></p>
+    </div>
+    <div class="panel" id="negOut" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>이 바이어 품목</h2></div>
+    <div class="scroll"><table class="tbl" id="negTbl"></table></div>
+  </div>
+  <div class="panel draft">
+    <div class="panel-head"><h2>협상 메일 초안</h2><span class="muted" id="draftInfo">위 계산 결과로 영어 메일을 써요</span></div>
+    <div class="row">
+      <label class="inline">말투<select id="tone"><option>정중하고 협조적으로</option><option>단호하지만 예의 있게</option></select></label>
+      <button class="btn" id="btnDraft" type="button">AI로 초안 쓰기</button>
+      <span class="muted" id="draftState"></span>
+    </div>
+    <label>제목<input id="dSubj" placeholder="초안을 만들면 여기에 나와요"></label>
+    <label>본문<textarea id="dBody" rows="12"></textarea></label>
+    <div class="row"><button class="btn ghost" id="copy" type="button">복사하기</button><span class="muted" id="copyState"></span></div>
+  </div>
+</section>
+<p class="foot muted">마지오는 판단을 돕는 도구예요. 실제 신고 코드와 세율은 관세사와 공식 고시로 확인하세요.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

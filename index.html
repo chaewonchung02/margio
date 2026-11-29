@@ -31,6 +31,33 @@
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3z" fill="currentColor" opacity=".3"/><path d="M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="currentColor"/><circle cx="8.5" cy="11" r="1.3" fill="#fff"/><circle cx="12" cy="11" r="1.3" fill="#fff"/><circle cx="15.5" cy="11" r="1.3" fill="#fff"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><text x="2" y="18" font-size="15" font-weight="800" fill="currentColor" font-family="sans-serif">가</text><text x="14" y="18" font-size="9" font-weight="800" fill="currentColor" opacity=".5" font-family="sans-serif">+</text></symbol>
+  <!-- 마지오 매니저 (오리지널 마스코트: 가격표 + 헤드셋) -->
+  <linearGradient id="mgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E8BFF"/><stop offset=".55" stop-color="#3A5CFF"/><stop offset="1" stop-color="#2140D9"/></linearGradient>
+  <radialGradient id="mgShine" cx=".3" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mgSet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4570"/><stop offset="1" stop-color="#151C3A"/></linearGradient>
+  <symbol id="mascot" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="110" rx="30" ry="5" fill="#1B2A6B" opacity=".14"/>
+    <g transform="rotate(-8 60 64)">
+      <rect x="22" y="24" width="76" height="80" rx="28" fill="url(#mgBody)"/>
+      <rect x="22" y="24" width="76" height="80" rx="28" fill="url(#mgShine)"/>
+      <circle cx="42" cy="42" r="6.5" fill="#fff"/><circle cx="42" cy="42" r="6.5" fill="none" stroke="#1D3AC9" stroke-opacity=".25" stroke-width="2"/>
+      <ellipse cx="50" cy="66" rx="4.4" ry="5.6" fill="#0F173A"/><ellipse cx="74" cy="66" rx="4.4" ry="5.6" fill="#0F173A"/>
+      <circle cx="51.6" cy="64" r="1.5" fill="#fff"/><circle cx="75.6" cy="64" r="1.5" fill="#fff"/>
+      <ellipse cx="42" cy="78" rx="6" ry="3.6" fill="#FF9FB2" opacity=".55"/><ellipse cx="82" cy="78" rx="6" ry="3.6" fill="#FF9FB2" opacity=".55"/>
+      <path d="M54 79q8 7 16 0" fill="none" stroke="#0F173A" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+    <path d="M20 66C18 26 102 22 100 64" fill="none" stroke="url(#mgSet)" stroke-width="6" stroke-linecap="round"/>
+    <rect x="11" y="56" width="15" height="24" rx="7" fill="url(#mgSet)"/><rect x="94" y="54" width="15" height="24" rx="7" fill="url(#mgSet)"/>
+    <rect x="14" y="60" width="4" height="10" rx="2" fill="#fff" opacity=".25"/>
+    <path d="M101 76c0 12-8 18-20 19" fill="none" stroke="url(#mgSet)" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="79" cy="95" r="5" fill="#2BE388"/><circle cx="77.5" cy="93.5" r="1.6" fill="#fff" opacity=".7"/>
+  </symbol>
 </svg>
 
 <header class="top">
@@ -45,6 +72,10 @@
       <a href="#analysis"><i class="step-n">2</i>관세 분석</a>
       <a href="#negotiate"><i class="step-n">3</i>가격 협상</a>
     </nav>
+    <div class="acts">
+      <button type="button" class="icon-btn" id="bigBtn" aria-pressed="false" title="글씨 크게"><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg><span>큰 글씨</span></button>
+      <button type="button" class="icon-btn" id="bellBtn" aria-label="알림"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><b class="dot" id="bellN"></b></button>
+    </div>
   </div>
 </header>
 
@@ -55,6 +86,7 @@
 <!-- 1. 품목 분류 -->
 <section id="classify">
   <div class="sec-head"><div><h1>품목 분류</h1><p class="lead">품목을 고르면 미국 HTS 후보와 판단 근거가 나와요. AI 추천은 확인해야 계산에 확정돼요.</p></div></div>
+  <div class="hero-card" id="heroC"></div>
   <div class="split">
     <aside class="panel list-panel">
       <div class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="품목, 코드, 바이어 검색" aria-label="품목 검색"></div>
@@ -84,8 +116,10 @@
 <!-- 2. 관세 분석 -->
 <section id="analysis" hidden>
   <div class="sec-head"><div><h1>관세 분석</h1><p class="lead">2028년 1월 1일 세율이 바뀌면 품목별로 관세와 이익이 어떻게 달라지는지 봐요.</p></div><span class="dday" id="dday"></span></div>
+  <div class="hero-card" id="heroA"></div>
   <div class="kpis" id="kpis"></div>
   <div class="insights" id="insights"></div>
+  <div class="two-col"><div class="panel rank" id="topInc"></div><div class="panel rank" id="topBuyer"></div></div>
   <div class="panel">
     <div class="panel-head"><h2>품목별 비교</h2>
       <div class="chips" id="sorts" aria-label="정렬"></div>
@@ -143,6 +177,37 @@
 </main>
 
 <div class="bottom-cta" id="bottomCta" hidden><button class="btn wide" id="ctaBtn" type="button"></button></div>
+<button type="button" class="fab" id="fab" aria-label="마지오 매니저에게 물어보기"><svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg><span>궁금한 건 물어보세요</span></button>
+
+<aside class="chat" id="chat" hidden aria-label="마지오 매니저 상담">
+  <div class="chat-head">
+    <svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg>
+    <div><b>마지오 매니저</b><small id="chatMode">관세·협상 상담 · 쉽게 설명해드려요</small></div>
+    <button type="button" class="icon-btn" id="chatClose" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="chips chat-quick" id="chatQuick"></div>
+  <form class="chat-input" id="chatForm">
+    <button type="button" class="icon-btn mic" id="micBtn" aria-label="말로 물어보기" hidden><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+    <input id="chatIn" placeholder="예: 우리 회사 관세 얼마나 올라요?" aria-label="질문" autocomplete="off">
+    <button type="submit" class="icon-btn send" aria-label="보내기"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
+  </form>
+</aside>
+
+<aside class="drawer" id="drawer" hidden aria-label="알림">
+  <div class="chat-head"><svg class="ic blue" aria-hidden="true"><use href="#i-bell"/></svg><div><b>알림</b><small>마지오가 계속 챙겨드려요</small></div>
+    <button type="button" class="icon-btn" id="drawerClose" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <ul class="noti" id="notiList"></ul>
+  <div class="noti-set">
+    <h3>알림 받기</h3>
+    <label class="sw"><input type="checkbox" data-n="rate"><span><b>세율·부속서가 바뀌면</b><small>미국 고시가 바뀌는 날 바로 알려드려요</small></span></label>
+    <label class="sw"><input type="checkbox" data-n="dday"><span><b>인상일 미리 알림</b><small>2028.1.1 기준 D-90, D-30, D-7</small></span></label>
+    <label class="sw"><input type="checkbox" data-n="weekly"><span><b>매주 월요일 요약</b><small>관세·이익 변화와 할 일 한 장</small></span></label>
+    <label>받는 곳<select id="nCh"><option>카카오 알림톡</option><option>문자</option><option>이메일</option></select></label>
+    <p class="muted">지금은 프로토타입이라 실제로 보내지는 않아요. 출시하면 이 설정대로 보내드려요.</p>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
 <script src="app.js"></script>
 </body>

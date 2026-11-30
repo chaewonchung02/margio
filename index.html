@@ -34,6 +34,9 @@
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1.5" fill="currentColor"/><rect x="4.5" y="13" width="15" height="8" rx="1.5" fill="currentColor" opacity=".3"/><rect x="11" y="8" width="2" height="13" fill="currentColor"/><path d="M12 8C10 4 6 4 6.5 6.5 7 8 12 8 12 8zM12 8c2-4 6-4 5.5-1.5C17 8 12 8 12 8z" fill="currentColor" opacity=".6"/></symbol>
   <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor" opacity=".3"/><path d="M3 9h18M3 15h18M9 3v18" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="16" rx="2.5" fill="currentColor" opacity=".3"/><path d="M18 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-4 0V8z" fill="currentColor" opacity=".6"/><rect x="6" y="7" width="9" height="4" rx="1" fill="currentColor"/><rect x="6" y="13" width="9" height="1.8" rx=".9" fill="currentColor"/><rect x="6" y="16" width="6" height="1.8" rx=".9" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3z" fill="currentColor" opacity=".3"/><path d="M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="currentColor"/><circle cx="8.5" cy="11" r="1.3" fill="#fff"/><circle cx="12" cy="11" r="1.3" fill="#fff"/><circle cx="15.5" cy="11" r="1.3" fill="#fff"/></symbol>
@@ -75,6 +78,7 @@
       <a href="#classify"><i class="step-n">1</i>품목 분류</a>
       <a href="#analysis"><i class="step-n">2</i>관세 분석</a>
       <a href="#negotiate"><i class="step-n">3</i>가격 협상</a>
+      <a href="#news" class="tab-news"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>일정·뉴스</a>
     </nav>
     <div class="acts">
       <div class="cur" role="group" aria-label="금액 단위"><button type="button" data-cur="usd" aria-pressed="true">$</button><button type="button" data-cur="krw" aria-pressed="false">원</button></div>
@@ -184,6 +188,28 @@
       <label>본문<textarea id="dBody" rows="12"></textarea></label>
       <button class="btn ghost" id="copy" type="button">복사하기</button>
     </div>
+  </div>
+</section>
+<!-- 4. 일정·뉴스 -->
+<section id="news" hidden>
+  <div class="sec-head"><div><h1>일정·뉴스</h1><p class="lead">관세 바뀌는 날, 지원사업 마감일, 우리 회사 할 일을 한 달력에 모았어요. 관세 뉴스도 사장님 회사 기준으로 풀어드려요.</p></div><span class="dday" id="dday2"></span></div>
+  <div class="cal-wrap">
+    <div class="panel cal">
+      <div class="cal-head"><button type="button" class="icon-btn" id="calPrev" aria-label="이전 달"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button><h2 id="calTitle"></h2><button type="button" class="icon-btn" id="calNext" aria-label="다음 달"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button><button type="button" class="link" id="calToday">오늘</button></div>
+      <div class="cal-grid" id="calGrid" role="grid"></div>
+      <div class="legend"><span><i style="background:#315CFF"></i>관세</span><span><i style="background:#1FA971"></i>지원사업</span><span><i style="background:#7A5AF8"></i>우리 할 일</span><span><i style="background:#F59E0B"></i>내 일정</span></div>
+      <details class="add" id="evBox"><summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>내 일정 추가</summary>
+        <form id="evForm" class="form two"><label>날짜<input type="date" name="d" required></label><label>내용<input name="t" required placeholder="예: A사 단가 미팅"></label><button type="submit" class="btn">추가</button></form></details>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2 id="evTitle">다가오는 일정</h2><div class="row" style="margin:0"><button type="button" class="link" id="evAll" hidden>전체 보기</button><button type="button" class="btn ghost" id="icsBtn">캘린더 파일 받기</button></div></div>
+      <ul class="evlist" id="evList"></ul>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2><svg class="ic blue" aria-hidden="true"><use href="#i-news"/></svg>관세 뉴스 클리핑</h2><div class="chips" id="newsF"></div></div>
+    <p class="muted hint">11월 30일 기준 · 마지오가 고른 관세 뉴스예요. 정식 서비스에서는 매일 자동으로 모아서 알려드려요.</p>
+    <div class="news" id="newsList"></div>
   </div>
 </section>
 <p class="foot muted">마지오는 판단을 돕는 도구예요. 실제 신고 코드와 세율은 관세사와 공식 고시로 확인하세요.</p>

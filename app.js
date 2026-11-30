@@ -28,7 +28,9 @@ const SAMPLE = [
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const usd = (n) => (n < 0 ? "-" : "") + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
+const usdx = (n) => (n < 0 ? "-" : "") + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
+const krw = (n) => { const v = Math.round(Math.abs(n) * (S.fx || 1350)), sg = n < 0 ? "-" : ""; if (v >= 1e8) { const e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return `${sg}${e}억${m ? " " + m.toLocaleString() + "만" : ""}원`; } if (v >= 1e4) return `${sg}${Math.round(v / 1e4).toLocaleString()}만원`; return `${sg}${v.toLocaleString()}원`; };
+const usd = (n) => (typeof S !== "undefined" && S.cur === "krw") ? krw(n) : usdx(n);
 const pct = (n) => { const v = n * 100; return (Math.abs(v % 1) > 0.05 ? v.toFixed(1) : Math.round(v)) + "%"; };
 const money = (n) => `<span class="${n < 0 ? "neg-v" : ""}">${usd(n)}</span>`;
 const ic = (name, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -58,7 +60,7 @@ const fresh = () => ({
     return { id: "s" + i, name, desc, kr, hts, aiHts: hts, metal, price, cost, buyer, qty, status, conf: status === "ok" ? .9 : r.confidence, reason: r.reason, ask: r.ask, by: "rule" };
   }),
   rates: JSON.parse(JSON.stringify(RATES0)),
-  sel: "s2", open: {}, buyer: "B사 (가전)", basis: "inc", ratio: 50, filter: "all", q: "", sort: "inc", lossOnly: false, mailed: {}, notify: { rate: true, dday: true, weekly: false, ch: "카카오 알림톡" }, big: false
+  sel: "s2", open: {}, buyer: "B사 (가전)", basis: "inc", ratio: 50, filter: "all", q: "", sort: "inc", lossOnly: false, mailed: {}, notify: { rate: true, dday: true, weekly: false, voucher: false, ch: "카카오 알림톡" }, big: false, cur: "usd", fx: 1350
 });
 let S = fresh();
 try { const v = JSON.parse(localStorage.getItem("margio-v3") || "null"); if (v && Array.isArray(v.items)) S = { ...S, ...v }; } catch (e) { }
@@ -203,8 +205,7 @@ $("detail").addEventListener("click", async (e) => {
 $("detail").addEventListener("change", (e) => {
   const k = e.target.dataset.f; if (!k) return;
   const it = S.items.find((x) => x.id === S.sel); const v = +e.target.value || 0;
-  it[k] = k === "metal" ? v / 100 : v; save(); applyBig(); renderAll();
-try { if (!sessionStorage.getItem("margio-hello")) { sessionStorage.setItem("margio-hello", "1"); const n = notis().filter((x) => x.act).length; setTimeout(() => toast(`새 알림이 ${n}개 있어요`, "보기", () => { renderNoti(); openPanel("drawer"); }), 900); } } catch (e) { }
+  it[k] = k === "metal" ? v / 100 : v; save(); renderAll();
 });
 $("addForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -251,7 +252,7 @@ function renderAnalysis() {
   const maxInc = Math.max(1, ...rows.map((x) => x.r.inc));
   const list = rows.filter((x) => !S.lossOnly || x.r.pFut < 0);
   list.sort(S.sort === "inc" ? (a, b) => b.r.inc - a.r.inc : S.sort === "profit" ? (a, b) => a.r.pFut - b.r.pFut : (a, b) => a.it.name.localeCompare(b.it.name, "ko"));
-  const head = `<thead><tr><th>품목</th><th>미국 HTS</th><th>분류</th><th>트랙</th><th class="n">지금 관세</th><th class="n">2028 관세</th><th class="n">증가</th><th class="n">지금 이익</th><th class="n">2028 이익</th></tr></thead>`;
+  const head = `<thead><tr><th>품목</th><th>미국 HTS</th><th>분류</th><th><button type="button" class="term" data-term="track">트랙</button></th><th class="n">지금 관세</th><th class="n">2028 관세</th><th class="n">증가</th><th class="n">지금 이익</th><th class="n">2028 이익</th></tr></thead>`;
   const body = list.map(({ it, r }) => {
     const open = !!S.open[it.id];
     const main = `<tr class="${open ? "open" : ""}"><td><button type="button" class="rowbtn" data-open="${esc(it.id)}" aria-expanded="${open}">${ic("next", "chev")}${tile(it)}${esc(it.name)}</button></td>
@@ -342,7 +343,7 @@ function template(f) {
   const share = f.basis === "inc" ? `${f.ratio}% of the added duty` : `${f.ratio}% of the total duty`;
   return {
     subject: "Proposal on the 2028 Section 232 tariff change",
-    body: `Dear ${f.buyer} team,\n\nThank you for your continued partnership.\n\nUnder the current U.S. Section 232 rules, the molds we supply are expected to move from a combined maximum of 15% to 25% from January 1, 2028. For this year's volumes, the added duty would be about ${usd(f.inc)} per year.\n\nTo keep our pricing stable and our partnership sustainable, we would like to propose sharing ${share}. This would mean about ${usd(f.extra)} per year, or an average unit price adjustment of ${pct(f.rev ? f.extra / f.rev : 0)}, from January 2028.\n\nWe would be glad to walk you through the numbers in a short call. Please let us know a time that works for you.\n\nBest regards,\nHanbit Precision Mold (sample company)`
+    body: `Dear ${f.buyer} team,\n\nThank you for your continued partnership.\n\nUnder the current U.S. Section 232 rules, the molds we supply are expected to move from a combined maximum of 15% to 25% from January 1, 2028. For this year's volumes, the added duty would be about ${usdx(f.inc)} per year.\n\nTo keep our pricing stable and our partnership sustainable, we would like to propose sharing ${share}. This would mean about ${usdx(f.extra)} per year, or an average unit price adjustment of ${pct(f.rev ? f.extra / f.rev : 0)}, from January 2028.\n\nWe would be glad to walk you through the numbers in a short call. Please let us know a time that works for you.\n\nBest regards,\nHanbit Precision Mold (sample company)`
   };
 }
 $("btnDraft").onclick = async () => {
@@ -350,7 +351,7 @@ $("btnDraft").onclick = async () => {
   btn.disabled = true; btn.innerHTML = `${ic("spark")}AI가 쓰고 있어요`; $("skel").hidden = false; $("draftBody").hidden = true;
   let o = null; const sample = await ai();
   if (sample) {
-    const q = `한국 금형 회사가 미국 바이어에게 보내는 영어 이메일을 써줘.\n바이어: ${f.buyer}\n품목: ${f.items.join(", ")}\n사실: 미국 232조로 이 금형들은 2027년까지 합산 최대 15%, 2028.1.1부터 25%로 오를 예정(가정).\n연간 관세 증가액: ${usd(f.inc)}\n제안: ${f.basis === "inc" ? "늘어난 관세" : "관세 전체"}의 ${f.ratio}%를 바이어가 부담 → 연 ${usd(f.extra)}, 평균 단가 ${pct(f.rev ? f.extra / f.rev : 0)} 인상, 2028년 1월부터\n말투: ${tone}\n회사명: Hanbit Precision Mold (sample company)\n숫자는 위에 준 것만 써. 200단어 이내.\nJSON만 답해: {"subject":"...","body":"..."}`;
+    const q = `한국 금형 회사가 미국 바이어에게 보내는 영어 이메일을 써줘.\n바이어: ${f.buyer}\n품목: ${f.items.join(", ")}\n사실: 미국 232조로 이 금형들은 2027년까지 합산 최대 15%, 2028.1.1부터 25%로 오를 예정(가정).\n연간 관세 증가액: ${usdx(f.inc)}\n제안: ${f.basis === "inc" ? "늘어난 관세" : "관세 전체"}의 ${f.ratio}%를 바이어가 부담 → 연 ${usdx(f.extra)}, 평균 단가 ${pct(f.rev ? f.extra / f.rev : 0)} 인상, 2028년 1월부터\n말투: ${tone}\n회사명: Hanbit Precision Mold (sample company)\n숫자는 위에 준 것만 써. 200단어 이내.\nJSON만 답해: {"subject":"...","body":"..."}`;
     try { const res = await sample(q, { modelTier: "default" }); const m = (res.text || "").match(/\{[\s\S]*\}/); if (m) o = JSON.parse(m[0]); if (o && !(o.subject && o.body)) o = null; } catch (e) { o = null; }
   }
   const out = o || template(f);
@@ -416,6 +417,7 @@ function notis() {
     loss.length && { icon: "alert", tone: "red", t: `적자로 바뀌는 품목 ${loss.length}개`, s: loss.map((x) => x.it.name).join(", "), when: "오늘", go: "analysis", act: true },
     pend.length && { icon: "spark", t: `코드 확인 전 품목 ${pend.length}개`, s: "확인하면 관세 계산이 확정돼요", when: "오늘", go: "classify", act: true },
     buyers.length && { icon: "deal", t: `협상 메일을 아직 안 쓴 바이어 ${buyers.length}곳`, s: buyers.join(", "), when: "오늘", go: "negotiate", act: true },
+    S.notify.voucher && { icon: "gift", tone: "green", t: "2027년 수출바우처 공고 알림 신청함", s: "공고가 나오면 바로 알려드릴게요 (2026년 공고는 2025년 12월 10일)", when: "신청함", go: "analysis" },
     { icon: "chart", tone: "gray", t: "6월 부속서 III 개정 반영", s: "금형 코드 4개가 계속 부속서 III에 있어요", when: "6월 4일", go: "classify" }
   ].filter(Boolean);
 }
@@ -426,9 +428,9 @@ function renderNoti() {
   $("nCh").value = S.notify.ch;
 }
 function openPanel(id) { closePanels(); $(id).hidden = false; $("scrim").hidden = false; $("fab").hidden = true; }
-function closePanels() { $("chat").hidden = true; $("drawer").hidden = true; $("scrim").hidden = true; $("fab").hidden = false; }
+let closePanels = function () { $("chat").hidden = true; $("drawer").hidden = true; $("scrim").hidden = true; $("fab").hidden = false; }
 $("bellBtn").onclick = () => { renderNoti(); openPanel("drawer"); };
-$("drawerClose").onclick = closePanels; $("scrim").onclick = closePanels;
+$("drawerClose").onclick = () => closePanels(); $("scrim").onclick = () => closePanels();
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("scrim").hidden) closePanels(); });
 $("notiList").addEventListener("click", (e) => { const b = e.target.closest("[data-ngo]"); if (!b) return; closePanels(); location.hash = b.dataset.ngo; });
 $("drawer").addEventListener("change", (e) => {
@@ -441,7 +443,7 @@ function applyBig() { document.documentElement.classList.toggle("big", !!S.big);
 $("bigBtn").onclick = () => { S.big = !S.big; save(); applyBig(); toast(S.big ? "글씨를 크게 했어요" : "글씨를 원래대로 했어요"); };
 
 /* ---------- 마지오 매니저 (상담 챗봇) ---------- */
-const QUICK = ["우리 회사 관세 얼마나 올라요?", "2028년에 뭐가 바뀌어요?", "적자 나는 품목이 뭐예요?", "바이어한테 얼마나 올려달라고 해요?", "HTS 코드가 뭐예요?", "금속 15% 기준이 뭐예요?"];
+const QUICK = ["우리 회사 관세 얼마나 올라요?", "적자 나는 품목이 뭐예요?", "바이어한테 얼마나 올려달라고 해요?", "받을 수 있는 정부 지원 있어요?", "2028년에 뭐가 바뀌어요?", "HTS 코드가 뭐예요?", "금속 15% 기준이 뭐예요?"];
 const VIEWNAME = { classify: "품목 분류", analysis: "관세 분석", negotiate: "가격 협상" };
 let chatLog = [], chatBusy = false;
 function ctx() {
@@ -453,15 +455,17 @@ function ctx() {
 function ctxText(c) {
   return `회사: (가상) 한빛정밀금형, 미국에 금형 수출
 세율 가정: 부속서 III 금형은 2027년까지 한국 합산 최대 15%, 2028년 1월 1일부터 25%. 부속서에 없는 8480 금형은 일반(301조) 12.5%로 추론. 부속서 III는 금속 무게 15% 미만이면 빠짐.
-전체: 관세 지금 ${usd(c.dNow)} → 2028 ${usd(c.dFut)} (연 +${usd(c.inc)}), 이익 지금 ${usd(c.now)} → 그대로 두면 ${usd(c.fut)}. 지금 이익을 지키려면 관세 전체의 ${pct(c.be)}를 바이어가 내야 함. 인상까지 D-${c.days}.
-품목: ${c.rows.map((x) => `${x.it.name}(${x.it.hts}, ${x.r.t}, 바이어 ${x.it.buyer}, 관세 +${usd(x.r.inc)}/년, 2028 이익 ${usd(x.r.pFut)}, ${x.it.status === "ok" ? "코드 확인" : "AI 추천·확인 전"})`).join("; ")}
-지금 협상 화면: ${S.buyer === "__all" ? "전체 바이어" : S.buyer}, ${S.basis === "inc" ? "늘어난 관세" : "관세 전체"}의 ${S.ratio}%를 바이어가 부담 → 2028 이익 ${usd(c.nProf)} (지금 ${usd(c.nNow)})`;
+전체: 관세 지금 ${usdx(c.dNow)} → 2028 ${usdx(c.dFut)} (연 +${usdx(c.inc)}), 이익 지금 ${usdx(c.now)} → 그대로 두면 ${usdx(c.fut)}. 지금 이익을 지키려면 관세 전체의 ${pct(c.be)}를 바이어가 내야 함. 인상까지 D-${c.days}.
+품목: ${c.rows.map((x) => `${x.it.name}(${x.it.hts}, ${x.r.t}, 바이어 ${x.it.buyer}, 관세 +${usdx(x.r.inc)}/년, 2028 이익 ${usdx(x.r.pFut)}, ${x.it.status === "ok" ? "코드 확인" : "AI 추천·확인 전"})`).join("; ")}
+지금 협상 화면: ${S.buyer === "__all" ? "전체 바이어" : S.buyer}, ${S.basis === "inc" ? "늘어난 관세" : "관세 전체"}의 ${S.ratio}%를 바이어가 부담 → 2028 이익 ${usdx(c.nProf)} (지금 ${usdx(c.nNow)})`;
 }
 function faq(q) {
   const c = ctx(), t = q.replace(/\s/g, "");
   if (/적자|손해|마이너스/.test(t)) return c.loss.length ? { text: `2028년에 적자로 바뀌는 품목은 ${c.loss.length}개예요.\n${c.loss.map((x) => `· ${x.it.name}: ${usd(x.r.pFut)}`).join("\n")}\n관세 분석 화면에서 '적자 품목만'을 누르면 모아서 볼 수 있어요.`, go: "analysis" } : { text: "지금 조건에서는 적자로 바뀌는 품목이 없어요.", go: "analysis" };
   if (/바이어|협상|올려|인상해|메일|가격/.test(t)) return { text: `지금 이익을 그대로 지키려면 2028년 관세 전체의 ${pct(c.be)} 정도를 바이어가 내줘야 해요. 늘어난 관세만 나누는 방식이면 전부(100%)를 넘겨야 같은 이익이 나와요.\n가격 협상 화면에서 바이어별로 비율을 바꿔 보고, 그대로 영어 메일 초안까지 만들 수 있어요.`, go: "negotiate" };
   if (/15|금속|무게/.test(t)) return { text: "부속서 I-B와 III에 있는 물건은 금속 무게가 전체의 15%보다 적으면 금속 관세 대상에서 빠져요.\n그런데 금형은 대부분 금속이라 85~98%예요. 그래서 설계를 바꿔 빠져나가기는 어려워요.", go: "classify" };
+  if (/지원|바우처|정부|보조|도움/.test(t)) return { text: "중기부 수출바우처에 관세 대응 패키지가 합쳐져 있어요. 관세 피해 컨설팅, 대체 공급망 찾기 같은 서비스를 쓸 수 있고, 관세 대응 패키지를 쓰면 기업당 최대 5천만 원까지 한도를 더 받을 수 있어요.\n2026년 사용 기간은 11월 30일까지라, 2027년 공고가 나오면 알려드릴게요. 관세 분석 화면의 '받을 수 있는 정부 지원'에서 자세히 볼 수 있어요.", go: "analysis" };
+  if (/환율|원화|원으로/.test(t)) return { text: `위쪽의 '원' 버튼을 누르면 모든 금액을 원화로 바꿔서 보여드려요. 지금은 1달러 = ${(S.fx || 1350).toLocaleString()}원으로 계산해요. 환율은 관세 분석 화면 맨 아래 '세율 가정 바꾸기'에서 바꿀 수 있어요.`, go: "analysis" };
   if (/HTS|코드|분류|HS/i.test(t)) return { text: "HTS 코드는 미국이 물건마다 붙이는 10자리 번호예요. 이 번호로 관세가 정해져요.\n한국은 사출·압축 금형을 8480.71-0000 하나로 신고하지만, 미국은 여러 줄로 나누고 줄마다 관세가 달라요. 그래서 마지오가 제품 설명을 보고 미국 코드를 골라드리고, 사장님이 확인하시면 돼요.", go: "classify" };
   if (/2028|언제|바뀌|변경|날짜/.test(t)) return { text: `2028년 1월 1일부터 부속서 III 금형의 관세가 합산 최대 15%에서 25%로 오른다고 보고 계산했어요. 오늘부터 D-${c.days}예요.\n그 전에 바이어와 가격 얘기를 시작해 두시는 게 좋아요.`, go: "analysis" };
   if (/얼마|관세|증가|올라|오르/.test(t)) return { text: `2028년부터 관세를 1년에 ${usd(c.inc)} 더 내게 돼요. 지금 ${usd(c.dNow)}에서 ${usd(c.dFut)}로 늘어요.\n그대로 두면 이익이 ${usd(c.now)}에서 ${usd(c.fut)}로 줄어요.`, go: "analysis" };
@@ -471,6 +475,7 @@ function addMsg(who, text, go) {
   const wrap = document.createElement("div"); wrap.className = who === "bot" ? "bot-row" : "";
   const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
   if (go) { const b = document.createElement("button"); b.type = "button"; b.className = "go"; b.textContent = `${VIEWNAME[go]} 화면 보기 →`; b.onclick = () => { closePanels(); location.hash = go; }; m.appendChild(document.createElement("br")); m.appendChild(b); }
+  if (who === "bot" && "speechSynthesis" in window) { const sp = document.createElement("button"); sp.type = "button"; sp.className = "speak"; sp.innerHTML = `${ic("speak")}읽어주기`; sp.onclick = () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.rate = .95; speechSynthesis.speak(u); } catch (e) { toast("이 기기에서는 읽어주기를 쓸 수 없어요"); } }; m.appendChild(document.createElement("br")); m.appendChild(sp); }
   if (who === "bot") { wrap.innerHTML = '<svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg>'; wrap.appendChild(m); $("chatBody").appendChild(wrap); }
   else { m.style.alignSelf = "flex-end"; $("chatBody").appendChild(m); }
   $("chatBody").scrollTop = $("chatBody").scrollHeight; return m;
@@ -509,7 +514,7 @@ function openChat() {
   ai().then((s) => { $("chatMode").textContent = s ? "AI 상담 · 우리 회사 숫자로 답해요" : "기본 상담 · 자주 묻는 질문으로 답해요"; });
   setTimeout(() => $("chatIn").focus(), 50);
 }
-$("fab").onclick = openChat; $("chatClose").onclick = closePanels;
+$("fab").onclick = openChat; $("chatClose").onclick = () => closePanels();
 $("chatQuick").addEventListener("click", (e) => { const b = e.target.closest("[data-qq]"); if (b) ask(b.dataset.qq); });
 $("chatForm").addEventListener("submit", (e) => { e.preventDefault(); ask($("chatIn").value); });
 
@@ -530,6 +535,170 @@ $("micBtn").onclick = () => {
   listening = true; $("micBtn").setAttribute("aria-pressed", "true"); rec.start();
 };
 
+/* ---------- 금액 단위 (원화/달러) ---------- */
+function applyCur() { document.querySelectorAll("[data-cur]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cur === S.cur))); $("fx").value = S.fx; }
+document.querySelector(".cur").addEventListener("click", (e) => { const b = e.target.closest("[data-cur]"); if (!b || b.dataset.cur === S.cur) return; S.cur = b.dataset.cur; save();
+  document.querySelectorAll("[data-v]").forEach((el) => el.removeAttribute("data-v")); renderAll(); toast(S.cur === "krw" ? `원화로 보여드려요 · 1달러 = ${S.fx.toLocaleString()}원` : "달러로 보여드려요"); });
+$("fx").addEventListener("change", (e) => { S.fx = Math.max(500, +e.target.value || 1350); save(); renderAll(); toast(`환율을 1달러 = ${S.fx.toLocaleString()}원으로 바꿨어요`); });
+
+/* ---------- 공통 모달 ---------- */
+function openModal(title, sub, icon, html, tone = "") {
+  closePanels(); $("modalTitle").textContent = title; $("modalSub").textContent = sub;
+  $("modalIcon").innerHTML = icon === "mascot" ? '<svg class="mascot" style="width:44px;height:44px" aria-hidden="true"><use href="#mascot"/></svg>' : `<span class="tile ${tone}">${ic(icon)}</span>`;
+  $("modalBody").innerHTML = html; $("modal").hidden = false; $("scrim").hidden = false; $("fab").hidden = true;
+  setTimeout(() => { const f = $("modal").querySelector("button,textarea,input"); if (f) f.focus(); }, 30);
+}
+const _close = closePanels;
+closePanels = function () { _close(); $("modal").hidden = true; };
+$("modalClose").onclick = () => closePanels();
+async function copyText(t) { try { await navigator.clipboard.writeText(t); toast("복사했어요"); } catch (e) { toast("복사가 막혀 있어요. 글을 직접 선택해서 복사해 주세요"); } }
+
+/* ---------- 용어 풀이 (쉬운 말) ---------- */
+const TERMS = {
+  HTS: ["HTS 코드", "미국이 수입하는 물건마다 붙이는 10자리 번호예요. 이 번호로 관세가 정해져요. 한국 HS 코드와 앞 6자리는 같지만, 뒤 4자리는 미국이 따로 나눠요."],
+  "232": ["232조 관세", "미국이 '국가 안보'를 이유로 철강·알루미늄·구리가 들어간 물건에 매기는 관세예요. 2026년 4월부터 부속서(목록)별로 세율이 달라졌어요."],
+  track: ["트랙 (부속서)", "같은 금형이라도 어느 목록(부속서)에 들어가느냐에 따라 세율이 달라요. 마지오는 부속서 III(지금 15% → 2028년 25%)와 일반(301조, 12.5%)으로 나눠 계산해요."],
+  DDP: ["누가 관세를 내나요? (DDP · FCA · DAP)", "DDP 조건이면 우리 회사가 미국 관세까지 내고 물건을 넘겨요. FCA·DAP 조건이면 미국 바이어가 수입자로서 관세를 내요. 계약 조건만 바꿔도 관세 부담이 바이어 쪽으로 넘어갈 수 있어요."],
+  metal: ["금속 무게 15% 기준", "부속서 I-B와 III 물건은 금속 무게가 전체의 15%보다 적으면 금속 관세에서 빠져요. 금형은 대부분 85~98%가 금속이라 해당되기 어려워요."]
+};
+document.addEventListener("click", (e) => { const t = e.target.closest(".term"); if (!t) return; e.preventDefault(); const d = TERMS[t.dataset.term]; if (!d) return;
+  openModal(d[0], "쉬운 말 풀이", "mascot", `<p style="font-size:17px;line-height:1.7;margin:0">${esc(d[1])}</p><div class="row"><button type="button" class="btn ghost" id="askMore">마지오 매니저에게 더 물어보기</button></div>`);
+  $("askMore").onclick = () => { closePanels(); openChat(); ask(`${d[0]}가 뭐예요?`); }; });
+
+/* ---------- 엑셀로 한 번에 올리기 ---------- */
+const BULK_HEAD = ["품목명", "제품 설명", "한국 HS", "금속 무게(%)", "단가(USD)", "원가(USD)", "연간 수량", "바이어"];
+const BULK_EX = [["냉장고 도어 사출금형", "냉장고 문 손잡이용 플라스틱 사출금형", "8480.71-0000", "90", "70000", "52000", "6", "B사 (가전)"], ["샴푸 용기 블로우 금형", "샴푸 병을 부풀려 만드는 금형", "8480.79-0000", "88", "40000", "30000", "5", "C사 (뷰티 패키징)"]];
+function parseTable(txt) {
+  const lines = txt.replace(/\r/g, "").split("\n").filter((l) => l.trim());
+  const sep = lines[0] && lines[0].includes("\t") ? "\t" : ",";
+  const rows = lines.map((l) => { const out = []; let cur = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === sep && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map((x) => x.trim()); });
+  if (rows[0] && /품목|name/i.test(rows[0][0])) rows.shift();
+  return rows.filter((r) => r[0]).map((r) => ({ name: r[0], desc: r[1] || r[0], kr: r[2] || "", metal: (parseFloat(r[3]) || 90) / 100, price: parseFloat(String(r[4]).replace(/[^\d.]/g, "")) || 0, cost: parseFloat(String(r[5]).replace(/[^\d.]/g, "")) || 0, qty: parseInt(r[6]) || 1, buyer: r[7] || "신규 바이어" }));
+}
+async function aiBulk(list) {
+  const sample = await ai(); if (!sample) return null;
+  const codes = CODES.map((c) => `${c.hts} | ${c.name} | 한국 ${c.kr}`).join("\n");
+  const q = `너는 미국 관세 품목 분류 보조야. 각 품목에 대해 아래 후보 중 하나만 골라.\n후보:\n${codes}\n\n품목:\n${list.map((x, i) => `${i}. ${x.name} / ${x.desc} / 한국 HS ${x.kr || "모름"}`).join("\n")}\n\nJSON 배열만 답해: [{"i":번호,"hts":"후보 코드","confidence":0~1,"reason":"해요체 한 문장"}]`;
+  try { const res = await sample(q, { modelTier: "default" }); const m = (res.text || "").match(/\[[\s\S]*\]/); return m ? JSON.parse(m[0]) : null; } catch (e) { return null; }
+}
+function openBulk() {
+  const csv = [BULK_HEAD, ...BULK_EX].map((r) => r.join("\t")).join("\n");
+  openModal("엑셀로 한 번에 올리기", "품목이 많아도 한 번에 진단해요", "sheet", `
+    <ol class="steps"><li><span class="n">1</span><span><b>양식대로 엑셀에 적어요</b><small>${BULK_HEAD.join(" · ")}</small></span></li>
+    <li><span class="n">2</span><span><b>엑셀에서 표를 복사해서 아래에 붙여넣어요</b><small>CSV 파일을 올려도 돼요</small></span></li>
+    <li><span class="n">3</span><span><b>'진단하기'를 누르면 AI가 미국 코드를 골라요</b><small>품목 분류 화면에서 하나씩 확인하면 끝나요</small></span></li></ol>
+    <h3>엑셀 표 붙여넣기</h3><textarea id="bulkTxt" placeholder="여기에 붙여넣기 (Ctrl+V)">${esc(csv)}</textarea>
+    <div class="preview" id="bulkPrev"></div>
+    <div class="row"><label class="btn ghost" style="margin:0">CSV 파일 고르기<input type="file" id="bulkFile" accept=".csv,.tsv,.txt" hidden></label>
+      <button type="button" class="btn ghost" id="bulkTpl">양식 복사</button>
+      <button type="button" class="btn" id="bulkGo">${ic("spark")}진단하기</button></div>
+    <p class="muted">예시 두 줄이 들어가 있어요. 지우고 우리 회사 품목을 붙여넣으세요.</p>`, "");
+  const prev = () => { const r = parseTable($("bulkTxt").value); $("bulkPrev").textContent = r.length ? `${r.length}개 품목을 읽었어요: ${r.slice(0, 3).map((x) => x.name).join(", ")}${r.length > 3 ? " 외" : ""}` : "아직 읽은 품목이 없어요"; };
+  $("bulkTxt").oninput = prev; prev();
+  $("bulkTpl").onclick = () => copyText([BULK_HEAD, ...BULK_EX].map((r) => r.join("\t")).join("\n"));
+  $("bulkFile").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const buf = await f.arrayBuffer(); let t; try { t = new TextDecoder("utf-8", { fatal: true }).decode(buf); } catch (er) { t = new TextDecoder("euc-kr").decode(buf); } $("bulkTxt").value = t; prev(); };
+  $("bulkGo").onclick = async () => {
+    const list = parseTable($("bulkTxt").value); if (!list.length) { toast("붙여넣은 품목이 없어요. 엑셀 표를 복사해서 붙여넣어 주세요"); return; }
+    const b = $("bulkGo"); b.disabled = true; b.innerHTML = `${ic("spark")}${list.length}개 진단 중`;
+    const res = (await aiBulk(list)) || [];
+    list.forEach((x, i) => { const a = res.find((r) => +r.i === i && CODES.some((c) => c.hts === r.hts)); const o = a ? { hts: a.hts, confidence: a.confidence, reason: a.reason, ask: "", by: "ai" } : ruleClassify(x.desc, x.kr);
+      S.items.push({ id: "b" + Date.now() + i, ...x, kr: x.kr || code(o.hts).kr, hts: o.hts, aiHts: o.hts, status: "ai", conf: o.confidence, reason: o.reason, ask: o.ask, by: o.by }); });
+    S.filter = "todo"; S.sel = S.items[S.items.length - list.length].id; save(); closePanels(); location.hash = "classify"; renderAll();
+    toast(`${list.length}개 품목을 진단했어요. 하나씩 확인해 주세요`);
+  };
+}
+$("bulkBtn").onclick = openBulk;
+
+/* ---------- 관세사 확인 요청서 · 한 장 요약 · 정부 지원 ---------- */
+function brokerText() {
+  const list = todo().length ? todo() : S.items;
+  return `관세사님께,
+
+(가상) 한빛정밀금형입니다. 미국으로 수출하는 금형의 HTS 코드와 232조 부속서 적용 여부를 확인 부탁드립니다.
+
+${list.map((it, i) => { const c = code(it.hts); return `${i + 1}. ${it.name}
+   - 제품 설명: ${it.desc}
+   - 한국 HS: ${it.kr || "모름"} / 금속 무게 비율: ${Math.round(it.metal * 100)}%
+   - 저희가 본 미국 HTS: ${it.hts} (${c.annex})
+   - 확인 부탁드릴 점: ${it.ask || "이 코드와 부속서 분류가 맞는지"}`; }).join("\n\n")}
+
+추가로 확인 부탁드립니다.
+- 부속서 III 금형의 2028년 1월 1일 이후 세율(25%) 적용 여부
+- 부속서에 없는 8480 코드(다이캐스팅 금형, 몰드베이스)의 실제 적용 세율
+
+감사합니다.`;
+}
+function openBroker() {
+  openModal("관세사 확인 요청서", `확인 전 품목 ${todo().length || S.items.length}개를 정리했어요`, "file", `
+    <p style="margin:0 0 10px">그대로 복사해서 문자·카카오톡·메일로 보내세요. 고칠 곳은 바로 고쳐도 돼요.</p>
+    <textarea id="brokerTxt">${esc(brokerText())}</textarea>
+    <div class="row"><button type="button" class="btn" id="brokerCopy">복사하기</button></div>`);
+  $("brokerCopy").onclick = () => copyText($("brokerTxt").value);
+}
+function reportData() {
+  const rows = S.items.map((it) => ({ it, r: calc(it) })), inc = sum(rows, (x) => x.r.inc), now = sum(rows, (x) => x.r.pNow), fut = sum(rows, (x) => x.r.pFut);
+  const dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut), be = dFut ? 1 - dNow / dFut : 0;
+  const top = rows.slice().sort((a, b) => b.r.inc - a.r.inc).slice(0, 3), loss = rows.filter((x) => x.r.pFut < 0);
+  const buyers = [...new Set(S.items.map((x) => x.buyer))].map((b) => ({ b, inc: sum(rows.filter((x) => x.it.buyer === b), (x) => x.r.inc) })).sort((a, b) => b.inc - a.inc);
+  return { rows, inc, now, fut, be, top, loss, buyers, days: Math.max(0, Math.ceil((D28 - new Date()) / 864e5)) };
+}
+function reportText(d) {
+  return `[마지오 한 장 요약] (가상) 한빛정밀금형 · ${new Date().toLocaleDateString("ko-KR")}
+1. 2028년 1월 1일(D-${d.days})부터 미국 관세가 1년에 ${usd(d.inc)} 늘어요.
+2. 그대로 두면 이익이 ${usd(d.now)} → ${usd(d.fut)} (지금의 ${pct(d.now ? Math.max(0, d.fut) / d.now : 0)})
+3. 적자로 바뀌는 품목: ${d.loss.length ? d.loss.map((x) => x.it.name).join(", ") : "없음"}
+4. 관세가 많이 오르는 품목: ${d.top.map((x) => `${x.it.name}(+${usd(x.r.inc)})`).join(", ")}
+5. 지금 이익을 지키려면 관세 전체의 ${pct(d.be)}를 바이어가 부담해야 해요.
+6. 할 일: 코드 확인 ${todo().length}개 → 관세사 확인 / 바이어 ${d.buyers.length}곳과 가격 협상 (큰 순서: ${d.buyers.slice(0, 3).map((x) => x.b).join(", ")}) / 수출바우처 관세 대응 패키지 신청 준비
+※ 세율은 가정값이에요. 실제 신고 전 관세사 확인이 필요해요.`;
+}
+function openReport() {
+  const d = reportData();
+  openModal("한 장 요약 보고서", "경영회의·은행 상담 때 그대로 쓰세요", "chart", `
+    <div class="rep"><h4>(가상) 한빛정밀금형 · 미국 관세 영향 요약</h4><div class="muted">${new Date().toLocaleDateString("ko-KR")} 기준 · 마지오</div>
+      <div class="grid3"><div><small>2028년 연간 관세 증가</small><b>+${usd(d.inc)}</b></div><div><small>그대로 두면 이익</small><b>${money(d.fut)}</b></div><div><small>이익 유지에 필요한 바이어 부담</small><b>${pct(d.be)}</b></div></div>
+      <b>꼭 봐야 할 것</b><ol>
+        <li>세율 인상까지 D-${d.days} (2028.1.1, 부속서 III 15% → 25%)</li>
+        <li>적자로 바뀌는 품목: ${d.loss.length ? esc(d.loss.map((x) => x.it.name).join(", ")) : "없음"}</li>
+        <li>관세가 많이 오르는 품목: ${esc(d.top.map((x) => `${x.it.name} +${usd(x.r.inc)}`).join(", "))}</li>
+        <li>협상 우선 바이어: ${esc(d.buyers.slice(0, 3).map((x) => `${x.b} +${usd(x.inc)}`).join(", "))}</li>
+        <li>할 일: 코드 확인 ${todo().length}개, 바이어 협상, 수출바우처 관세 대응 패키지 준비</li></ol>
+      <p class="muted" style="margin:10px 0 0">세율은 가정값이에요. 실제 신고 전 관세사 확인이 필요해요.</p></div>
+    <div class="row noprint"><button type="button" class="btn" id="repPrint">인쇄 · PDF 저장</button><button type="button" class="btn ghost" id="repCopy">글로 복사</button></div>`);
+  $("repPrint").onclick = () => { try { window.print(); } catch (e) { toast("이 화면에서는 인쇄가 막혀 있어요. '글로 복사'를 써 주세요"); } };
+  $("repCopy").onclick = () => copyText(reportText(d));
+}
+function openSupport() {
+  openModal("받을 수 있는 정부 지원", "관세 때문에 힘든 수출 중소기업용", "gift", `
+    <div class="sup"><b>수출바우처 · 관세 대응 패키지 (중소벤처기업부)</b>
+      <ul><li>2026년 예산 1,502억 원. 관세 대응 바우처를 일반 수출바우처와 합쳐서 운영해요</li>
+      <li>관세 피해 컨설팅, 대체 공급망 찾기 같은 관세 대응 서비스를 쓸 수 있어요</li>
+      <li>관세 대응 패키지를 쓰면 기업당 최대 5천만 원 추가 한도, 최대 1.5억 원까지</li>
+      <li>2026년 사용 기간은 11월 30일까지예요. 2026년 공고는 2025년 12월 10일에 나왔어요</li></ul>
+      <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148956276" target="_blank" rel="noopener">정책브리핑에서 보기 →</a></div>
+    <div class="sup"><b>관세청 추천 수출바우처 (관세행정 분야)</b>
+      <ul><li>관세청이 수출 유망 중소기업을 골라 수출바우처에 추천해요 (2026년 공고 3월 6일)</li></ul>
+      <a href="https://incheon.korcham.net/file/dext5uploaddata/2026/2026년도 「중기부 수출바우처 사업」 관세행정 분야 추천기업 모집 공고.pdf" target="_blank" rel="noopener">공고문 보기 →</a></div>
+    <div class="row"><button type="button" class="btn" id="vNoti">${S.notify.voucher ? "알림 신청됨 ✓" : "2027년 공고 나오면 알려주세요"}</button></div>
+    <p class="muted">지원 내용과 한도는 해마다 바뀌어요. 신청 전에 공고문을 꼭 확인하세요.</p>`, "green");
+  $("vNoti").onclick = () => { S.notify.voucher = true; save(); renderNoti(); $("vNoti").textContent = "알림 신청됨 ✓"; toast("2027년 수출바우처 공고가 나오면 알려드릴게요"); };
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-open-modal]"); if (!b) return; ({ broker: openBroker, report: openReport, support: openSupport })[b.dataset.openModal](); });
+
+/* ---------- 처음 쓰는 분 안내 ---------- */
+function openOnboard() {
+  openModal("마지오 처음 쓰시죠?", "세 단계면 끝나요", "mascot", `
+    <div class="onb"><svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg><p>안녕하세요, 마지오 매니저예요.<br>2028년 관세 인상에 미리 대비하도록 도와드릴게요.</p></div>
+    <ol class="steps"><li><span class="n">1</span><span><b>품목 확인</b><small>AI가 고른 미국 코드를 한 번씩 봐주세요</small></span></li>
+      <li><span class="n">2</span><span><b>관세 영향 보기</b><small>관세가 얼마나 늘고 이익이 얼마나 줄어드는지 봐요</small></span></li>
+      <li><span class="n">3</span><span><b>바이어와 협상</b><small>얼마를 나눌지 정하고 영어 메일까지 만들어요</small></span></li></ol>
+    <div class="row"><button type="button" class="btn" id="onbGo">시작하기</button><button type="button" class="btn ghost" id="onbBig">글씨 크게 볼래요</button><button type="button" class="btn ghost" id="onbKrw">금액을 원화로 볼래요</button></div>
+    <p class="muted">모르는 건 오른쪽 아래 마지오 매니저에게 물어보세요. 말로 물어봐도 돼요.</p>`);
+  $("onbGo").onclick = () => closePanels();
+  $("onbBig").onclick = () => { S.big = true; save(); applyBig(); $("onbBig").textContent = "글씨를 크게 했어요 ✓"; };
+  $("onbKrw").onclick = () => { S.cur = "krw"; save(); renderAll(); applyCur(); $("onbKrw").textContent = "원화로 바꿨어요 ✓"; };
+}
+
 /* ---------- 탭 ---------- */
 const VIEWS = ["classify", "analysis", "negotiate"];
 const currentView = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : "classify"; };
@@ -539,7 +708,9 @@ function route() {
   document.querySelectorAll("#nav a").forEach((a) => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   renderJourney(v); renderCta(v);
 }
-function renderAll() { renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderNeg(); renderNoti(); route(); }
+function renderAll() { applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderNeg(); renderNoti(); route(); }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
-renderAll();
+applyBig(); renderAll();
+let firstVisit = false; try { if (!localStorage.getItem("margio-onboard")) { localStorage.setItem("margio-onboard", "1"); firstVisit = true; setTimeout(openOnboard, 600); } } catch (e) { }
+try { if (!firstVisit && !sessionStorage.getItem("margio-hello")) { sessionStorage.setItem("margio-hello", "1"); const n = notis().filter((x) => x.act).length; setTimeout(() => toast(`새 알림이 ${n}개 있어요`, "보기", () => { renderNoti(); openPanel("drawer"); }), 900); } } catch (e) { }
 }

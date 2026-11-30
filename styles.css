@@ -184,7 +184,7 @@ input[type=range]{padding:0;border:0;background:none;box-shadow:none;accent-colo
 .calc div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
 .calc h4{margin:0 0 6px;font-size:13px;color:var(--sub);font-weight:600}
 .calc p{margin:0;font-variant-numeric:tabular-nums}
-#anaTbl{min-width:980px}#negTbl{min-width:640px}#negTbl td:first-child{min-width:170px}
+#anaTbl{min-width:1100px}#anaTbl td:first-child{min-width:210px}#negTbl{min-width:640px}#negTbl td:first-child{min-width:170px}
 .scroll{overflow-x:auto}
 .assume summary{cursor:pointer;font-weight:700;min-height:28px}
 .assume table{margin:12px 0;max-width:520px}
@@ -335,3 +335,47 @@ html.big body{zoom:1.14}
 @media(max-width:600px){.acts{order:2}.tabs{order:3}}
 .link{font:inherit;font-size:13px;font-weight:700;color:var(--blue);background:none;border:0;padding:4px 0;cursor:pointer;min-height:28px}
 .link:hover{text-decoration:underline}
+
+/* ---------- 6차: 타깃 맞춤 (원화, 일괄 진단, 지원사업, 요청서, 보고서, 안내, 용어) ---------- */
+.cur{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px}
+.cur button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--sub);border-radius:8px;min-width:36px;min-height:34px;cursor:pointer}
+.cur button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(18,26,46,.12)}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1.5px dashed #9AA6C2;font-weight:inherit}
+.term::after{content:"?";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:800;margin-left:4px;vertical-align:2px}
+.term:hover{color:var(--blue)}
+.todo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tcard{font:inherit;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;color:var(--ink);transition:border-color .15s,transform .15s var(--ease)}
+.tcard:hover{border-color:#C9D6FF;transform:translateY(-1px)}
+.tcard .tile{grid-row:1/3}
+.tcard b{font-size:15px}.tcard small{color:var(--sub);font-size:13px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100% - 24px));max-height:calc(100% - 48px);background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(18,26,46,.25);z-index:45;display:flex;flex-direction:column;overflow:hidden;animation:pop .25s var(--ease)}
+.modal .chat-head .tile{width:40px;height:40px}
+.modal-body{padding:18px 20px 20px;overflow:auto}
+.modal-body h3{font-size:16px;margin:16px 0 8px}
+.modal-body h3:first-child{margin-top:0}
+.modal-body textarea{min-height:220px;font-size:14px;line-height:1.6}
+.modal-body .row{margin:12px 0 0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px}
+.steps li b{display:block}.steps li small{color:var(--sub);font-size:13px}
+.steps .n{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.onb{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.onb .mascot{width:72px;height:72px}
+.onb p{margin:0;font-size:17px;font-weight:700;line-height:1.45}
+.sup{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.sup b{display:block;font-size:16px}
+.sup ul{margin:8px 0 6px;padding-left:18px;font-size:14px}
+.sup a{font-weight:700;color:var(--blue);font-size:14px}
+.rep{border:1px solid var(--line);border-radius:14px;padding:18px}
+.rep h4{margin:0 0 4px;font-size:18px}
+.rep .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.rep .grid3 div{background:var(--soft);border-radius:10px;padding:10px}
+.rep .grid3 b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.rep .grid3 small{color:var(--sub);font-size:12px}
+.rep ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.preview{font-size:13px;color:var(--sub);background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:8px}
+.speak{font:inherit;font-size:13px;font-weight:600;color:var(--sub);background:var(--soft);border:0;border-radius:8px;padding:4px 10px;cursor:pointer;margin-top:8px;min-height:32px;display:inline-flex;align-items:center;gap:4px}
+.speak .ic{width:16px;height:16px}
+@media(max-width:900px){.todo-cards{grid-template-columns:minmax(0,1fr)}.rep .grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cur button{min-width:30px}.modal{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-height:92%;border-radius:20px 20px 0 0}}
+@media print{body>*:not(#modal){display:none!important}#modal{position:static;transform:none;box-shadow:none;width:auto;max-height:none}#modal .chat-head,#modal .noprint{display:none!important}.modal-body{overflow:visible}}

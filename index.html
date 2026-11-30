@@ -30,6 +30,10 @@
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="currentColor" opacity=".3"/><path d="M4 7.5l8 5.5 8-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor" opacity=".3"/><path d="M14 2v5h5" fill="currentColor"/><rect x="7" y="11" width="10" height="2" rx="1" fill="currentColor"/><rect x="7" y="15" width="7" height="2" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1.5" fill="currentColor"/><rect x="4.5" y="13" width="15" height="8" rx="1.5" fill="currentColor" opacity=".3"/><rect x="11" y="8" width="2" height="13" fill="currentColor"/><path d="M12 8C10 4 6 4 6.5 6.5 7 8 12 8 12 8zM12 8c2-4 6-4 5.5-1.5C17 8 12 8 12 8z" fill="currentColor" opacity=".6"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor" opacity=".3"/><path d="M3 9h18M3 15h18M9 3v18" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3z" fill="currentColor" opacity=".3"/><path d="M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="currentColor"/><circle cx="8.5" cy="11" r="1.3" fill="#fff"/><circle cx="12" cy="11" r="1.3" fill="#fff"/><circle cx="15.5" cy="11" r="1.3" fill="#fff"/></symbol>
@@ -73,6 +77,7 @@
       <a href="#negotiate"><i class="step-n">3</i>가격 협상</a>
     </nav>
     <div class="acts">
+      <div class="cur" role="group" aria-label="금액 단위"><button type="button" data-cur="usd" aria-pressed="true">$</button><button type="button" data-cur="krw" aria-pressed="false">원</button></div>
       <button type="button" class="icon-btn" id="bigBtn" aria-pressed="false" title="글씨 크게"><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg><span>큰 글씨</span></button>
       <button type="button" class="icon-btn" id="bellBtn" aria-label="알림"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><b class="dot" id="bellN"></b></button>
     </div>
@@ -85,13 +90,14 @@
 
 <!-- 1. 품목 분류 -->
 <section id="classify">
-  <div class="sec-head"><div><h1>품목 분류</h1><p class="lead">품목을 고르면 미국 HTS 후보와 판단 근거가 나와요. AI 추천은 확인해야 계산에 확정돼요.</p></div></div>
+  <div class="sec-head"><div><h1>품목 분류</h1><p class="lead">품목을 고르면 미국 <button type="button" class="term" data-term="HTS">HTS 코드</button> 후보와 판단 근거가 나와요. AI 추천은 확인해야 계산에 확정돼요.</p></div></div>
   <div class="hero-card" id="heroC"></div>
   <div class="split">
     <aside class="panel list-panel">
       <div class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="품목, 코드, 바이어 검색" aria-label="품목 검색"></div>
       <div class="chips" id="filters" role="tablist" aria-label="상태 필터"></div>
       <ul class="item-list" id="itemList"></ul>
+      <button type="button" class="btn soft wide" id="bulkBtn" style="margin:4px 0 6px"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>엑셀로 한 번에 올리기</button>
       <details class="add" id="addBox">
         <summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>품목 추가</summary>
         <form id="addForm" class="form">
@@ -115,10 +121,16 @@
 
 <!-- 2. 관세 분석 -->
 <section id="analysis" hidden>
-  <div class="sec-head"><div><h1>관세 분석</h1><p class="lead">2028년 1월 1일 세율이 바뀌면 품목별로 관세와 이익이 어떻게 달라지는지 봐요.</p></div><span class="dday" id="dday"></span></div>
+  <div class="sec-head"><div><h1>관세 분석</h1><p class="lead">2028년 1월 1일 <button type="button" class="term" data-term="232">232조</button> 세율이 바뀌면 품목별로 관세와 이익이 어떻게 달라지는지 봐요.</p></div><span class="dday" id="dday"></span></div>
   <div class="hero-card" id="heroA"></div>
   <div class="kpis" id="kpis"></div>
   <div class="insights" id="insights"></div>
+  <h2 class="mini" style="margin:4px 0 10px">바로 할 수 있는 일</h2>
+  <div class="todo-cards">
+    <button type="button" class="tcard" data-open-modal="broker"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span><b>관세사에게 확인 요청서</b><small>헷갈리는 품목을 한 번에 물어봐요</small></button>
+    <button type="button" class="tcard" data-open-modal="report"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><b>한 장 요약 보고서</b><small>회의·은행 상담용으로 인쇄해요</small></button>
+    <button type="button" class="tcard" data-open-modal="support"><span class="tile green"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><b>받을 수 있는 정부 지원</b><small>관세 대응 바우처 최대 5천만 원 추가</small></button>
+  </div>
   <div class="two-col"><div class="panel rank" id="topInc"></div><div class="panel rank" id="topBuyer"></div></div>
   <div class="panel">
     <div class="panel-head"><h2>품목별 비교</h2>
@@ -131,6 +143,7 @@
     <summary>세율 가정 바꾸기</summary>
     <div class="scroll"><table class="tbl" id="rateTbl"></table></div>
     <p class="muted">부속서 III는 한국 합산 최대 15%(2027년까지) → 2028년 1월 1일부터 25%로 가정했어요.</p>
+    <label style="max-width:260px">원화 환산 환율 (원/달러)<input id="fx" type="number" step="10" min="500"></label>
     <button class="btn ghost" id="reset" type="button">예시 데이터로 되돌리기</button>
   </details>
 </section>
@@ -145,7 +158,7 @@
   <div class="split neg">
     <div class="panel form">
       <fieldset class="seg">
-        <legend>부담 기준</legend>
+        <legend>부담 기준 <button type="button" class="term" data-term="DDP">누가 관세를 내나요?</button></legend>
         <label><input type="radio" name="basis" value="inc" checked><span><b>늘어난 관세만 나누기</b><small>2028년에 더 내는 10%p만 나눠요</small></span></label>
         <label><input type="radio" name="basis" value="all"><span><b>관세 전체 나누기</b><small>2028년 관세 25% 전체를 나눠요</small></span></label>
       </fieldset>
@@ -207,6 +220,11 @@
     <p class="muted">지금은 프로토타입이라 실제로 보내지는 않아요. 출시하면 이 설정대로 보내드려요.</p>
   </div>
 </aside>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="chat-head"><span id="modalIcon"></span><div><b id="modalTitle"></b><small id="modalSub"></small></div>
+    <button type="button" class="icon-btn" id="modalClose" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body" id="modalBody"></div>
+</div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
 <script src="app.js"></script>

@@ -228,7 +228,7 @@ function renderDetail() {
           <div class="meta">${esc(c.name)} · ${esc(t)} · 지금 ${pct(rr[0])} → 2028 ${pct(rr[1])}</div></div>
         ${done ? '<span class="muted">계산에 사용 중</span>' : `<button type="button" class="btn ${isAi ? "" : "ghost"}" data-confirm="${esc(c.hts)}">${isAi && n > 1 ? "확인하고 다음" : "이 코드로 확인"}</button>`}</div>`;
     }).join("")}</div>
-    <div class="why"><h3>${ic("spark")}${it.by === "ai" ? "AI 판단 근거" : "판단 근거 · 키워드 규칙 (AI 연결 안 됨)"}</h3><p>${esc(it.reason)}</p>
+    <div class="why"><h3>${ic("spark")}${it.by === "ai" ? "AI 판단 근거" : "판단 근거 · 키워드 규칙"}</h3><p>${esc(it.reason)}</p>
       <div class="conf">확신도 <i><b style="width:${cf}%"></b></i> ${cf}%</div>${it.ask ? `<p class="muted" style="margin-top:8px">확인할 점 · ${esc(it.ask)}</p>` : ""}
     <h3 style="margin-top:14px">${ic("chart")}세율 규칙</h3><p>${esc(r.c.hts)}는 ${esc(r.c.src)}에 따라 <b>${esc(r.c.annex)}</b>예요. ${ruleText(r.c, it.metal)}</p>
       ${diff ? '<p class="muted" style="margin-top:6px">사용자가 AI 추천과 다른 코드로 확인했어요.</p>' : ""}</div>

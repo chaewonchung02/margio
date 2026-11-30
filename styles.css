@@ -597,3 +597,5 @@ body.su-on .fab,body.su-on .bottom-cta{display:none!important}
 .alt-out small{font-size:13px;color:var(--sub)}.alt-out b{font-size:24px;font-variant-numeric:tabular-nums}.alt-out em{font-style:normal;font-size:13px;font-weight:500;color:var(--sub);margin-left:4px}
 .alt-say{font-size:16px;line-height:1.6;margin:6px 0}
 @media(max-width:760px){.comp{grid-template-columns:1fr 1fr}.alt-out{grid-template-columns:1fr}}
+.tile:has(use[href="#i-machine"]){color:#0E7490}
+.tile:has(use[href="#i-spring"]){color:#9333EA}

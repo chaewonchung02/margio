@@ -35,24 +35,86 @@ const CODES = [
   { hts: "8483.10.50", kr: "8483.10-0000", name: "전동축 (기타)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
   { hts: "8483.50.90", kr: "8483.50-0000", name: "플라이휠·풀리 (기타)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
   { hts: "8483.60.80", kr: "8483.60-0000", name: "축 커플링 (유니버설 조인트 제외)", grp: "기어·동력전달", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "gear" },
-  { hts: "8483.90.20", kr: "8483.90-0000", name: "하우징 베어링 유닛 부품", grp: "기어·동력전달", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "gear" }
+  { hts: "8483.90.20", kr: "8483.90-0000", name: "하우징 베어링 유닛 부품", grp: "기어·동력전달", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "gear" },
+  { hts: "8207.30.6062", kr: "8207.30-0000", name: "프레스·스탬핑·펀칭 금형 (통계 6062)", grp: "프레스 금형·다이", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "die" },
+  { hts: "7318.11.00", kr: "7318.11-0000", name: "철강 코치 스크루", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.12.00", kr: "7318.12-0000", name: "철강 목재용 나사", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.13.00", kr: "7318.13-0000", name: "철강 스크루 훅·스크루 링", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.14.10", kr: "7318.14-0000", name: "철강 셀프태핑 나사 (지름 6mm 미만)", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.14.50", kr: "7318.14-0000", name: "철강 셀프태핑 나사 (지름 6mm 이상)", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.15.20", kr: "7318.15-0000", name: "철강 볼트 (너트·와셔와 함께 수입)", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.15.40", kr: "7318.15-0000", name: "철강 머신 스크루", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.15.50", kr: "7318.15-0000", name: "철강 스터드 볼트", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.19.00", kr: "7318.19-0000", name: "철강 나사류 (기타)", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.21.00", kr: "7318.21-0000", name: "철강 스프링 와셔·잠금 와셔", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.23.00", kr: "7318.23-0000", name: "철강 리벳", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.24.00", kr: "7318.24-0000", name: "철강 코터·코터 핀", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.29.00", kr: "7318.29-0000", name: "철강 비나사 체결구 (기타)", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "8413.91.9055", kr: "8413.91-0000", name: "유압 펌프 부품 (플루이드 엔드 블록)", grp: "펌프", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "pump" },
+  { hts: "8413.91.9060", kr: "8413.91-0000", name: "유압 펌프 부품 (기타)", grp: "펌프", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "pump" },
+  { hts: "8482.10.5004", kr: "8482.10-0000", name: "볼베어링 (연삭 전)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5008", kr: "8482.10-0000", name: "스러스트 볼베어링", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5016", kr: "8482.10-0000", name: "앵귤러 콘택트 베어링 (휠 허브, 플랜지형)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5024", kr: "8482.10-0000", name: "앵귤러 콘택트 베어링 (휠 허브, 비플랜지형)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5028", kr: "8482.10-0000", name: "앵귤러 콘택트 볼베어링 (기타)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5032", kr: "8482.10-0000", name: "단열 레이디얼 볼베어링 (최대 용량형)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5036", kr: "8482.10-0000", name: "단열 레이디얼 볼베어링 (외경 9mm 미만)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5052", kr: "8482.10-0000", name: "단열 레이디얼 볼베어링 (외경 52~100mm)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5056", kr: "8482.10-0000", name: "단열 레이디얼 볼베어링 (외경 100mm 초과)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5060", kr: "8482.10-0000", name: "복열 레이디얼 볼베어링", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5064", kr: "8482.10-0000", name: "레이디얼 볼베어링 (기타)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.20.0064", kr: "8482.20-0000", name: "테이퍼 롤러 베어링 세트 (컵 외경 203~305mm)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.20.0067", kr: "8482.20-0000", name: "테이퍼 롤러 베어링 세트 (컵 외경 305mm 초과)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.20.0090", kr: "8482.20-0000", name: "테이퍼 롤러 콘 어셈블리 (203mm 초과)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.99.05", kr: "8482.99-0000", name: "볼베어링 내륜·외륜", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.99.15", kr: "8482.99-0000", name: "테이퍼 롤러 베어링 내륜·외륜", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.99.25", kr: "8482.99-0000", name: "기타 베어링 내륜·외륜", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.99.45", kr: "8482.99-0000", name: "테이퍼 롤러 베어링 부품 (기타)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.99.65", kr: "8482.99-0000", name: "볼·롤러 베어링 부품 (기타)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8483.10.1010", kr: "8483.10-0000", name: "철강 전동축 (통계 1010)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.10.1050", kr: "8483.10-0000", name: "철강 전동축 (통계 1050)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.20.40", kr: "8483.20-0000", name: "하우징 베어링 (플랜지·테이크업·카트리지·행거형)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.20.80", kr: "8483.20-0000", name: "하우징 베어링 (기타)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.30.40", kr: "8483.30-0000", name: "베어링 하우징 (베어링 없음)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.30.80", kr: "8483.30-0000", name: "베어링 하우징 (기타)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.40.10", kr: "8483.40-0000", name: "기어·기어링 (통계 40.10)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.40.5020", kr: "8483.40-0000", name: "풍력 터빈용 기어박스·변속기", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.50.60", kr: "8483.50-0000", name: "플라이휠·풀리", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.60.40", kr: "8483.60-0000", name: "클러치·축 이음", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.90.30", kr: "8483.90-0000", name: "전동축·기어 부품", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.90.50", kr: "8483.90-0000", name: "플라이휠·풀리 부품", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.90.5020", kr: "8483.90-0000", name: "풍력 터빈 기어박스 부품", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (알루미늄 파생)", icon: "gear" },
+  { hts: "8483.90.70", kr: "8483.90-0000", name: "하우징 베어링 부품", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.90.80", kr: "8483.90-0000", name: "동력전달 장치 부품 (기타)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" }
 ];
 const GRPS = [...new Set(CODES.map((c) => c.grp))];
 const RATES0 = { "부속서 I-A": [.5, .5], "부속서 I-B": [.25, .25], "부속서 III": [.15, .25], "일반(301조)": [.125, .125] };
 const THR = .15, D28 = new Date(2028, 0, 1);
 const SAMPLE = [
-  ["자동차 범퍼 사출금형", "자동차 범퍼를 만드는 대형 플라스틱 사출금형. P20 강재, 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 180000, 140000, "A사 (자동차부품)", 4, "ok"],
-  ["가전 하우징 사출금형", "냉장고 외장 하우징을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .90, 85000, 64000, "B사 (가전)", 10, "ok"],
-  ["화장품 용기 다캐비티 사출금형", "화장품 뚜껑을 한 번에 16개 찍는 다캐비티 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .88, 60000, 44000, "C사 (뷰티 패키징)", 12, "ai"],
-  ["의료기기 부품 정밀 사출금형", "주사기 부품용 정밀 플라스틱 사출금형. 클린룸 대응.", "8480.71-0000", "8480.71.8045", .85, 120000, 86000, "D사 (의료기기)", 5, "ai"],
-  ["고무 패킹 압축금형", "자동차 고무 패킹을 눌러 찍는 압축 성형 금형.", "8480.71-0000", "8480.71.8060", .93, 30000, 23000, "A사 (자동차부품)", 15, "ok"],
-  ["PET 병 블로우 금형", "PET 생수병을 부풀려 만드는 블로우 금형.", "8480.79-0000", "8480.79.9010", .90, 45000, 33000, "E사 (음료 패키징)", 8, "ai"],
-  ["사출금형 교체용 코어·캐비티 세트", "기존 플라스틱 사출금형에 끼우는 교체용 코어·캐비티 세트.", "8480.71-0000", "8480.71.8045", .97, 8000, 5600, "B사 (가전)", 40, "ai"],
-  ["알루미늄 다이캐스팅 금형", "알루미늄 하우징 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .95, 150000, 118000, "A사 (자동차부품)", 3, "ok"],
-  ["몰드베이스", "사출금형용 몰드베이스 (금형 틀만).", "8480.20-0000", "8480.20.00", .98, 12000, 9500, "B사 (가전)", 30, "ok"],
-  ["자동차 도어 프레스 금형", "자동차 도어 패널을 찍어내는 프레스(스탬핑) 금형. 금속 판재용.", "8207.30-0000", "8207.30.6095", .97, 220000, 168000, "A사 (자동차부품)", 2, "ai"],
-  ["소형 플라스틱 부품 사출금형", "소형 가전 버튼을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .86, 25000, 18500, "C사 (뷰티 패키징)", 20, "ai"]
+  ["자동차 범퍼 사출금형", "자동차 범퍼를 만드는 대형 플라스틱 사출금형. P20 강재, 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 180000, 140000, "Fordway Automotive (자동차부품)", 4, "ok"],
+  ["가전 하우징 사출금형", "냉장고 외장 하우징을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .90, 85000, 64000, "Whirlwind Appliance (가전)", 10, "ok"],
+  ["화장품 용기 다캐비티 사출금형", "화장품 뚜껑을 한 번에 16개 찍는 다캐비티 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .88, 60000, 44000, "Revlane Beauty Pack (화장품 용기)", 12, "ai"],
+  ["의료기기 부품 정밀 사출금형", "주사기 부품용 정밀 플라스틱 사출금형. 클린룸 대응.", "8480.71-0000", "8480.71.8045", .85, 120000, 86000, "Medtrix Devices (의료기기)", 5, "ai"],
+  ["고무 패킹 압축금형", "자동차 고무 패킹을 눌러 찍는 압축 성형 금형.", "8480.71-0000", "8480.71.8060", .93, 30000, 23000, "Fordway Automotive (자동차부품)", 15, "ok"],
+  ["PET 병 블로우 금형", "PET 생수병을 부풀려 만드는 블로우 금형.", "8480.79-0000", "8480.79.9010", .90, 45000, 33000, "Coastal Cola Bottling (음료)", 8, "ai"],
+  ["사출금형 교체용 코어·캐비티 세트", "기존 플라스틱 사출금형에 끼우는 교체용 코어·캐비티 세트.", "8480.71-0000", "8480.71.8045", .97, 8000, 5600, "Whirlwind Appliance (가전)", 40, "ai"],
+  ["알루미늄 다이캐스팅 금형", "알루미늄 하우징 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .95, 150000, 118000, "Fordway Automotive (자동차부품)", 3, "ok"],
+  ["몰드베이스", "사출금형용 몰드베이스 (금형 틀만).", "8480.20-0000", "8480.20.00", .98, 12000, 9500, "Whirlwind Appliance (가전)", 30, "ok"],
+  ["자동차 도어 프레스 금형", "자동차 도어 패널을 찍어내는 프레스(스탬핑) 금형. 금속 판재용.", "8207.30-0000", "8207.30.6095", .97, 220000, 168000, "Fordway Automotive (자동차부품)", 2, "ai"],
+  ["소형 플라스틱 부품 사출금형", "소형 가전 버튼을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .86, 25000, 18500, "Revlane Beauty Pack (화장품 용기)", 20, "ai"],
+  ["전기차 배터리 하우징 다이캐스팅 금형", "전기차 배터리 케이스를 만드는 대형 알루미늄 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .96, 260000, 205000, "Tesler EV Parts (전기차)", 2, "ok"],
+  ["전기차 도어 트림 사출금형", "전기차 실내 도어 트림을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .9, 140000, 104000, "Tesler EV Parts (전기차)", 3, "ai"],
+  ["자동차 램프 렌즈 사출금형", "헤드램프 렌즈를 만드는 고광택 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .91, 95000, 70000, "Fordway Automotive (자동차부품)", 4, "ai"],
+  ["굴착기 캐빈 패널 프레스 금형", "굴착기 운전석 철판을 찍어내는 프레스(스탬핑) 금형.", "8207.30-0000", "8207.30.6095", .98, 180000, 138000, "Caterpine Machinery (건설기계)", 2, "ai"],
+  ["금형 고정용 고장력 볼트 세트", "금형을 기계에 고정하는 M16 고장력 볼트 (합금강).", "7318.15-0000", "7318.15.80", 1, 900, 520, "Caterpine Machinery (건설기계)", 400, "ok"],
+  ["냉각수 제어 밸브 바디", "산업설비 냉각 라인용 스테인리스 밸브 바디 (가공품).", "8481.90-0000", "8481.90.9060", .95, 1200, 800, "Honeyway Controls (산업설비)", 300, "ai"],
+  ["유압 펌프 케이싱", "유압 펌프용 주철 케이싱 부품.", "8413.91-0000", "8413.91.9096", .9, 2500, 1700, "Honeyway Controls (산업설비)", 120, "ai"],
+  ["정밀 리니어 베어링 블록", "자동화 설비용 리니어 볼베어링 블록.", "8482.10-0000", "8482.10.5012", .98, 300, 190, "Honeyway Controls (산업설비)", 800, "ai"],
+  ["인슐린 펜 부품 정밀 사출금형", "인슐린 펜 외장 부품용 정밀 플라스틱 사출금형. 클린룸 대응.", "8480.71-0000", "8480.71.8045", .88, 130000, 92000, "Medtrix Devices (의료기기)", 3, "ai"],
+  ["음료 프리폼 48캐비티 사출금형", "음료용 프리폼을 한 번에 48개 찍는 플라스틱 사출금형. 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 210000, 160000, "Coastal Cola Bottling (음료)", 2, "ai"],
+  ["가전 도어 힌지 프레스 금형", "냉장고 도어 힌지 철판을 찍는 프로그레시브 프레스 금형.", "8207.30-0000", "8207.30.6095", .97, 75000, 56000, "Whirlwind Appliance (가전)", 4, "ai"]
 ];
+const DATA_VER = 2;
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -123,10 +185,13 @@ const fresh = () => ({
     return { id: "s" + i, name, desc, kr, hts, aiHts: hts, metal, price, cost, buyer, qty, status, conf: status === "ok" ? .9 : r.confidence, reason: r.reason, ask: r.ask, by: "rule" };
   }),
   rates: JSON.parse(JSON.stringify(RATES0)),
-  sel: "s2", open: {}, buyer: "B사 (가전)", basis: "inc", ratio: 50, filter: "all", q: "", sort: "inc", lossOnly: false, mailed: {}, notify: { rate: true, dday: true, weekly: false, voucher: false, ch: "카카오 알림톡" }, big: false, cur: "usd", fx: 1350, myEvents: [], calY: 0, calM: -1, calSel: "", newsF: "all"
+  sel: "s2", open: {}, buyer: "Whirlwind Appliance (가전)", basis: "inc", ratio: 50, filter: "all", q: "", sort: "inc", lossOnly: false, mailed: {}, notify: { rate: true, dday: true, weekly: false, voucher: false, ch: "카카오 알림톡" }, big: false, cur: "usd", fx: 1350, myEvents: [], calY: 0, calM: -1, calSel: "", newsF: "all"
 });
 let S = fresh();
-try { const v = JSON.parse(localStorage.getItem("margio-v3") || "null"); if (v && Array.isArray(v.items)) S = { ...S, ...v }; } catch (e) { }
+try { const v = JSON.parse(localStorage.getItem("margio-v3") || "null"); if (v && Array.isArray(v.items)) {
+  if ((v.dataVer || 1) < DATA_VER) { const f = fresh(), own = v.items.filter((x) => !/^s\d+$/.test(x.id)); v.items = [...f.items, ...own]; v.buyer = f.buyer; v.sel = f.sel; v.mailed = {}; v.open = {}; }
+  S = { ...S, ...v }; } } catch (e) { }
+if (S.dataVer !== DATA_VER) { S.dataVer = DATA_VER; try { localStorage.setItem("margio-v3", JSON.stringify(S)); } catch (e) { } }
 const save = () => { try { localStorage.setItem("margio-v3", JSON.stringify(S)); } catch (e) { } };
 
 /* ---------- 계산 ---------- */
@@ -640,7 +705,7 @@ document.addEventListener("click", (e) => { const t = e.target.closest(".term");
 
 /* ---------- 엑셀로 한 번에 올리기 ---------- */
 const BULK_HEAD = ["품목명", "제품 설명", "한국 HS", "금속 무게(%)", "단가(USD)", "원가(USD)", "연간 수량", "바이어"];
-const BULK_EX = [["냉장고 도어 사출금형", "냉장고 문 손잡이용 플라스틱 사출금형", "8480.71-0000", "90", "70000", "52000", "6", "B사 (가전)"], ["샴푸 용기 블로우 금형", "샴푸 병을 부풀려 만드는 금형", "8480.79-0000", "88", "40000", "30000", "5", "C사 (뷰티 패키징)"]];
+const BULK_EX = [["냉장고 도어 사출금형", "냉장고 문 손잡이용 플라스틱 사출금형", "8480.71-0000", "90", "70000", "52000", "6", "Whirlwind Appliance (가전)"], ["샴푸 용기 블로우 금형", "샴푸 병을 부풀려 만드는 금형", "8480.79-0000", "88", "40000", "30000", "5", "Revlane Beauty Pack (화장품 용기)"]];
 function parseTable(txt) {
   const lines = txt.replace(/\r/g, "").split("\n").filter((l) => l.trim());
   const sep = lines[0] && lines[0].includes("\t") ? "\t" : ",";
@@ -757,17 +822,21 @@ function openSupport() {
   $("vNoti").onclick = () => { S.notify.voucher = true; save(); renderNoti(); $("vNoti").textContent = "알림 신청됨 ✓"; toast("2027년 수출바우처 공고가 나오면 알려드릴게요"); };
 }
 /* ---------- 관세 코드표 ---------- */
+let codeQ = "", codeG = "all";
 function codesHTML(g) {
   const mine = (S.company && S.company.groups) || [];
-  const list = CODES.filter((c) => g === "all" || (g === "mine" ? mine.includes(c.grp) : c.grp === g));
-  return `<div class="chips" style="margin-bottom:12px">${[...(mine.length ? ["mine"] : []), "all", ...GRPS].map((x) => `<button type="button" data-cg="${esc(x)}" aria-pressed="${x === g}">${x === "all" ? "전체" : x === "mine" ? "우리 품목" : esc(x)} <em>${x === "all" ? CODES.length : x === "mine" ? CODES.filter((c) => mine.includes(c.grp)).length : CODES.filter((c) => c.grp === x).length}</em></button>`).join("")}</div>
-  <div class="scroll"><table class="tbl" style="min-width:560px"><thead><tr><th>미국 HTS</th><th>품목</th><th>부속서</th><th class="n">지금~2027</th><th class="n">2028~</th></tr></thead><tbody>${list.map((c) => { const r = S.rates[c.annex]; const inf = c.src.includes("추론");
+  const qq = codeQ.trim().toLowerCase();
+  const list = CODES.filter((c) => (qq || g === "all" || (g === "mine" ? mine.includes(c.grp) : c.grp === g)) && (!qq || (c.hts + c.name + c.kr).toLowerCase().includes(qq))).sort((a, b) => GRPS.indexOf(a.grp) - GRPS.indexOf(b.grp) || a.hts.localeCompare(b.hts));
+  return `<div class="search" style="margin-bottom:10px">${ic("search")}<input id="codeQ" type="search" placeholder="코드나 품목 이름으로 찾기 (예: 8482, 볼트)" value="${esc(codeQ)}" aria-label="코드 찾기"></div><div class="chips" style="margin-bottom:12px">${[...(mine.length ? ["mine"] : []), "all", ...GRPS].map((x) => `<button type="button" data-cg="${esc(x)}" aria-pressed="${x === g}">${x === "all" ? "전체" : x === "mine" ? "우리 품목" : esc(x)} <em>${x === "all" ? CODES.length : x === "mine" ? CODES.filter((c) => mine.includes(c.grp)).length : CODES.filter((c) => c.grp === x).length}</em></button>`).join("")}</div>
+  <div class="scroll"><table class="tbl" style="min-width:560px"><thead><tr><th>미국 HTS</th><th>품목</th><th>부속서</th><th class="n">지금~2027</th><th class="n">2028~</th></tr></thead><tbody>${list.length ? "" : '<tr><td colspan="5" class="empty">찾는 코드가 없어요</td></tr>'}${list.map((c) => { const r = S.rates[c.annex]; const inf = c.src.includes("추론");
     return `<tr><td class="num" style="white-space:nowrap">${esc(c.hts)}</td><td style="min-width:200px"><span style="display:flex;gap:10px;align-items:center"><span class="tile gray" style="width:30px;height:30px;flex:none">${ic(c.icon)}</span><span>${esc(c.name)}<br><span class="muted" style="font-size:12px">${esc(c.grp)}</span></span></span></td><td style="white-space:nowrap"><span class="badge ${inf ? "ai" : "track"}">${inf ? "추론 · " : ""}${esc(c.annex)}</span></td><td class="n">${pct(r[0])}</td><td class="n">${pct(r[1])}</td></tr>`; }).join("")}</tbody></table></div>
   <p class="muted" style="margin:10px 0 0;line-height:1.6">· 확정: 2026년 4월 백악관 부속서(I-A·I-B·III)와 6월 관보(2026-11314)의 부속서 III 목록에 실린 코드예요.<br>· 추론: 목록에 없어서 일반(301조) 트랙으로 본 코드예요. 관세사 확인이 필요해요.<br>· I-B·III는 72·73·74·76류가 아니면 금속 무게 15% 미만일 때 일반 트랙이 돼요. 표는 금속 15% 이상 기준이에요.<br>· 건설·농업용 이동 장비(부속서 I-C, 2026년 6월 신설)는 이 표에 없어요.</p>`;
 }
 function openCodes(g = (S.company && S.company.groups && S.company.groups.length) ? "mine" : "all") {
   openModal("관세 코드표", `금형부터 기계 부품까지 ${CODES.length}개 · 세율은 지금 가정 기준`, "sheet", codesHTML(g));
-  $("modalBody").onclick = (e) => { const b = e.target.closest("[data-cg]"); if (b) $("modalBody").innerHTML = codesHTML(b.dataset.cg); };
+  codeG = g; codeQ = "";
+  $("modalBody").onclick = (e) => { const b = e.target.closest("[data-cg]"); if (b) { codeG = b.dataset.cg; $("modalBody").innerHTML = codesHTML(codeG); } };
+  $("modalBody").oninput = (e) => { if (e.target.id !== "codeQ") return; codeQ = e.target.value; const pos = e.target.selectionStart; $("modalBody").innerHTML = codesHTML(codeG); const f = $("codeQ"); f.focus(); f.setSelectionRange(pos, pos); };
 }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-open-modal]"); if (!b) return; ({ broker: openBroker, report: openReport, support: openSupport, codes: () => openCodes() })[b.dataset.openModal](); });
 
@@ -950,7 +1019,7 @@ function renderSu() {
     body = `<div class="su-done"><span class="su-ok">${ic("check")}</span><h1>${esc(d.name)},<br>등록을 마쳤어요</h1><p class="su-sub">이제 품목만 올리면 2028년 관세 영향을 계산해 드려요</p></div>
       <div class="su-sum"><div><span>사업자등록번호</span><b>${esc(bizFmt(d.biz).slice(0, 7))}*****</b></div><div><span>미국 수출 품목</span><b>${esc(d.groups.join(", "))}</b></div><div><span>미국 수출 규모</span><b>${esc(sz)}</b></div><div><span>관세 내는 쪽</span><b>${esc(py)}</b></div></div>
       <h3 class="su-h3">이제 할 일</h3><ol class="su-todo"><li><span class="n">1</span>우리 품목 올리기 <small>엑셀 붙여넣기 · 하나씩 추가</small></li><li><span class="n">2</span>AI가 고른 미국 코드 확인하기</li><li><span class="n">3</span>2028년 영향 보고 바이어와 협상하기</li></ol>
-      <label class="su-clear"><input type="checkbox" id="suClear" checked> 예시 품목 11개는 지우고 시작할게요</label>`;
+      <label class="su-clear"><input type="checkbox" id="suClear" checked> 예시 품목 ${S.items.filter((x) => /^s\d+$/.test(x.id)).length}개는 지우고 시작할게요</label>`;
     cta = `<button type="button" class="btn wide big" data-su="upload">${ic("sheet")}엑셀로 우리 품목 올리기</button><button type="button" class="btn ghost wide" data-su="practice">예시 품목으로 먼저 연습할게요</button>`;
   }
   $("su").innerHTML = `<div class="su-in-wrap">${top}<div class="su-body">${body}</div><div class="su-cta">${cta}</div></div>`;

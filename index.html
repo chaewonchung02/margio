@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 <!-- 아이콘 (두 톤, 둥근 모서리) -->
@@ -104,7 +104,7 @@
 
 <!-- 1. 품목 분류 -->
 <section id="classify">
-  <div class="sec-head"><div><h1>품목 분류</h1><p class="lead">품목을 고르면 미국 <button type="button" class="term" data-term="HTS">HTS 코드</button> 후보와 판단 근거가 나와요. AI 추천은 확인해야 계산에 확정돼요.</p></div></div>
+  <div class="sec-head"><div><h1>품목 분류</h1><p class="lead">품목을 고르면 미국 <button type="button" class="term" data-term="HTS">HTS 코드</button> 후보와 판단 근거가 나와요. AI·규칙 추천은 사람이 확인해야 계산에 확정돼요.</p></div></div>
   <div class="hero-card slim" id="heroC"></div>
   <div class="split">
     <aside class="panel list-panel">
@@ -119,11 +119,12 @@
           <label>제품 설명<textarea name="desc" required placeholder="무엇을 만드는 금형인지, 재질, 방식"></textarea></label>
           <div class="two">
             <label>한국 HS<select name="kr" id="krSel"><option value="">모름</option></select></label>
-            <label>금속 무게 (%)<input name="metal" type="number" min="0" max="100" value="90"></label>
+            <label>금속 무게 (%)<input name="metal" type="number" min="0" max="100" step="0.01" value="90" required></label>
             <label>단가 (USD)<input name="price" type="number" min="0" step="100" value="50000"></label>
             <label>원가 (USD)<input name="cost" type="number" min="0" step="100" value="38000"></label>
             <label>연간 수량<input name="qty" type="number" min="1" value="1"></label>
             <label>바이어<input name="buyer" value="신규 바이어"></label>
+            <label>미국 관세 내는 쪽<select name="payer"><option value="">모름 (우리가 낸다고 계산)</option><option value="us">우리 회사 (DDP)</option><option value="buyer">바이어 (FCA·FOB·DAP)</option></select></label>
           </div>
           <button type="submit" class="btn wide"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>AI로 분류하고 추가</button>
         </form>
@@ -270,6 +271,6 @@
 <div class="scrim" id="scrim" hidden></div>
 <div class="su" id="su" hidden role="dialog" aria-modal="true" aria-label="회사 등록"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

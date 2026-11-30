@@ -619,3 +619,11 @@ body.su-on .fab,body.su-on .bottom-cta{display:none!important}
 .sup.tools{border:1px solid var(--blue-soft);background:#F7F9FF}
 @media(max-width:760px){.acc-sum{grid-template-columns:1fr}}
 .sc .sf span{font-size:14px;white-space:nowrap}
+/* 17차: 관세 내는 쪽 · 설명 보완 · 엑셀 오류 */
+.payseg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--sub)}
+.payseg button{border:1px solid var(--line,#E5E8EB);background:#fff;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.payseg button[aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink)}
+.needbox{display:flex;gap:6px;align-items:flex-start;background:#FFF7E6;color:#8A5A00;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5;margin:10px 0 0}
+.needbox .ic{width:16px;height:16px;flex:none;margin-top:1px}
+.bulkerr{margin:8px 0 6px;padding-left:18px;color:var(--red);font-size:13px;line-height:1.6}
+.tbl th small{display:block;font-weight:500;font-size:11px;color:var(--sub)}

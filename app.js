@@ -159,7 +159,17 @@ const SAMPLE = [
   ["음료 프리폼 48캐비티 사출금형", "음료용 프리폼을 한 번에 48개 찍는 플라스틱 사출금형. 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 210000, 160000, "E사 (음료)", 2, "ai"],
   ["가전 도어 힌지 프레스 금형", "냉장고 도어 힌지 철판을 찍는 프로그레시브 프레스 금형.", "8207.30-0000", "8207.30.6095", .97, 75000, 56000, "B사 (가전)", 4, "ai"]
 ];
-const DATA_VER = 3;
+const BUYERS = {
+  "A사 (자동차부품)": { c1: "#5B9DFF", c2: "#1E5BE6", g: "car", city: "미국 미시간", term: "DDP", note: "자동차 부품 회사지만 우리가 파는 건 부품을 찍는 금형(8480·8207)이에요. 그래서 자동차 232조(부품 15%)가 아니라 금속 232조 부속서가 붙어요." },
+  "B사 (가전)": { c1: "#3DDC97", c2: "#0FA968", g: "fridge", city: "미국 켄터키", term: "DDP" },
+  "C사 (화장품 용기)": { c1: "#FF8DB8", c2: "#E8457F", g: "beauty", city: "미국 뉴저지", term: "FCA" },
+  "D사 (의료기기)": { c1: "#4FD8E8", c2: "#0B9DB3", g: "medical", city: "미국 미네소타", term: "DDP" },
+  "E사 (음료)": { c1: "#FFB05A", c2: "#F27A0C", g: "drink", city: "미국 조지아", term: "FOB" },
+  "F사 (전기차)": { c1: "#A48CFF", c2: "#6B4DF0", g: "ev", city: "미국 텍사스", term: "DDP", note: "전기차 회사지만 우리가 파는 건 금형이에요. 자동차 232조가 아니라 금속 232조 부속서 III(금형)·일반 트랙(다이캐스팅 금형)으로 계산했어요." },
+  "G사 (건설기계)": { c1: "#FFD24D", c2: "#E5A500", g: "dig", city: "미국 일리노이", term: "FCA", note: "건설기계 회사지만 우리가 파는 건 금형·볼트예요. 건설·농업 기계 완제품용 부속서 I-C가 아니라 각 품목 코드대로 계산했어요." },
+  "H사 (산업설비)": { c1: "#8C9AAE", c2: "#4E5968", g: "plant", city: "미국 노스캐롤라이나", term: "DAP" }
+};
+const DATA_VER = 4;
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -176,8 +186,8 @@ const hasThr = (c) => (c.annex === "부속서 III" || c.annex === "부속서 I-B
 const track = (c, metal) => hasThr(c) && metal < THR ? "일반(301조)" : c.annex;
 const ruleText = (c, metal) => c.annex === "일반(301조)" ? "부속서 목록에 없어서 일반(301조) 트랙으로 계산해요."
   : !hasThr(c) ? `${c.annex}는 금속 무게 기준 없이 전체 가격에 매겨요.`
-  : `금속 무게 ${pct(metal)}${metal >= THR ? "가 기준(15%) 이상이라 부속서에 남아요." : "가 기준(15%) 미만이라 부속서에서 빠져 일반 트랙이 돼요."}`;
-const ruleShort = (c, metal) => hasThr(c) ? `금속 ${pct(metal)} ${metal >= THR ? "≥ 15% → 부속서 유지" : "< 15% → 일반 트랙"}<br>` : c.annex === "부속서 I-A" ? "I-A는 금속 무게 기준 없음<br>" : "";
+  : `금속 무게 ${fmtM(metal)}${metal >= THR ? "가 기준(15%) 이상이라 부속서에 남아요." : "가 기준(15%) 미만이라 부속서에서 빠져 일반 트랙이 돼요."}`;
+const ruleShort = (c, metal) => hasThr(c) ? `금속 ${fmtM(metal)} ${metal >= THR ? "≥ 15% → 부속서 유지" : "< 15% → 일반 트랙"}<br>` : c.annex === "부속서 I-A" ? "I-A는 금속 무게 기준 없음<br>" : "";
 const CN = () => (S.company && S.company.name) || "이화정밀금형";
 const CNfull = () => (S.company && S.company.name) || "(가상) 이화정밀금형";
 const CNen = () => (S.company && (S.company.en || S.company.name)) || "Ewha Precision Mold (sample company)";
@@ -186,8 +196,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- 규칙 분류 (AI가 없을 때) ---------- */
 const RULES = [
-  [/사출성형기|사출기|성형기계/, "8477.10.90", "금형이 아니라 금형을 거는 사출성형기로 봤어요. 6월 부속서 III라 2028년에 올라요.", 1],
   [/(성형기|사출기).*(부품|플래튼|베이스|클램프)/, "8477.90.25", "사출성형기 부품(베이스·플래튼 등)으로 봤어요.", 1],
+  [/사출성형기|사출기|성형기계/, "8477.10.90", "금형이 아니라 금형을 거는 사출성형기로 봤어요. 6월 부속서 III라 2028년에 올라요.", 1],
   [/머시닝|공작기계|CNC/i, "8457.10.00", "머시닝센터로 봤어요.", 1],
   [/압연롤|압연기/, "8455.30.00", "압연기용 롤로 봤어요.", 1],
   [/로봇/, "8428.70.00", "산업용 로봇으로 봤어요.", 1],
@@ -231,7 +241,7 @@ const RULES = [
 ];
 function ruleClassify(desc, kr) {
   const t = String(desc).replace(/\s/g, "");
-  let hts = "8480.71.8045", reason = "'사출'과 '플라스틱'이 보여서 플라스틱용 사출 금형으로 봤어요.", ask = "사출인지 압축인지, 플라스틱용인지 금속용인지 확인해 주세요.";
+  let hts = "", reason = "", ask = "사출인지 압축인지, 플라스틱용인지 금속용인지 확인해 주세요.", need = false;
   const isMold = /금형|몰드|mold/i.test(t);
   const hit = RULES.find(([re, , , noMold]) => re.test(t) && !(noMold && isMold));
   if (hit) { hts = hit[1]; reason = hit[2]; const g = code(hts).grp; if (g !== "금형") ask = g === "프레스 금형·다이" ? "금속 판재를 찍는 금형인지(8207), 플라스틱·고무용 금형인지(8480) 확인해 주세요." : "재질(철강·알루미늄)과 금속 무게, 완제품인지 부품인지 확인해 주세요."; }
@@ -240,16 +250,18 @@ function ruleClassify(desc, kr) {
   else if (/블로우|PET|병/.test(t)) { hts = "8480.79.9010"; reason = "병을 부풀려 만드는 블로우 금형으로 봤어요."; }
   else if (/주철관|원심/.test(t)) { hts = "8480.49.0010"; reason = "주철관 원심주조용 금형으로 봤어요."; }
   else if (/압축|패킹/.test(t)) { hts = "8480.71.8060"; reason = "눌러서 찍어내는 압축 성형 금형으로 봤어요."; }
+  else if (/사출|플라스틱|injection/i.test(t)) { hts = "8480.71.8045"; reason = "'사출'이나 '플라스틱'이 보여서 플라스틱용 사출 금형으로 봤어요."; }
+  if (!hts) { need = true; const k = kr && CODES.find((c) => c.kr === kr); hts = k ? k.hts : "8480.71.8045"; reason = `설명에서 금형 종류나 품목을 알 수 있는 단서를 못 찾았어요.${k ? " 한국 HS에 맞는 첫 후보를 임시로 넣었어요." : " 임시로 사출 금형 코드를 넣었어요."} 설명을 보완해 주세요.`; ask = "무엇을 만드는 금형인지(사출·압축·다이캐스팅·프레스 등), 재질과 완제품 여부를 적어 주세요."; }
   if (/교체|코어|캐비티세트/.test(t)) reason += " 금형 부품 세트라 부품 코드로 따로 볼 수도 있어요.";
-  if (kr && code(hts).kr !== kr) { const alt = CODES.find((c) => c.kr === kr); if (alt) { hts = alt.hts; reason += " 한국 HS 코드에 맞춰 조정했어요."; } }
-  return { hts, confidence: .6, reason, ask, by: "rule" };
+  if (!need && kr && code(hts).kr !== kr) { const alt = CODES.find((c) => c.kr === kr); if (alt) { hts = alt.hts; reason += " 한국 HS 코드에 맞춰 조정했어요."; } }
+  return { hts, confidence: null, reason, ask, by: "rule", need };
 }
 
 /* ---------- 상태 ---------- */
 const fresh = () => ({
   items: SAMPLE.map(([name, desc, kr, hts, metal, price, cost, buyer, qty, status], i) => {
     const r = ruleClassify(desc, kr);
-    return { id: "s" + i, name, desc, kr, hts, aiHts: hts, metal, price, cost, buyer, qty, status, conf: status === "ok" ? .9 : r.confidence, reason: r.reason, ask: r.ask, by: "rule" };
+    return { id: "s" + i, name, desc, kr, hts, aiHts: hts, metal, price, cost, buyer, qty, status, payer: (BUYERS[buyer] || {}).term === "DDP" ? "us" : "buyer", conf: null, need: r.need, reason: r.reason, ask: r.ask, by: "rule" };
   }),
   rates: JSON.parse(JSON.stringify(RATES0)),
   sel: "s2", open: {}, buyer: "B사 (가전)", basis: "inc", ratio: 50, filter: "all", q: "", sort: "inc", lossOnly: false, mailed: {}, notify: { rate: true, dday: true, weekly: false, voucher: false, ch: "카카오 알림톡" }, big: false, cur: "usd", fx: 1350, myEvents: [], calY: 0, calM: -1, calSel: "", newsF: "all"
@@ -273,16 +285,6 @@ const BG = {
   plant: '<path d="M4 20V11l4.5 3V11l4.5 3V8h3.5v-3.5h2.5V20z" fill="#fff"/><rect x="7" y="16.5" width="2" height="2" rx=".5" fill="var(--c2)" opacity=".5"/><rect x="11" y="16.5" width="2" height="2" rx=".5" fill="var(--c2)" opacity=".5"/>',
   all: '<rect x="5" y="5" width="6" height="6" rx="1.8" fill="#fff"/><rect x="13" y="5" width="6" height="6" rx="1.8" fill="#fff" opacity=".75"/><rect x="5" y="13" width="6" height="6" rx="1.8" fill="#fff" opacity=".75"/><rect x="13" y="13" width="6" height="6" rx="1.8" fill="#fff" opacity=".5"/>'
 };
-const BUYERS = {
-  "A사 (자동차부품)": { c1: "#5B9DFF", c2: "#1E5BE6", g: "car", city: "미국 미시간", term: "DDP", note: "자동차 부품 회사지만 우리가 파는 건 부품을 찍는 금형(8480·8207)이에요. 그래서 자동차 232조(부품 15%)가 아니라 금속 232조 부속서가 붙어요." },
-  "B사 (가전)": { c1: "#3DDC97", c2: "#0FA968", g: "fridge", city: "미국 켄터키", term: "DDP" },
-  "C사 (화장품 용기)": { c1: "#FF8DB8", c2: "#E8457F", g: "beauty", city: "미국 뉴저지", term: "FCA" },
-  "D사 (의료기기)": { c1: "#4FD8E8", c2: "#0B9DB3", g: "medical", city: "미국 미네소타", term: "DDP" },
-  "E사 (음료)": { c1: "#FFB05A", c2: "#F27A0C", g: "drink", city: "미국 조지아", term: "FOB" },
-  "F사 (전기차)": { c1: "#A48CFF", c2: "#6B4DF0", g: "ev", city: "미국 텍사스", term: "DDP", note: "전기차 회사지만 우리가 파는 건 금형이에요. 자동차 232조가 아니라 금속 232조 부속서 III(금형)·일반 트랙(다이캐스팅 금형)으로 계산했어요." },
-  "G사 (건설기계)": { c1: "#FFD24D", c2: "#E5A500", g: "dig", city: "미국 일리노이", term: "FCA", note: "건설기계 회사지만 우리가 파는 건 금형·볼트예요. 건설·농업 기계 완제품용 부속서 I-C가 아니라 각 품목 코드대로 계산했어요." },
-  "H사 (산업설비)": { c1: "#8C9AAE", c2: "#4E5968", g: "plant", city: "미국 노스캐롤라이나", term: "DAP" }
-};
 const splitBuyer = (b) => { const m = String(b).match(/^(.+?)\s*\((.+)\)$/); return m ? [m[1], m[2]] : [String(b), ""]; };
 function blogo(b, size = 44) {
   const k = b === "__all" ? { c1: "#4A5468", c2: "#191F28", g: "all" } : BUYERS[b];
@@ -291,11 +293,18 @@ function blogo(b, size = 44) {
 }
 
 /* ---------- 계산 ---------- */
+/* 관세 내는 쪽: us(우리·DDP) / buyer(바이어가 수입자·FCA·FOB·DAP) / ""(미확인 → 우리가 낸다고 가정) */
+const payerOf = (it) => it.payer === "us" || it.payer === "buyer" ? it.payer : (S.company && (S.company.payer === "us" || S.company.payer === "buyer") ? S.company.payer : "");
+const PYL = { us: "우리 회사 부담", buyer: "바이어 부담", "": "부담자 미확인" };
+/* c* = 미국 통관 때 붙는 관세 전체, d*·inc = 그중 우리 회사가 직접 내는 몫, p* = 우리 이익 */
 function calc(it) {
-  const c = code(it.hts), t = track(c, it.metal), r = S.rates[t];
-  const K = it.price - it.cost, L = it.price * r[0], M = it.price * r[1];
-  return { c, t, now: r[0], fut: r[1], K, L, M, rev: it.price * it.qty, dNow: L * it.qty, dFut: M * it.qty, inc: (M - L) * it.qty, pNow: (K - L) * it.qty, pFut: (K - M) * it.qty };
+  const c = code(it.hts), t = track(c, it.metal), r = S.rates[t], py = payerOf(it), mine = py === "buyer" ? 0 : 1;
+  const K = it.price - it.cost, L = it.price * r[0], M = it.price * r[1], q = it.qty;
+  return { c, t, now: r[0], fut: r[1], K, L, M, py, mine, rev: it.price * q, cNow: L * q, cFut: M * q, cInc: (M - L) * q, dNow: L * q * mine, dFut: M * q * mine, inc: (M - L) * q * mine, pNow: (K - L * mine) * q, pFut: (K - M * mine) * q };
 }
+/* 적자 전환 = 지금 이익 0 이상 → 2028 이익 0 미만 (원래 적자인 품목은 빼요) */
+const newLoss = (r) => r.pNow >= 0 && r.pFut < 0;
+const fmtM = (m) => `${+(m * 100).toFixed(2)}%`;
 const sum = (rows, f) => rows.reduce((a, x) => a + f(x), 0);
 const todo = () => S.items.filter((x) => x.status !== "ok");
 
@@ -327,7 +336,7 @@ function renderCta(view) {
 /* ---------- 진행 단계 ---------- */
 function renderJourney(view) {
   const ok = S.items.length - todo().length, rows = S.items.map((it) => ({ it, r: calc(it) }));
-  const loss = rows.filter((x) => x.r.pFut < 0).length, buyers = [...new Set(S.items.map((x) => x.buyer))], mailed = buyers.filter((b) => S.mailed[b]).length;
+  const loss = rows.filter((x) => newLoss(x.r)).length, buyers = [...new Set(S.items.map((x) => x.buyer))], mailed = buyers.filter((b) => S.mailed[b]).length;
   const steps = [
     ["classify", "check", "품목 확인", `${ok}/${S.items.length}개 확인`, S.items.length ? ok / S.items.length : 0],
     ["analysis", "chart", "관세 분석", loss ? `적자 전환 ${loss}개` : "적자 품목 없음", ok === S.items.length ? 1 : .5],
@@ -363,7 +372,7 @@ function renderList() {
   const list = visibleItems();
   $("itemList").innerHTML = list.length ? list.map((it) => `<li><button type="button" data-id="${esc(it.id)}" aria-current="${it.id === S.sel}">
     ${tile(it)}<span class="txt"><span class="nm">${esc(it.name)}</span><span class="cd">${esc(it.hts)}</span></span>
-    ${it.status === "ok" ? `<span class="okmark" title="확인 완료" aria-label="확인 완료">${ic("check")}</span>` : `<span class="badge ai">AI 추천</span>`}</button></li>`).join("")
+    ${it.status === "ok" ? `<span class="okmark" title="확인 완료" aria-label="확인 완료">${ic("check")}</span>` : `<span class="badge ai">${it.by === "ai" ? "AI 추천" : "규칙 추천"}</span>`}</button></li>`).join("")
     : `<li class="empty">조건에 맞는 품목이 없어요</li>`;
 }
 function candidates(it) {
@@ -377,25 +386,25 @@ function renderDetail() {
   const it = S.items.find((x) => x.id === S.sel) || S.items[0];
   if (!it) { $("detail").innerHTML = '<p class="empty">품목을 추가해 주세요.</p>'; return; }
   S.sel = it.id;
-  const r = calc(it), cf = Math.round((it.conf || 0) * 100), diff = it.status === "ok" && it.hts !== it.aiHts, n = todo().length;
+  const r = calc(it), diff = it.status === "ok" && it.hts !== it.aiHts, n = todo().length;
   const field = (k, label, v, step) => `<label>${label}<input data-f="${k}" type="number" step="${step}" value="${v}"></label>`;
   $("detail").innerHTML = `
     <div class="d-head">${tile(it)}<div>
-      <h2>${esc(it.name)} ${it.status === "ok" ? `<span class="badge ok">${ic("check")}사용자 확인 완료</span>` : `<span class="badge ai">${ic("spark")}AI 추천 · 확인 전</span>`}</h2>
-      <p>${esc(it.desc)}</p><p class="muted">한국 HS ${esc(it.kr || "모름")} · 바이어 ${esc(it.buyer)}</p>${BUYERS[it.buyer] && BUYERS[it.buyer].note ? `<p class="bnote">${ic("alert")}${esc(BUYERS[it.buyer].note)}</p>` : ""}</div></div>
-    <div class="dl">${field("metal", "금속 무게 (%)", Math.round(it.metal * 100), 1)}${field("price", "단가 (USD)", it.price, 100)}${field("cost", "원가 (USD)", it.cost, 100)}${field("qty", "연간 수량", it.qty, 1)}</div>
+      <h2>${esc(it.name)} ${it.status === "ok" ? `<span class="badge ok">${ic("check")}사용자 확인 완료</span>` : `<span class="badge ai">${ic("spark")}${it.by === "ai" ? "AI 추천" : "규칙 추천"} · 확인 전</span>`}</h2>
+      <p>${esc(it.desc)}</p><p class="muted">한국 HS ${esc(it.kr || "모름")} · 바이어 ${esc(it.buyer)}</p><div class="payseg">미국 관세 내는 쪽 ${[["us", "우리 (DDP)"], ["buyer", "바이어 (FCA·FOB·DAP)"], ["", "모름"]].map(([v, l]) => `<button type="button" data-pay="${v}" aria-pressed="${(it.payer || "") === v}">${l}</button>`).join("")}${payerOf(it) ? "" : `<small class="muted">모르면 우리가 낸다고 보고 계산해요</small>`}</div>${BUYERS[it.buyer] && BUYERS[it.buyer].note ? `<p class="bnote">${ic("alert")}${esc(BUYERS[it.buyer].note)}</p>` : ""}</div></div>
+    <div class="dl">${field("metal", "금속 무게 (%)", +(it.metal * 100).toFixed(2), 0.01)}${field("price", "단가 (USD)", it.price, 100)}${field("cost", "원가 (USD)", it.cost, 100)}${field("qty", "연간 수량", it.qty, 1)}</div>
     <h2 class="mini" style="margin:0">미국 HTS 후보</h2>
     <div class="cands">${candidates(it).map((c) => {
       const t = track(c, it.metal), rr = S.rates[t], chosen = c.hts === it.hts, isAi = c.hts === it.aiHts, done = chosen && it.status === "ok";
       return `<div class="cand ${chosen ? "pick" : ""}"><span class="tile ${chosen ? "" : "gray"}">${ic(c.icon)}</span>
-        <div class="body"><span class="code">${esc(c.hts)}</span> ${isAi ? `<span class="badge ai">${ic("spark")}AI 추천</span>` : ""} ${done ? `<span class="badge ok">${ic("check")}확인됨</span>` : ""}
+        <div class="body"><span class="code">${esc(c.hts)}</span> ${isAi ? `<span class="badge ai">${ic("spark")}${it.by === "ai" ? "AI 추천" : "규칙 추천"}</span>` : ""} ${done ? `<span class="badge ok">${ic("check")}확인됨</span>` : ""}
           <div class="meta">${esc(c.name)} · ${esc(t)} · 지금 ${pct(rr[0])} → 2028 ${pct(rr[1])}</div></div>
         ${done ? '<span class="muted">계산에 사용 중</span>' : `<button type="button" class="btn ${isAi ? "" : "ghost"}" data-confirm="${esc(c.hts)}">${isAi && n > 1 ? "확인하고 다음" : "이 코드로 확인"}</button>`}</div>`;
     }).join("")}</div>
     <div class="why"><h3>${ic("spark")}${it.by === "ai" ? "AI 판단 근거" : "판단 근거 · 키워드 규칙"}</h3><p>${esc(it.reason)}</p>
-      <div class="conf">확신도 <i><b style="width:${cf}%"></b></i> ${cf}%</div>${it.ask ? `<p class="muted" style="margin-top:8px">확인할 점 · ${esc(it.ask)}</p>` : ""}
+      ${it.need ? `<p class="needbox">${ic("alert")}설명에서 금형 종류(사출·압축·다이캐스팅·프레스 등)를 못 찾았어요. 품목 설명을 보완하고 다시 판단해 주세요.</p>` : ""}<p class="muted" style="margin-top:8px">${it.by === "ai" ? "AI가 코드표 안의 후보 중에서 골랐어요. AI가 말한 확신도는 검증되지 않아서 숫자로 보여주지 않아요." : "설명 속 단어로 고른 규칙 추천이에요. AI 판단이 아니에요."}</p>${it.ask ? `<p class="muted" style="margin-top:8px">확인할 점 · ${esc(it.ask)}</p>` : ""}
     <h3 style="margin-top:14px">${ic("chart")}세율 규칙</h3><p>${esc(r.c.hts)}는 ${esc(r.c.src)}에 따라 <b>${esc(r.c.annex)}</b>예요. ${ruleText(r.c, it.metal)}</p>
-      ${diff ? '<p class="muted" style="margin-top:6px">사용자가 AI 추천과 다른 코드로 확인했어요.</p>' : ""}</div>
+      ${diff ? '<p class="muted" style="margin-top:6px">사용자가 추천과 다른 코드로 확인했어요.</p>' : ""}</div>
     <div class="row"><button type="button" class="btn ghost" id="reAi">${ic("spark")}AI로 다시 판단</button></div>`;
 }
 function goNext() {
@@ -411,6 +420,7 @@ $("q").addEventListener("input", (e) => { S.q = e.target.value; renderList(); })
 $("itemList").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (!b) return; S.sel = b.dataset.id; save(); renderList(); renderDetail(); });
 $("detail").addEventListener("click", async (e) => {
   const it = S.items.find((x) => x.id === S.sel); if (!it) return;
+  const pb = e.target.closest("[data-pay]"); if (pb) { it.payer = pb.dataset.pay; save(); renderAll(); toast(pb.dataset.pay ? `관세를 ${pb.dataset.pay === "us" ? "우리가" : "바이어가"} 내는 걸로 계산해요` : "관세 내는 쪽을 '모름'으로 바꿨어요. 우리가 낸다고 보고 계산해요"); return; }
   if (e.target.closest("[data-next]")) { goNext(); return; }
   const c = e.target.closest("[data-confirm]");
   if (c) {
@@ -424,7 +434,7 @@ $("detail").addEventListener("click", async (e) => {
   if (re) {
     re.disabled = true; re.innerHTML = `${ic("spark")}AI가 설명을 읽고 있어요`;
     const o = (await aiClassify(it.desc, it.kr)) || ruleClassify(it.desc, it.kr);
-    Object.assign(it, { aiHts: o.hts, hts: o.hts, conf: o.confidence, reason: o.reason, ask: o.ask, by: o.by, status: "ai" });
+    Object.assign(it, { aiHts: o.hts, hts: o.hts, conf: o.confidence, reason: o.reason, ask: o.ask, by: o.by, need: !!o.need, status: "ai" });
     save(); renderAll(); toast(o.by === "ai" ? "AI가 다시 판단했어요" : "AI 연결이 없어서 규칙으로 다시 판단했어요");
   }
 });
@@ -439,7 +449,8 @@ $("addForm").addEventListener("submit", async (e) => {
   btn.disabled = true; btn.innerHTML = `${ic("spark")}AI가 분류하고 있어요`;
   const desc = String(f.get("desc")), kr = String(f.get("kr"));
   const o = (await aiClassify(desc, kr)) || ruleClassify(desc, kr);
-  const it = { id: "u" + Date.now(), name: String(f.get("name")), desc, kr: kr || code(o.hts).kr, hts: o.hts, aiHts: o.hts, metal: (+f.get("metal") || 0) / 100, price: +f.get("price") || 0, cost: +f.get("cost") || 0, buyer: String(f.get("buyer") || "신규 바이어"), qty: +f.get("qty") || 1, status: "ai", conf: o.confidence, reason: o.reason, ask: o.ask, by: o.by };
+  if (o.need) { btn.disabled = false; btn.innerHTML = `${ic("spark")}AI로 분류하고 추가`; toast("설명에서 금형 종류를 못 찾았어요. 사출·압축·다이캐스팅·프레스처럼 무엇을 만드는 금형인지 적어 주세요"); e.target.querySelector("textarea").focus(); return; }
+  const it = { id: "u" + Date.now(), payer: String(f.get("payer") || ""), name: String(f.get("name")), desc, kr: kr || code(o.hts).kr, hts: o.hts, aiHts: o.hts, metal: (+f.get("metal") || 0) / 100, price: +f.get("price") || 0, cost: +f.get("cost") || 0, buyer: String(f.get("buyer") || "신규 바이어"), qty: +f.get("qty") || 1, status: "ai", conf: o.confidence, reason: o.reason, ask: o.ask, by: o.by };
   S.items.push(it); S.sel = it.id; S.filter = "all"; save(); e.target.reset(); $("addBox").open = false;
   btn.disabled = false; btn.innerHTML = `${ic("spark")}AI로 분류하고 추가`; renderAll(); toast(`'${it.name}'을 추가했어요. 코드를 확인해 주세요`);
 });
@@ -449,24 +460,25 @@ function renderAnalysis() {
   const rows = S.items.map((it) => ({ it, r: calc(it) }));
   const inc = sum(rows, (x) => x.r.inc), now = sum(rows, (x) => x.r.pNow), fut = sum(rows, (x) => x.r.pFut);
   const dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut), be = dFut ? 1 - dNow / dFut : 0;
+  const cInc = sum(rows, (x) => x.r.cInc), cNow = sum(rows, (x) => x.r.cNow), cFut = sum(rows, (x) => x.r.cFut), unk = rows.filter((x) => !x.r.py).length;
   const days = Math.max(0, Math.ceil((D28 - new Date()) / 864e5)), pend = todo().length;
   $("dday").innerHTML = `${ic("cal")}세율 인상까지 D-${days}`;
   if (!$("k1")) $("kpis").innerHTML = `
-    <div class="kpi"><span class="tile">${ic("coin")}</span><div><div class="l">2028년 연간 관세 증가</div><div class="v" id="k1"></div><div class="s" id="k1s"></div></div></div>
+    <div class="kpi"><span class="tile">${ic("coin")}</span><div><div class="l">2028년 우리가 더 내는 관세 (1년)</div><div class="v" id="k1"></div><div class="s" id="k1s"></div></div></div>
     <div class="kpi"><span class="tile">${ic("chart")}</span><div><div class="l">그대로 두면 2028년 이익</div><div class="v" id="k2"></div><div class="s" id="k2s"></div></div></div>
     <div class="kpi"><span class="tile">${ic("deal")}</span><div><div class="l">이익 유지에 필요한 바이어 부담</div><div class="v" id="k3"></div><div class="s">관세 전체 기준 · 늘어난 관세 기준이면 100%</div></div></div>`;
-  countUp($("k1"), inc, (v) => "+" + usd(v)); $("k1s").textContent = `${usd(dNow)} → ${usd(dFut)}`;
+  countUp($("k1"), inc, (v) => "+" + usd(v)); $("k1s").textContent = `미국 통관 전체로는 +${usd(cInc)}`;
   countUp($("k2"), fut, (v) => money(v)); $("k2s").textContent = `지금 ${usd(now)} 대비 ${pct(now ? (fut - now) / now : 0)}`;
   countUp($("k3"), be, (v) => pct(v));
-  const loss = rows.filter((x) => x.r.pFut < 0 && x.r.pNow >= 0), top = rows.slice().sort((a, b) => b.r.inc - a.r.inc)[0];
+  const loss = rows.filter((x) => newLoss(x.r)), top = rows.slice().sort((a, b) => b.r.inc - a.r.inc)[0];
   $("insights").innerHTML = `
     <div class="ins"><span class="tile ${loss.length ? "red" : "green"}">${ic(loss.length ? "alert" : "check")}</span><p><b>${loss.length ? `적자로 바뀌는 품목 ${loss.length}개` : "적자로 바뀌는 품목 없음"}</b>2028년 관세 인상 때문에</p>${loss.length ? `<button type="button" data-ins="loss">${S.lossOnly ? "전체 보기" : "모아 보기"}</button>` : ""}</div>
     <div class="ins"><span class="tile">${ic("coin")}</span><p><b>${top ? esc(top.it.name) : "-"}</b>관세가 가장 많이 늘어요 · +${top ? usd(top.r.inc) : "$0"}</p>${top ? `<button type="button" data-ins="top" data-id="${esc(top.it.id)}">근거 보기</button>` : ""}</div>
     <div class="ins"><span class="tile ${pend ? "" : "green"}">${ic(pend ? "spark" : "check")}</span><p><b>${pend ? `코드 확인 전 ${pend}개` : "모든 코드 확인 완료"}</b>${pend ? "확인하면 숫자가 바뀔 수 있어요" : "계산이 확정됐어요"}</p>${pend ? '<button type="button" data-ins="todo">확인하기</button>' : ""}</div>`;
-  const lossAll = rows.filter((x) => x.r.pFut < 0);
+  const lossAll = rows.filter((x) => newLoss(x.r));
   $("heroA").innerHTML = `<svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg><div class="ht"><div class="who">${esc(CN())} 사장님,</div>
     <div class="big">2028년부터 1년에 <em>${usd(inc)}</em>를<br>관세로 더 내요</div>
-    <p class="sub">그대로 두면 이익이 지금의 ${pct(now ? Math.max(0, fut) / now : 0)}만 남아요${lossAll.length ? ` · ${lossAll.length}개 품목은 적자로 바뀌어요` : ""}</p>${S.company && S.company.payer === "buyer" ? '<p class="sub" style="margin-top:4px">관세는 바이어가 내지만, 결국 가격 인하 요구로 돌아올 수 있어서 같은 방식으로 계산했어요.</p>' : ""}</div>${gaugeHTML("gA")}`;
+    <p class="sub">그대로 두면 이익이 지금의 ${pct(now ? Math.max(0, fut) / now : 0)}만 남아요${lossAll.length ? ` · ${lossAll.length}개 품목은 적자로 바뀌어요` : ""}</p>${cInc - inc > 0.5 || unk ? `<p class="sub" style="margin-top:4px">미국 통관 때 늘어나는 관세는 +${usd(cInc)}예요.${cInc - inc > 0.5 ? ` 이 중 ${usd(cInc - inc)}는 바이어가 수입자로 직접 내요(FCA·FOB·DAP 품목).` : ""}${unk ? ` 관세 내는 쪽을 모르는 ${unk}개는 우리가 낸다고 보고 계산했어요.` : ""}</p>` : ""}</div>${gaugeHTML("gA")}`;
   if (!S.items.length) $("heroA").innerHTML = `<svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg><div class="ht"><div class="who">${esc(CN())} 사장님,</div><div class="big">품목을 올리면<br>2028년 영향을 계산해 드려요</div><p class="sub">품목 분류 화면에서 엑셀로 한 번에 올리거나 하나씩 추가해 주세요.</p></div><a class="btn" href="#classify">품목 올리러 가기 ${ic("next")}</a>`;
   setGauge("gA", now ? fut / now : 0, "지금 이익 대비");
   const byInc = rows.slice().sort((a, b) => b.r.inc - a.r.inc).slice(0, 5);
@@ -475,24 +487,24 @@ function renderAnalysis() {
   const buyers = [...new Set(S.items.map((x) => x.buyer))].map((b, i) => { const rs = rows.filter((x) => x.it.buyer === b); return { b, i, n: rs.length, inc: sum(rs, (x) => x.r.inc), fut: sum(rs, (x) => x.r.pFut) }; }).sort((a, b) => b.inc - a.inc);
   $("topBuyer").innerHTML = `<h2>바이어별 관세 증가</h2><ol>${buyers.map((x, k) => `<li><span class="no">${k + 1}</span><span class="avatar" style="background:${COLORS[x.i % COLORS.length]}">${esc(x.b.trim().charAt(0))}</span><span class="nm"><b>${esc(x.b)}</b><small>${x.n}개 품목 · 2028 이익 ${money(x.fut)}</small></span><span class="amt">+${usd(x.inc)}<small><button type="button" class="link" data-goB="${esc(x.b)}">협상하기</button></small></span></li>`).join("")}</ol>`;
   $("sorts").innerHTML = [["inc", "증가 큰 순"], ["profit", "이익 낮은 순"], ["name", "이름순"]].map(([k, l]) => `<button type="button" data-sort="${k}" aria-pressed="${S.sort === k}">${l}</button>`).join("")
-    + `<button type="button" data-loss aria-pressed="${S.lossOnly}">적자 품목만</button>`;
+    + `<button type="button" data-loss aria-pressed="${S.lossOnly}">적자 전환만</button>`;
   const maxInc = Math.max(1, ...rows.map((x) => x.r.inc));
-  const list = rows.filter((x) => !S.lossOnly || x.r.pFut < 0);
+  const list = rows.filter((x) => !S.lossOnly || newLoss(x.r));
   list.sort(S.sort === "inc" ? (a, b) => b.r.inc - a.r.inc : S.sort === "profit" ? (a, b) => a.r.pFut - b.r.pFut : (a, b) => a.it.name.localeCompare(b.it.name, "ko"));
-  const head = `<thead><tr><th>품목</th><th>미국 HTS</th><th>분류</th><th><button type="button" class="term" data-term="track">트랙</button></th><th class="n">지금 관세</th><th class="n">2028 관세</th><th class="n">증가</th><th class="n">지금 이익</th><th class="n">2028 이익</th></tr></thead>`;
+  const head = `<thead><tr><th>품목</th><th>미국 HTS</th><th>분류</th><th><button type="button" class="term" data-term="track">트랙</button></th><th>관세 내는 쪽</th><th class="n">지금 관세<small>통관</small></th><th class="n">2028 관세<small>통관</small></th><th class="n">우리 부담 증가</th><th class="n">지금 이익</th><th class="n">2028 이익</th></tr></thead>`;
   const body = list.map(({ it, r }) => {
     const open = !!S.open[it.id];
     const main = `<tr class="${open ? "open" : ""}"><td><button type="button" class="rowbtn" data-open="${esc(it.id)}" aria-expanded="${open}">${ic("next", "chev")}${tile(it)}${esc(it.name)}</button></td>
-      <td class="num">${esc(it.hts)}</td><td>${it.status === "ok" ? `<span class="badge ok">${ic("check")}확인</span>` : `<span class="badge ai">${ic("spark")}확인 전</span>`}</td><td><span class="badge track">${esc(r.t)}</span></td>
-      <td class="n">${usd(r.dNow)}</td><td class="n">${usd(r.dFut)}</td><td class="n"><span class="incbar"><i><b style="width:${Math.round(r.inc / maxInc * 100)}%"></b></i>+${usd(r.inc)}</span></td><td class="n">${money(r.pNow)}</td><td class="n">${money(r.pFut)}</td></tr>`;
-    const detail = open ? `<tr class="basis"><td colspan="9"><div class="calc">
+      <td class="num">${esc(it.hts)}</td><td>${it.status === "ok" ? `<span class="badge ok">${ic("check")}확인</span>` : `<span class="badge ai">${ic("spark")}확인 전</span>`}</td><td><span class="badge track">${esc(r.t)}</span></td><td><span class="badge ${r.py === "buyer" ? "ok" : r.py ? "track" : "ai"}">${r.py === "buyer" ? "바이어" : r.py ? "우리" : "미확인"}</span></td>
+      <td class="n">${usd(r.cNow)}</td><td class="n">${usd(r.cFut)}</td><td class="n"><span class="incbar"><i><b style="width:${Math.round(r.inc / maxInc * 100)}%"></b></i>+${usd(r.inc)}</span></td><td class="n">${money(r.pNow)}</td><td class="n">${money(r.pFut)}</td></tr>`;
+    const detail = open ? `<tr class="basis"><td colspan="10"><div class="calc">
       <div><h4>① 세율 판단</h4><p>${esc(it.hts)} → ${esc(r.c.annex)}<br>${ruleShort(r.c, it.metal)}지금 ${pct(r.now)} → 2028 ${pct(r.fut)}</p></div>
       <div><h4>② 관세 계산</h4><p>${usd(it.price)} × ${it.qty}개 = ${usd(r.rev)}<br>지금 ${usd(r.rev)} × ${pct(r.now)} = ${usd(r.dNow)}<br>2028 ${usd(r.rev)} × ${pct(r.fut)} = ${usd(r.dFut)}</p></div>
-      <div><h4>③ 이익 계산</h4><p>개당 마진 ${usd(r.K)} × ${it.qty}개 = ${usd(r.K * it.qty)}<br>지금 ${usd(r.K * it.qty)} − ${usd(r.dNow)} = ${money(r.pNow)}<br>2028 ${usd(r.K * it.qty)} − ${usd(r.dFut)} = ${money(r.pFut)}</p></div>
-      </div><p class="muted" style="margin:8px 0 0">근거: ${esc(r.c.src)}${it.status !== "ok" ? " · AI 추천 코드라 품목 분류에서 확인이 필요해요" : ""}</p></td></tr>` : "";
+      <div><h4>③ 이익 계산 · ${esc(PYL[r.py])}</h4><p>개당 마진 ${usd(r.K)} × ${it.qty}개 = ${usd(r.K * it.qty)}<br>${r.mine ? `지금 ${usd(r.K * it.qty)} − ${usd(r.dNow)} = ${money(r.pNow)}<br>2028 ${usd(r.K * it.qty)} − ${usd(r.dFut)} = ${money(r.pFut)}${r.py ? "" : "<br><small>관세 내는 쪽을 몰라서 우리가 낸다고 가정했어요</small>"}` : "관세는 바이어가 수입자로 내서 우리 이익에서 빼지 않아요"}<br><span class="payseg">관세 내는 쪽 ${["us", "buyer"].map((v) => `<button type="button" data-pay="${v}" data-pid="${esc(it.id)}" aria-pressed="${r.py === v}">${v === "us" ? "우리(DDP)" : "바이어"}</button>`).join("")}</span></p></div>
+      </div><p class="muted" style="margin:8px 0 0">근거: ${esc(r.c.src)}${it.status !== "ok" ? " · 추천 코드라 품목 분류에서 확인이 필요해요" : ""}</p></td></tr>` : "";
     return main + detail;
-  }).join("") || `<tr><td colspan="9" class="empty">적자 품목이 없어요</td></tr>`;
-  const foot = `<tfoot><tr><td>합계${pend ? ` <span class="muted">(확인 전 ${pend}개 포함)</span>` : ""}</td><td></td><td></td><td></td><td class="n">${usd(dNow)}</td><td class="n">${usd(dFut)}</td><td class="n">+${usd(inc)}</td><td class="n">${money(now)}</td><td class="n">${money(fut)}</td></tr></tfoot>`;
+  }).join("") || `<tr><td colspan="10" class="empty">적자로 바뀌는 품목이 없어요</td></tr>`;
+  const foot = `<tfoot><tr><td>합계${pend ? ` <span class="muted">(확인 전 ${pend}개 포함)</span>` : ""}</td><td></td><td></td><td></td><td></td><td class="n">${usd(cNow)}</td><td class="n">${usd(cFut)}</td><td class="n">+${usd(inc)}</td><td class="n">${money(now)}</td><td class="n">${money(fut)}</td></tr></tfoot>`;
   $("anaTbl").innerHTML = head + "<tbody>" + body + "</tbody>" + foot;
   $("rateTbl").innerHTML = `<thead><tr><th>트랙</th><th class="n">지금 ~ 2027 (%)</th><th class="n">2028 ~ (%)</th></tr></thead><tbody>` + Object.entries(S.rates).map(([k, v]) =>
     `<tr><td>${esc(k)}</td>${[0, 1].map((j) => `<td class="n"><input aria-label="${esc(k)} ${j ? "2028" : "지금"} 세율" data-rate="${esc(k)}" data-j="${j}" type="number" step="0.5" value="${+(v[j] * 100).toFixed(1)}"></td>`).join("")}</tr>`).join("") + "</tbody>";
@@ -505,7 +517,7 @@ $("insights").addEventListener("click", (e) => {
   save(); renderAnalysis(); $("anaTbl").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
 });
 $("sorts").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.sort) S.sort = b.dataset.sort; if (b.hasAttribute("data-loss")) S.lossOnly = !S.lossOnly; save(); renderAnalysis(); });
-$("anaTbl").addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (!b) return; S.open[b.dataset.open] = !S.open[b.dataset.open]; save(); renderAnalysis(); const nb = document.querySelector(`[data-open="${CSS.escape(b.dataset.open)}"]`); if (nb) nb.focus(); });
+$("anaTbl").addEventListener("click", (e) => { const pb = e.target.closest("[data-pay]"); if (pb) { const it = S.items.find((x) => x.id === pb.dataset.pid); if (it) { it.payer = pb.dataset.pay; save(); renderAll(); toast(`'${it.name}' 관세를 ${pb.dataset.pay === "us" ? "우리가" : "바이어가"} 내는 걸로 바꿨어요`); } return; } const b = e.target.closest("[data-open]"); if (!b) return; S.open[b.dataset.open] = !S.open[b.dataset.open]; save(); renderAnalysis(); const nb = document.querySelector(`[data-open="${CSS.escape(b.dataset.open)}"]`); if (nb) nb.focus(); });
 $("rateTbl").addEventListener("change", (e) => { const t = e.target; if (!t.dataset.rate) return; S.rates[t.dataset.rate][+t.dataset.j] = (+t.value || 0) / 100; save(); renderAll(); toast("세율 가정을 바꿨어요. 모든 계산에 반영했어요"); });
 $("reset").onclick = () => { const old = JSON.stringify(S); S = fresh(); save(); renderAll(); toast("예시 데이터로 되돌렸어요", "취소", () => { S = JSON.parse(old); save(); renderAll(); }); };
 
@@ -518,12 +530,12 @@ const COMP = [
 ];
 function renderComp() {
   const r3 = S.rates["부속서 III"] || [.15, .25];
-  const mold = S.items.filter((it) => code(it.hts).annex === "부속서 III" && track(code(it.hts), it.metal) === "부속서 III");
+  const mold = S.items.filter((it) => it.hts === "8480.71.8045" && track(code(it.hts), it.metal) === "부속서 III");
   const rev = sum(mold, (it) => it.price * it.qty);
   const rows = COMP.map((x) => { const now = Math.max(r3[0], x.mfn), fut = x.mfn + r3[1]; return { ...x, now, fut }; });
   const kr = rows[0];
   $("comp").innerHTML = `<div class="panel-head"><h2>${ic("globe")}경쟁국과 비교 · 부속서 III 금형</h2><span class="muted">사출 금형 8480.71.8045 기준</span></div>
-    <p class="comp-say">지금 15%는 <b>한국만의 혜택이 아니에요.</b> 독일·일본·대만 금형도 같은 조건이라, 2028년엔 <b>다 같이</b> 올라요.${rev ? ` 우리 부속서 III 매출 ${usd(rev)}로 보면 FTA 덕분에 독일·대만산보다 1년에 ${usd(rev * .031)} 덜 내는 셈이에요.` : ""}</p>
+    <p class="comp-say">지금 15%는 <b>한국만의 혜택이 아니에요.</b> 독일·일본·대만 금형도 같은 조건이라, 2028년엔 <b>다 같이</b> 올라요.${rev ? ` 우리 사출 금형(8480.71.8045) 매출 ${usd(rev)}로 보면, 2028년엔 FTA 덕분에 독일·대만산보다 미국 통관 관세가 1년에 ${usd(rev * .031)} 덜 붙어요.` : ""}</p>
     <div class="comp">${rows.map((x) => `<div class="cc ${x.me ? "me" : ""}"><div class="cn"><span class="fl" aria-hidden="true">${x.f}</span><b>${esc(x.c)}</b>${x.me ? '<span class="badge ok">우리</span>' : ""}</div>
       <div class="cr"><span><small>지금 ~ 2027</small><b>${pct(x.now)}</b></span><span class="ar">${ic("next")}</span><span><small>2028 ~</small><b class="${x.fut > kr.fut ? "hi" : ""}">${pct(x.fut)}</b></span></div>
       <small class="muted">${esc(x.why)}</small></div>`).join("")}</div>
@@ -534,13 +546,15 @@ function renderComp() {
 const STRAT = [
   { k: "loss", t: "적자로 바뀌는 품목", tone: "red", icon: "alert", act: "단가 재협상부터", go: "neg", why: "2028년 관세가 마진보다 커져요. 이 품목부터 바이어와 가격을 다시 정해야 해요." },
   { k: "edge", t: "금속 15% 경계 품목", tone: "", icon: "machine", act: "금속 무게 바꿔 보기", go: "sim", why: "금속 무게를 15% 밑으로 낮추면 232조가 빠지고 일반 트랙이 돼요. 설계·소재를 바꿀 여지가 있는지 보세요." },
-  { k: "iii", t: "2028년에 15% → 25% 오르는 금형", tone: "", icon: "inject", act: "관세 나누기 협상", go: "neg", why: "이익은 남지만 2028년부터 크게 줄어요. 2027년 안에 바이어와 나눌 비율을 정하세요." },
+  { k: "iii", t: "2028년에 15% → 25% 오르는 금형 (우리 부담)", tone: "", icon: "inject", act: "관세 나누기 협상", go: "neg", why: "이익은 남지만 2028년부터 크게 줄어요. 2027년 안에 바이어와 나눌 비율을 정하세요." },
   { k: "ia", t: "지금도 50%인 품목 (부속서 I-A)", tone: "", icon: "bolt", act: "코드표에서 확인", go: "codes", why: "볼트·너트처럼 철강 제품 그 자체라 세율이 가장 높아요. 2028년에 더 오르진 않아요. 단가에 반영됐는지와 다른 코드 가능성을 확인하세요." },
   { k: "ib", t: "25% 그대로인 부품 (부속서 I-B)", tone: "", icon: "valve", act: "지금 단가 점검", go: "neg", why: "2028년에도 세율은 그대로예요. 이미 내는 관세가 지금 단가에 들어가 있는지만 보면 돼요." },
+  { k: "byr", t: "바이어가 관세를 직접 내는 품목", tone: "green", icon: "deal", act: "협상 화면에서 대비", go: "neg", why: "FCA·FOB·DAP라 늘어난 관세는 바이어가 수입자로 내요. 우리 이익은 그대로지만, 바이어 비용이 늘어 단가 인하 요구가 올 수 있어요." },
   { k: "gen", t: "232조 밖 (일반 트랙)", tone: "green", icon: "check", act: "뉴스로 지켜보기", go: "news", why: "다이캐스팅 금형·몰드베이스 등은 12.5%로 봤어요. 과잉생산 301조(2027년 1월 공청회) 결과로 바뀔 수 있어요." }
 ];
 function stratKey(it, r) {
-  if (r.pFut < 0) return "loss";
+  if (newLoss(r)) return "loss";
+  if (!r.mine && r.cInc > 0) return "byr";
   if (hasThr(r.c) && r.t !== "일반(301조)" && it.metal < .3) return "edge";
   return { "부속서 III": "iii", "부속서 I-A": "ia", "부속서 I-B": "ib" }[r.t] || "gen";
 }
@@ -548,14 +562,14 @@ const simCands = () => S.items.filter((it) => hasThr(code(it.hts))).sort((x, y) 
 function simHTML() {
   const list = simCands(); if (!list.length) return '<p class="muted">금속 무게 기준이 적용되는 품목(부속서 I-B·III, 72·73·74·76류 제외)이 없어요.</p>';
   S.strat = S.strat || {}; let it = list.find((x) => x.id === S.strat.id) || list[0]; S.strat.id = it.id;
-  if (S.strat.m == null || S.strat.for !== it.id) { S.strat.m = Math.round(it.metal * 100); S.strat.for = it.id; }
+  if (S.strat.m == null || S.strat.for !== it.id) { S.strat.m = +(it.metal * 100).toFixed(2); S.strat.for = it.id; }
   const c = code(it.hts), rev = it.price * it.qty, m = S.strat.m / 100;
   const t0 = track(c, it.metal), t1 = track(c, m), d0 = rev * S.rates[t0][1], d1 = rev * S.rates[t1][1], save = d0 - d1;
-  return `<div class="sim-in"><label>품목<select id="simItem">${list.map((x) => `<option value="${esc(x.id)}" ${x.id === it.id ? "selected" : ""}>${esc(x.name)} · 지금 금속 ${Math.round(x.metal * 100)}%</option>`).join("")}</select></label>
+  return `<div class="sim-in"><label>품목<select id="simItem">${list.map((x) => `<option value="${esc(x.id)}" ${x.id === it.id ? "selected" : ""}>${esc(x.name)} · 지금 금속 ${fmtM(x.metal)}</option>`).join("")}</select></label>
     <label>바꾼 뒤 금속 무게 <b id="simMv">${S.strat.m}%</b><input id="simM" type="range" min="0" max="100" step="1" value="${S.strat.m}"></label></div>
-    <div class="alt-out" id="simOut"><div><small>지금 설계 (금속 ${Math.round(it.metal * 100)}%)</small><b>${esc(t0)} · ${pct(S.rates[t0][1])}<em>2028 관세 ${usd(d0)}/년</em></b></div>
+    <div class="alt-out" id="simOut"><div><small>지금 설계 (금속 ${fmtM(it.metal)})</small><b>${esc(t0)} · ${pct(S.rates[t0][1])}<em>2028 관세 ${usd(d0)}/년</em></b></div>
       <div><small>바꾼 설계 (금속 ${S.strat.m}%)</small><b class="${save > 0 ? "good" : ""}">${esc(t1)} · ${pct(S.rates[t1][1])}<em>${save > 0 ? `1년에 ${usd(save)} 아껴요` : "세율이 그대로예요"}</em></b></div></div>
-    <p class="alt-say">${save > 0 ? `금속 무게를 ${Math.round(it.metal * 100)}% → ${S.strat.m}%로 낮추면 232조에서 빠져요. 다만 원가가 1년에 ${usd(save)}보다 더 오르면 손해예요.` : `금속 무게가 15% 이상이면 세율이 같아요. 15% 밑으로 내려야 일반 트랙(${pct(S.rates["일반(301조)"][1])})이 돼요.`}</p>
+    <p class="alt-say">${save > 0 ? `금속 무게를 ${fmtM(it.metal)} → ${S.strat.m}%로 낮추면 232조에서 빠져요. 다만 원가가 1년에 ${usd(save)}보다 더 오르면 손해예요.` : `금속 무게가 15% 이상이면 세율이 같아요. 15% 밑으로 내려야 일반 트랙(${pct(S.rates["일반(301조)"][1])})이 돼요.`}</p>
     <p class="muted">미국 세관 안내(CSMS 68253075): 부속서 I-B·III 물건이라도 72·73·74·76류가 아니고 철강·알루미늄·구리를 합친 무게가 15% 미만이면 232조가 빠져요. 금형은 대부분 강재라 현실적으로 어렵고, 금속이 적은 부품·조립품에서 쓸 만해요. 성능·바이어 승인·원가를 함께 보고 관세사와 확인하세요.</p>`;
 }
 function renderStrat() {
@@ -566,7 +580,7 @@ function renderStrat() {
       <p>${esc(b.why)}</p><small class="muted">${esc(xs.slice(0, 3).map((x) => x.it.name).join(", "))}${xs.length > 3 ? ` 외 ${xs.length - 3}개` : ""}</small>
       <div class="sf"><span>${inc > 0 ? `관세 +${usd(inc)}/년` : "2028 관세 변화 없음"}<small>2028 이익 ${money(fut)}</small></span><button type="button" class="btn ghost" data-sgo="${b.go}" data-sk="${b.k}">${esc(b.act)} ${ic("next")}</button></div></div>`; }).join("");
   $("strat").innerHTML = `<div class="panel-head"><h2>${ic("deal")}품목별 대응 전략</h2><span class="muted">2028년 기준으로 품목을 나눴어요</span></div>
-    <p class="comp-say">모든 품목을 똑같이 협상할 필요는 없어요. <b>적자 품목은 재협상</b>, <b>금형은 관세 나누기</b>, <b>25%·50% 그대로인 부품은 단가 점검</b>처럼 순서를 나눠요.</p>
+    <p class="comp-say">모든 품목을 똑같이 협상할 필요는 없어요. <b>적자 품목은 재협상</b>, <b>우리가 관세를 내는 금형은 관세 나누기</b>, <b>바이어가 관세를 내는 품목은 인하 요구 대비</b>처럼 순서를 나눠요.</p>
     <div class="strat">${cards}</div>
     <h3 class="mini" style="margin:18px 0 8px" id="simH">${ic("machine")}금속 15% 경계 · 설계 바꾸면 얼마 아낄까?</h3><div id="sim">${simHTML()}</div>`;
 }
@@ -611,7 +625,7 @@ $("alt").addEventListener("change", (e) => { if (e.target.id === "altDays") S.al
 /* ---------- 3. 가격 협상 ---------- */
 function negRows(buyer = S.buyer) {
   return S.items.filter((it) => buyer === "__all" || it.buyer === buyer).map((it) => {
-    const r = calc(it), base = S.basis === "inc" ? (r.M - r.L) : r.M, per = base * S.ratio / 100;
+    const r = calc(it), base = (S.basis === "inc" ? (r.M - r.L) : r.M) * r.mine, per = base * S.ratio / 100;
     return { it, r, per, extra: per * it.qty, newPrice: it.price + per, profit: r.pFut + per * it.qty };
   });
 }
@@ -655,23 +669,34 @@ function renderNeg() {
   vd.className = "verdict" + (ok ? " ok" : "");
   vd.innerHTML = ok ? `${ic("check")}이 비율이면 지금 이익을 지킬 수 있어요` : `${ic("alert")}지금 이익보다 ${usd(now - prof)} 적어요 · 유지선까지 ${Math.max(0, Math.ceil(keep * 100 - S.ratio))}%p 더 필요해요`;
   $("negTbl").innerHTML = `<thead><tr><th>품목</th><th class="n">수량</th><th class="n">지금 단가</th><th class="n">바이어 부담/개</th><th class="n">제안 단가</th><th class="n">2028 이익 (연)</th></tr></thead><tbody>` +
-    rows.map((x) => `<tr><td>${esc(x.it.name)}</td><td class="n">${x.it.qty}</td><td class="n">${usd(x.it.price)}</td><td class="n">+${usd(x.per)}</td><td class="n">${usd(x.newPrice)}</td><td class="n">${money(x.profit)}</td></tr>`).join("") + "</tbody>";
+    rows.map((x) => `<tr><td>${esc(x.it.name)}</td><td class="n">${x.it.qty}</td><td class="n">${usd(x.it.price)}</td><td class="n">${x.r.mine ? `+${usd(x.per)}` : '<span class="muted">바이어가 관세 직접 냄</span>'}</td><td class="n">${usd(x.newPrice)}</td><td class="n">${money(x.profit)}</td></tr>`).join("") + "</tbody>";
   if (S.alt) renderAlt();
+  if (madeKey && madeKey !== draftKey()) { madeKey = null; $("dSubj").value = ""; $("dBody").value = ""; $("draftInfo").textContent = "계산 조건이 바뀌어서 이전 초안을 숨겼어요. 다시 만들어 주세요"; $("btnDraft").innerHTML = `${ic("spark")}AI로 초안 쓰기`; }
 }
 $("buyers").addEventListener("click", (e) => { const b = e.target.closest("[data-buyer]"); if (!b) return; S.buyer = b.dataset.buyer; save(); renderNeg(); });
 document.querySelectorAll("input[name=basis]").forEach((x) => x.onchange = () => { S.basis = x.value; save(); renderNeg(); });
 $("ratio").oninput = (e) => { S.ratio = +e.target.value; save(); renderNeg(); };
 $("quick").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (!b) return; S.ratio = +b.dataset.q; save(); renderNeg(); });
 
+const TRK_EN = { "부속서 III": "Section 232 Annex III", "부속서 I-B": "Section 232 Annex I-B", "부속서 I-A": "Section 232 Annex I-A", "일반(301조)": "the general rate (incl. Section 301)" };
 function draftFacts() {
-  const rows = negRows();
-  return { buyer: S.buyer === "__all" ? "our partners" : S.buyer.replace(/\s*\(.*\)/, "").replace(/^([A-Z])사$/, "$1 Co."), items: rows.map((x) => x.it.name), extra: sum(rows, (x) => x.extra), inc: sum(rows, (x) => x.r.inc), rev: sum(rows, (x) => x.r.rev), ratio: S.ratio, basis: S.basis };
+  const rows = negRows(), mine = rows.filter((x) => x.r.mine), up = mine.filter((x) => x.r.inc > 0);
+  const tr = [...new Set(up.map((x) => x.r.t))].map((t) => { const x = up.find((y) => y.r.t === t); return { t, en: TRK_EN[t] || t, now: x.r.now, fut: x.r.fut, items: up.filter((y) => y.r.t === t).map((y) => y.it.name) }; });
+  return { buyer: S.buyer === "__all" ? "our partners" : S.buyer.replace(/\s*\(.*\)/, "").replace(/^([A-Z])사$/, "$1 Co."), items: rows.map((x) => x.it.name), extra: sum(rows, (x) => x.extra), inc: sum(rows, (x) => x.r.inc), rev: sum(rows, (x) => x.r.rev), ratio: S.ratio, basis: S.basis, tr, buyerPays: rows.length - mine.length, n: rows.length };
 }
+const draftKey = () => { const f = draftFacts(); return [S.buyer, S.basis, S.ratio, Math.round(f.extra), Math.round(f.inc)].join("|"); };
+let madeKey = null;
 function template(f) {
+  const close = `\n\nWe would be glad to walk you through the numbers in a short call. Please let us know a time that works for you.\n\nBest regards,\n${CNen()}`;
+  if (f.extra <= 0.5) {
+    const why = f.inc <= 0.5 ? (f.buyerPays === f.n ? "As you clear these items as the importer of record, the duty change does not add to our own costs." : "Based on our review, the 2028 U.S. tariff changes do not increase the duty we bear on the items we supply to you.") : "We have reviewed the 2028 U.S. tariff changes and have decided to absorb the added duty on our side for now.";
+    return { subject: "Our 2028 pricing: no change planned", body: `Dear ${f.buyer} team,\n\nThank you for your continued partnership.\n\n${why} We therefore propose to keep our current prices for 2028.${close}` };
+  }
   const share = f.basis === "inc" ? `${f.ratio}% of the added duty` : `${f.ratio}% of the total duty`;
+  const rates = f.tr.map((x) => `${x.en} items (${x.items.length}): from ${pct(x.now)} to ${pct(x.fut)}`).join("; ");
   return {
     subject: "Proposal on the 2028 Section 232 tariff change",
-    body: `Dear ${f.buyer} team,\n\nThank you for your continued partnership.\n\nUnder the current U.S. Section 232 rules, the molds we supply are expected to move from a combined maximum of 15% to 25% from January 1, 2028. For this year's volumes, the added duty would be about ${usdx(f.inc)} per year.\n\nTo keep our pricing stable and our partnership sustainable, we would like to propose sharing ${share}. This would mean about ${usdx(f.extra)} per year, or an average unit price adjustment of ${pct(f.rev ? f.extra / f.rev : 0)}, from January 2028.\n\nWe would be glad to walk you through the numbers in a short call. Please let us know a time that works for you.\n\nBest regards,\n${CNen()}`
+    body: `Dear ${f.buyer} team,\n\nThank you for your continued partnership.\n\nUnder the current U.S. Section 232 rules, the duty on some of the items we supply is expected to rise from January 1, 2028 (${rates}). For this year's volumes, the added duty we bear would be about ${usdx(f.inc)} per year.\n\nTo keep our pricing stable and our partnership sustainable, we would like to propose sharing ${share}. This would mean about ${usdx(f.extra)} per year, or an average unit price adjustment of ${pct(f.rev ? f.extra / f.rev : 0)}, from January 2028.${close}`
   };
 }
 $("btnDraft").onclick = async () => {
@@ -679,13 +704,13 @@ $("btnDraft").onclick = async () => {
   btn.disabled = true; btn.innerHTML = `${ic("spark")}AI가 쓰고 있어요`; $("skel").hidden = false; $("draftBody").hidden = true;
   let o = null; const sample = await ai();
   if (sample) {
-    const q = `한국 금형 회사가 미국 바이어에게 보내는 영어 이메일을 써줘.\n바이어: ${f.buyer}\n품목: ${f.items.join(", ")}\n사실: 미국 232조로 이 금형들은 2027년까지 합산 최대 15%, 2028.1.1부터 25%로 오를 예정(가정).\n연간 관세 증가액: ${usdx(f.inc)}\n제안: ${f.basis === "inc" ? "늘어난 관세" : "관세 전체"}의 ${f.ratio}%를 바이어가 부담 → 연 ${usdx(f.extra)}, 평균 단가 ${pct(f.rev ? f.extra / f.rev : 0)} 인상, 2028년 1월부터\n말투: ${tone}\n회사명: ${CNen()}\n숫자는 위에 준 것만 써. 200단어 이내.\nJSON만 답해: {"subject":"...","body":"..."}`;
+    const q = `한국 금형 회사가 미국 바이어에게 보내는 영어 이메일을 써줘.\n바이어: ${f.buyer}\n품목: ${f.items.join(", ")}\n사실: ${f.tr.length ? f.tr.map((x) => `${x.en} 품목(${x.items.join(", ")})은 2028.1.1부터 ${pct(x.now)} → ${pct(x.fut)} (현행 포고문 기준 가정)`).join(" / ") : "이 바이어 품목은 우리 회사가 내는 관세가 2028년에 늘지 않음"}${f.buyerPays ? ` / ${f.buyerPays}개 품목은 바이어가 수입자로 관세를 직접 냄 (인상 근거로 쓰지 말 것)` : ""}\n우리 회사가 더 내는 연간 관세: ${usdx(f.inc)}\n제안: ${f.extra > 0.5 ? `${f.basis === "inc" ? "늘어난 관세" : "관세 전체"}의 ${f.ratio}%를 바이어가 부담 → 연 ${usdx(f.extra)}, 평균 단가 ${pct(f.rev ? f.extra / f.rev : 0)} 인상, 2028년 1월부터` : "2028년 단가를 지금대로 유지 (인상 요청 없음)"}\n말투: ${tone}\n회사명: ${CNen()}\n숫자는 위에 준 것만 써. 200단어 이내.\nJSON만 답해: {"subject":"...","body":"..."}`;
     try { const res = await sample(q, { modelTier: "default" }); const m = (res.text || "").match(/\{[\s\S]*\}/); if (m) o = JSON.parse(m[0]); if (o && !(o.subject && o.body)) o = null; } catch (e) { o = null; }
   }
   const out = o || template(f);
   $("dSubj").value = out.subject; $("dBody").value = out.body; $("skel").hidden = true; $("draftBody").hidden = false;
   $("draftInfo").textContent = o ? "AI가 쓴 초안이에요. 보내기 전에 고쳐 쓰세요." : "기본 템플릿이에요 (AI 연결 안 됨). 보내기 전에 고쳐 쓰세요.";
-  S.mailed[S.buyer] = true; save(); renderNeg(); renderJourney(currentView());
+  madeKey = draftKey(); S.mailed[S.buyer] = true; save(); renderNeg(); renderJourney(currentView());
   btn.disabled = false; btn.innerHTML = `${ic("spark")}다시 쓰기`; toast("메일 초안을 만들었어요", "복사", copyDraft);
 };
 async function copyDraft() {
@@ -698,7 +723,7 @@ $("copy").onclick = copyDraft;
 function renderHeroC() {
   const n = todo().length;
   $("heroC").innerHTML = `<svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg><div class="ht"><div class="who">${esc(CN())} 사장님,</div>
-    ${n ? `<div class="big">확인할 품목이 <em>${n}개</em> 남았어요</div><p class="sub">AI가 고른 미국 코드를 한 번씩만 봐주세요. 확인한 코드로 관세를 계산해요.</p>`
+    ${n ? `<div class="big">확인할 품목이 <em>${n}개</em> 남았어요</div><p class="sub">AI·규칙이 고른 미국 코드를 한 번씩만 봐주세요. 확인한 코드로 관세를 계산해요.</p>`
       : `<div class="big">모든 품목 확인을 끝냈어요</div><p class="sub">이제 2028년에 관세와 이익이 어떻게 바뀌는지 볼 차례예요.</p>`}</div>
 `;
 }
@@ -737,7 +762,7 @@ function setGauge(id, v, label) {
 
 /* ---------- 알림 센터 (계속 챙겨주기) ---------- */
 function notis() {
-  const rows = S.items.map((it) => ({ it, r: calc(it) })), loss = rows.filter((x) => x.r.pFut < 0), pend = todo();
+  const rows = S.items.map((it) => ({ it, r: calc(it) })), loss = rows.filter((x) => newLoss(x.r)), pend = todo();
   const buyers = [...new Set(S.items.map((x) => x.buyer))].filter((b) => !S.mailed[b]);
   const days = Math.max(0, Math.ceil((D28 - new Date()) / 864e5));
   return [
@@ -780,13 +805,13 @@ function ctx() {
   const rows = S.items.map((it) => ({ it, r: calc(it) }));
   const inc = sum(rows, (x) => x.r.inc), now = sum(rows, (x) => x.r.pNow), fut = sum(rows, (x) => x.r.pFut), dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut);
   const nr = negRows(), nNow = sum(nr, (x) => x.r.pNow), nProf = sum(nr, (x) => x.profit);
-  return { rows, inc, now, fut, dNow, dFut, be: dFut ? 1 - dNow / dFut : 0, loss: rows.filter((x) => x.r.pFut < 0), pend: todo(), days: Math.max(0, Math.ceil((D28 - new Date()) / 864e5)), nr, nNow, nProf };
+  return { rows, inc, now, fut, dNow, dFut, be: dFut ? 1 - dNow / dFut : 0, loss: rows.filter((x) => newLoss(x.r)), pend: todo(), days: Math.max(0, Math.ceil((D28 - new Date()) / 864e5)), nr, nNow, nProf };
 }
 function ctxText(c) {
   return `회사: ${CNfull()}, 미국에 금형 수출
 세율 가정: 부속서 III 금형은 2027년까지 한국 합산 최대 15%, 2028년 1월 1일부터 25%. 부속서에 없는 8480 금형은 일반(301조) 12.5%로 추론. 부속서 III는 금속 무게 15% 미만이면 빠짐.
 전체: 관세 지금 ${usdx(c.dNow)} → 2028 ${usdx(c.dFut)} (연 +${usdx(c.inc)}), 이익 지금 ${usdx(c.now)} → 그대로 두면 ${usdx(c.fut)}. 지금 이익을 지키려면 관세 전체의 ${pct(c.be)}를 바이어가 내야 함. 인상까지 D-${c.days}.
-품목: ${c.rows.map((x) => `${x.it.name}(${x.it.hts}, ${x.r.t}, 바이어 ${x.it.buyer}, 관세 +${usdx(x.r.inc)}/년, 2028 이익 ${usdx(x.r.pFut)}, ${x.it.status === "ok" ? "코드 확인" : "AI 추천·확인 전"})`).join("; ")}
+품목: ${c.rows.map((x) => `${x.it.name}(${x.it.hts}, ${x.r.t}, 바이어 ${x.it.buyer}, 관세 내는 쪽 ${PYL[x.r.py]}, 관세 +${usdx(x.r.inc)}/년, 2028 이익 ${usdx(x.r.pFut)}, ${x.it.status === "ok" ? "코드 확인" : "AI 추천·확인 전"})`).join("; ")}
 최근 관세 뉴스: ${NEWS.slice(0, 5).map((n) => `${n.d} ${n.title} (영향: ${n.impact})`).join(" / ")}
 다가오는 일정: ${allEvents().filter((e) => e.d && e.d >= ymd(new Date())).slice(0, 5).map((e) => `${e.d} ${e.t}`).join(" / ")}
 지금 협상 화면: ${S.buyer === "__all" ? "전체 바이어" : S.buyer}, ${S.basis === "inc" ? "늘어난 관세" : "관세 전체"}의 ${S.ratio}%를 바이어가 부담 → 2028 이익 ${usdx(c.nProf)} (지금 ${usdx(c.nNow)})`;
@@ -915,14 +940,23 @@ document.addEventListener("click", (e) => { const t = e.target.closest(".term");
   $("askMore").onclick = () => { closePanels(); openChat(); ask(`${d[0]}가 뭐예요?`); }; });
 
 /* ---------- 엑셀로 한 번에 올리기 ---------- */
-const BULK_HEAD = ["품목명", "제품 설명", "한국 HS", "금속 무게(%)", "단가(USD)", "원가(USD)", "연간 수량", "바이어"];
-const BULK_EX = [["냉장고 도어 사출금형", "냉장고 문 손잡이용 플라스틱 사출금형", "8480.71-0000", "90", "70000", "52000", "6", "B사 (가전)"], ["샴푸 용기 블로우 금형", "샴푸 병을 부풀려 만드는 금형", "8480.79-0000", "88", "40000", "30000", "5", "C사 (화장품 용기)"]];
+const BULK_HEAD = ["품목명", "제품 설명", "한국 HS", "금속 무게(%)", "단가(USD)", "원가(USD)", "연간 수량", "바이어", "관세 내는 쪽(우리/바이어/모름)"];
+const BULK_EX = [["냉장고 도어 사출금형", "냉장고 문 손잡이용 플라스틱 사출금형", "8480.71-0000", "90", "70000", "52000", "6", "B사 (가전)", "우리"], ["샴푸 용기 블로우 금형", "샴푸 병을 부풀려 만드는 금형", "8480.79-0000", "88", "40000", "30000", "5", "C사 (화장품 용기)", "바이어"]];
 function parseTable(txt) {
   const lines = txt.replace(/\r/g, "").split("\n").filter((l) => l.trim());
   const sep = lines[0] && lines[0].includes("\t") ? "\t" : ",";
   const rows = lines.map((l) => { const out = []; let cur = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === sep && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map((x) => x.trim()); });
   if (rows[0] && /품목|name/i.test(rows[0][0])) rows.shift();
-  return rows.filter((r) => r[0]).map((r) => ({ name: r[0], desc: r[1] || r[0], kr: r[2] || "", metal: (parseFloat(r[3]) || 90) / 100, price: parseFloat(String(r[4]).replace(/[^\d.]/g, "")) || 0, cost: parseFloat(String(r[5]).replace(/[^\d.]/g, "")) || 0, qty: parseInt(r[6]) || 1, buyer: r[7] || "신규 바이어" }));
+  const num = (v) => { const t = String(v ?? "").replace(/[,$\s원%]/g, ""); return t === "" || !/^-?\d*\.?\d+$/.test(t) ? NaN : +t; };
+  return rows.filter((r) => r[0]).map((r, i) => {
+    const metal = num(r[3]), price = num(r[4]), cost = num(r[5]), qty = num(r[6]), err = [];
+    if (isNaN(metal)) err.push("금속 무게가 비었거나 숫자가 아니에요"); else if (metal < 0 || metal > 100) err.push("금속 무게는 0~100 사이여야 해요");
+    if (isNaN(price) || price < 0) err.push("단가가 비었거나 0보다 작아요");
+    if (isNaN(cost) || cost < 0) err.push("원가가 비었거나 0보다 작아요");
+    if (isNaN(qty) || qty < 1 || !Number.isInteger(qty)) err.push("연간 수량은 1 이상 정수여야 해요");
+    const pw = String(r[8] || ""), payer = /우리|DDP|us|수출/i.test(pw) ? "us" : /바이어|buyer|FCA|FOB|DAP|EXW|수입/i.test(pw) ? "buyer" : "";
+    return { row: i + 1, err, name: r[0], desc: r[1] || r[0], kr: r[2] || "", metal: metal / 100, price, cost, qty, buyer: r[7] || "신규 바이어", payer };
+  });
 }
 async function aiBulk(list) {
   const sample = await ai(); if (!sample) return null;
@@ -942,18 +976,21 @@ function openBulk() {
       <button type="button" class="btn ghost" id="bulkTpl">양식 복사</button>
       <button type="button" class="btn" id="bulkGo">${ic("spark")}진단하기</button></div>
     <p class="muted">예시 두 줄이 들어가 있어요. 지우고 우리 회사 품목을 붙여넣으세요.</p>`, "");
-  const prev = () => { const r = parseTable($("bulkTxt").value); $("bulkPrev").textContent = r.length ? `${r.length}개 품목을 읽었어요: ${r.slice(0, 3).map((x) => x.name).join(", ")}${r.length > 3 ? " 외" : ""}` : "아직 읽은 품목이 없어요"; };
+  const prev = () => { const r = parseTable($("bulkTxt").value), bad = r.filter((x) => x.err.length);
+    $("bulkPrev").innerHTML = !r.length ? "아직 읽은 품목이 없어요" : `${r.length}개 품목을 읽었어요: ${esc(r.slice(0, 3).map((x) => x.name).join(", "))}${r.length > 3 ? " 외" : ""}${bad.length ? `<ul class="bulkerr">${bad.map((x) => `<li><b>${x.row}행 ${esc(x.name)}</b> · ${esc(x.err.join(", "))}</li>`).join("")}</ul><span class="neg-v">고친 뒤 진단할 수 있어요</span>` : ""}`; };
   $("bulkTxt").oninput = prev; prev();
   $("bulkTpl").onclick = () => copyText([BULK_HEAD, ...BULK_EX].map((r) => r.join("\t")).join("\n"));
   $("bulkFile").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const buf = await f.arrayBuffer(); let t; try { t = new TextDecoder("utf-8", { fatal: true }).decode(buf); } catch (er) { t = new TextDecoder("euc-kr").decode(buf); } $("bulkTxt").value = t; prev(); };
   $("bulkGo").onclick = async () => {
     const list = parseTable($("bulkTxt").value); if (!list.length) { toast("붙여넣은 품목이 없어요. 엑셀 표를 복사해서 붙여넣어 주세요"); return; }
+    const bad = list.filter((x) => x.err.length); if (bad.length) { prev(); toast(`${bad.length}개 행을 먼저 고쳐 주세요 (${bad.map((x) => x.row + "행").join(", ")})`); return; }
     const b = $("bulkGo"); b.disabled = true; b.innerHTML = `${ic("spark")}${list.length}개 진단 중`;
     const res = (await aiBulk(list)) || [];
     list.forEach((x, i) => { const a = res.find((r) => +r.i === i && CODES.some((c) => c.hts === r.hts)); const o = a ? { hts: a.hts, confidence: a.confidence, reason: a.reason, ask: "", by: "ai" } : ruleClassify(x.desc, x.kr);
-      S.items.push({ id: "b" + Date.now() + i, ...x, kr: x.kr || code(o.hts).kr, hts: o.hts, aiHts: o.hts, status: "ai", conf: o.confidence, reason: o.reason, ask: o.ask, by: o.by }); });
+      const { row, err, ...y } = x; S.items.push({ id: "b" + Date.now() + i, ...y, kr: x.kr || code(o.hts).kr, hts: o.hts, aiHts: o.hts, status: "ai", conf: null, need: !!o.need, reason: o.reason, ask: o.ask, by: o.by }); });
     S.filter = "todo"; S.sel = S.items[S.items.length - list.length].id; save(); closePanels(); location.hash = "classify"; renderAll();
-    toast(`${list.length}개 품목을 진단했어요. 하나씩 확인해 주세요`);
+    const nd = S.items.slice(-list.length).filter((x) => x.need).length;
+    toast(`${list.length}개 품목을 진단했어요.${nd ? ` ${nd}개는 설명 보완이 필요해요.` : ""} 하나씩 확인해 주세요`);
   };
 }
 $("bulkBtn").onclick = openBulk;
@@ -967,7 +1004,7 @@ ${CNfull()}입니다. 미국으로 수출하는 금형의 HTS 코드와 232조 �
 
 ${list.map((it, i) => { const c = code(it.hts); return `${i + 1}. ${it.name}
    - 제품 설명: ${it.desc}
-   - 한국 HS: ${it.kr || "모름"} / 금속 무게 비율: ${Math.round(it.metal * 100)}%
+   - 한국 HS: ${it.kr || "모름"} / 금속 무게 비율: ${fmtM(it.metal)} / 관세 내는 쪽: ${PYL[payerOf(it)]}
    - 저희가 본 미국 HTS: ${it.hts} (${c.annex})
    - 확인 부탁드릴 점: ${it.ask || "이 코드와 부속서 분류가 맞는지"}`; }).join("\n\n")}
 
@@ -978,11 +1015,11 @@ ${list.map((it, i) => { const c = code(it.hts); return `${i + 1}. ${it.name}
 감사합니다.`;
 }
 function brokerRows() {
-  return (todo().length ? todo() : S.items).map((it) => { const r = calc(it); return { name: it.name, desc: it.desc, kr: it.kr || "모름", hts: it.hts, annex: r.c.annex, track: r.t, metal: Math.round(it.metal * 100), rev: r.rev, dFut: r.dFut, st: it.status === "ok" ? "사용자 확인" : "AI 추천 (확인 전)", ask: it.ask || "이 코드와 부속서 분류가 맞는지" }; });
+  return (todo().length ? todo() : S.items).map((it) => { const r = calc(it); return { name: it.name, desc: it.desc, kr: it.kr || "모름", hts: it.hts, annex: r.c.annex, track: r.t, metal: +(it.metal * 100).toFixed(2), rev: r.rev, dFut: r.cFut, py: PYL[r.py], st: it.status === "ok" ? "사용자 확인" : "AI 추천 (확인 전)", ask: it.ask || "이 코드와 부속서 분류가 맞는지" }; });
 }
 function brokerTable(sep) {
   const q = (v) => sep === "," ? `"${String(v).replace(/"/g, '""')}"` : String(v).replace(/[\t\n]/g, " ");
-  return [["번호", "품목", "제품 설명", "한국 HS", "미국 HTS (추정)", "부속서", "적용 트랙", "금속 무게(%)", "연 매출(USD)", "2028 관세(USD)", "상태", "확인할 점", "관세사 회신 코드", "관세사 의견"], ...brokerRows().map((x, i) => [i + 1, x.name, x.desc, x.kr, x.hts, x.annex, x.track, x.metal, Math.round(x.rev), Math.round(x.dFut), x.st, x.ask, "", ""])].map((r) => r.map(q).join(sep)).join("\n");
+  return [["번호", "품목", "제품 설명", "한국 HS", "미국 HTS (추정)", "부속서", "적용 트랙", "금속 무게(%)", "연 매출(USD)", "2028 관세(USD, 통관)", "관세 내는 쪽", "상태", "확인할 점", "관세사 회신 코드", "관세사 의견"], ...brokerRows().map((x, i) => [i + 1, x.name, x.desc, x.kr, x.hts, x.annex, x.track, x.metal, Math.round(x.rev), Math.round(x.dFut), x.py, x.st, x.ask, "", ""])].map((r) => r.map(q).join(sep)).join("\n");
 }
 function openBroker() {
   openModal("관세사 확인 요청서", `확인 전 품목 ${todo().length || S.items.length}개를 정리했어요`, "file", `
@@ -1000,13 +1037,13 @@ function openBroker() {
 function reportData() {
   const rows = S.items.map((it) => ({ it, r: calc(it) })), inc = sum(rows, (x) => x.r.inc), now = sum(rows, (x) => x.r.pNow), fut = sum(rows, (x) => x.r.pFut);
   const dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut), be = dFut ? 1 - dNow / dFut : 0;
-  const top = rows.slice().sort((a, b) => b.r.inc - a.r.inc).slice(0, 3), loss = rows.filter((x) => x.r.pFut < 0);
+  const top = rows.slice().sort((a, b) => b.r.inc - a.r.inc).slice(0, 3), loss = rows.filter((x) => newLoss(x.r));
   const buyers = [...new Set(S.items.map((x) => x.buyer))].map((b) => ({ b, inc: sum(rows.filter((x) => x.it.buyer === b), (x) => x.r.inc) })).sort((a, b) => b.inc - a.inc);
-  return { rows, inc, now, fut, be, top, loss, buyers, days: Math.max(0, Math.ceil((D28 - new Date()) / 864e5)) };
+  return { rows, inc, cInc: sum(rows, (x) => x.r.cInc), now, fut, be, top, loss, buyers, days: Math.max(0, Math.ceil((D28 - new Date()) / 864e5)) };
 }
 function reportText(d) {
   return `[마지오 한 장 요약] ${CNfull()} · ${new Date().toLocaleDateString("ko-KR")}
-1. 2028년 1월 1일(D-${d.days})부터 미국 관세가 1년에 ${usd(d.inc)} 늘어요.
+1. 2028년 1월 1일(D-${d.days})부터 우리 회사가 내는 미국 관세가 1년에 ${usd(d.inc)} 늘어요. (통관 전체 +${usd(d.cInc)}, 차액은 바이어가 수입자로 직접 냄)
 2. 그대로 두면 이익이 ${usd(d.now)} → ${usd(d.fut)} (지금의 ${pct(d.now ? Math.max(0, d.fut) / d.now : 0)})
 3. 적자로 바뀌는 품목: ${d.loss.length ? d.loss.map((x) => x.it.name).join(", ") : "없음"}
 4. 관세가 많이 오르는 품목: ${d.top.map((x) => `${x.it.name}(+${usd(x.r.inc)})`).join(", ")}
@@ -1018,7 +1055,7 @@ function openReport() {
   const d = reportData();
   openModal("한 장 요약 보고서", "경영회의·은행 상담 때 그대로 쓰세요", "chart", `
     <div class="rep"><h4>${esc(CNfull())} · 미국 관세 영향 요약</h4><div class="muted">${new Date().toLocaleDateString("ko-KR")} 기준 · 마지오</div>
-      <div class="grid3"><div><small>2028년 연간 관세 증가</small><b>+${usd(d.inc)}</b></div><div><small>그대로 두면 이익</small><b>${money(d.fut)}</b></div><div><small>이익 유지에 필요한 바이어 부담</small><b>${pct(d.be)}</b></div></div>
+      <div class="grid3"><div><small>2028년 우리 부담 관세 증가</small><b>+${usd(d.inc)}</b><small>통관 전체 +${usd(d.cInc)}</small></div><div><small>그대로 두면 이익</small><b>${money(d.fut)}</b></div><div><small>이익 유지에 필요한 바이어 부담</small><b>${pct(d.be)}</b></div></div>
       <b>꼭 봐야 할 것</b><ol>
         <li>세율 인상까지 D-${d.days} (2028.1.1, 부속서 III 15% → 25%)</li>
         <li>적자로 바뀌는 품목: ${d.loss.length ? esc(d.loss.map((x) => x.it.name).join(", ")) : "없음"}</li>
@@ -1082,19 +1119,19 @@ const TESTSET = [
   ["헤드램프용 고광택 PC 플라스틱 사출금형.", "8480.71.8045"],
   ["TV 후면 커버 사출금형의 교체용 코어.", "8480.71.8045"]
 ];
-const accRule = () => TESTSET.map(([d, a]) => { const g = ruleClassify(d, "").hts; return { d, a, g, ok: g === a }; });
+const accRule = () => TESTSET.map(([d, a]) => { const r = ruleClassify(d, ""), g = r.need ? "보완 요청" : r.hts; return { d, a, g, ok: g === a, need: r.need }; });
 let accAi = null, accBusy = false;
 function accHTML() {
   const rs = accRule(), n = rs.filter((x) => x.ok).length, N = rs.length, wrong = rs.filter((x) => !x.ok);
   const an = accAi ? accAi.filter((x, i) => x === TESTSET[i][1]).length : 0, done = accAi && accAi.length === N;
-  const mark = (g, a) => g ? `<span class="badge ${g === a ? "ok" : "red"}">${g === a ? "맞음" : "틀림"}</span> <span class="num muted">${esc(g)}</span>` : '<span class="muted">-</span>';
+  const mark = (g, a) => g === "보완 요청" ? '<span class="badge track">설명 보완 요청</span>' : g ? `<span class="badge ${g === a ? "ok" : "red"}">${g === a ? "맞음" : "틀림"}</span> <span class="num muted">${esc(g)}</span>` : '<span class="muted">-</span>';
   const canAi = typeof claude !== "undefined";
   return `<div class="acc-sum"><div><small>키워드 규칙 (항상 켜짐)</small><b>${n}/${N}<em>${pct(n / N)}</em></b></div>
     <div><small>AI 분류 (Claude 연결 시)</small><b>${done ? `${an}/${N}<em>${pct(an / N)}</em>` : accAi ? `시험 중 ${accAi.length}/${N}` : "아직 안 함"}</b></div></div>
     <div class="row" style="margin:0 0 12px">${canAi ? `<button type="button" class="btn" id="accRun" ${accBusy ? "disabled" : ""}>${ic("spark")}${accBusy ? "AI가 푸는 중이에요" : done ? "AI로 다시 시험" : "AI로도 시험하기"}</button>` : '<span class="muted">AI 시험은 Claude 앱 버전(아티팩트)에서 눌러 볼 수 있어요. 여기서는 키워드 규칙만 돌아요.</span>'}<button type="button" class="btn ghost" id="accCopy">결과 표 복사</button></div>
     <div class="scroll"><table class="tbl" style="min-width:640px"><thead><tr><th>#</th><th>제품 설명 (시험 문제)</th><th>정답 HTS</th><th>키워드 규칙</th><th>AI</th></tr></thead><tbody>
     ${rs.map((x, i) => `<tr><td>${i + 1}</td><td style="min-width:220px">${esc(x.d)}</td><td class="num">${esc(x.a)}</td><td>${mark(x.g, x.a)}</td><td>${mark(accAi && accAi[i], x.a)}</td></tr>`).join("")}</tbody></table></div>
-    ${wrong.length ? `<p style="margin:12px 0 0"><b>규칙이 틀린 문제</b> · ${wrong.map((x) => esc(x.d)).join(" / ")}${wrong.every((x) => /금형/.test(x.d)) ? "<br>모두 설명에 '금형'이 들어간 기계·부품이에요. 금형 설명을 기계로 잘못 읽지 않게 막은 규칙이 반대로 막았어요. 이런 품목은 AI 판단과 사람 확인이 꼭 필요해요." : ""}</p>` : ""}
+    ${wrong.length ? `<p style="margin:12px 0 0"><b>규칙이 못 맞힌 문제</b> · ${wrong.map((x) => esc(x.d) + (x.need ? " (보완 요청)" : " (틀림)")).join(" / ")}${wrong.every((x) => /금형/.test(x.d)) ? "<br>모두 설명에 '금형'이 들어간 기계·부품이에요. 금형 설명을 기계로 잘못 읽지 않게 기계 규칙을 건너뛰는데, 금형 종류 단서도 없어서 억지로 고르지 않고 설명 보완을 요청했어요. 이런 품목은 AI 판단과 사람 확인이 꼭 필요해요." : ""}</p>` : ""}
     <p class="muted" style="margin:10px 0 0;line-height:1.6">· 정답은 미국 HTS 품목 설명을 보고 저희가 직접 매겼어요. 규칙을 만든 사람이 문제도 만들어서 실제보다 높게 나올 수 있어요.<br>· 마지오는 코드 ${CODES.length}개 후보 안에서 고르는 시험이라, 전체 HTS에서 고르는 것보다 쉬운 문제예요.<br>· 참고: 미국 세관 판정례로 한 시험에서 일반 AI 모델은 10자리 정답률이 40% 안팎이었고(2025년 연구), 판정례 103건 공개 시험에서 상용 분류 서비스는 44~89%로 갈렸어요(Tarifflo 벤치마크). 그래서 마지오는 맞든 틀리든 사람이 '확인'해야 계산을 확정해요.</p>`;
 }
 function openAcc() {

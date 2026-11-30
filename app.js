@@ -4,13 +4,40 @@
    UX 참고: 토스(리스트 행, 하단 고정 버튼, 토스트·되돌리기, 숫자 모션), Ramp(인사이트 알림) */
 {
 const CODES = [
-  { hts: "8480.49.0010", kr: "8480.49-0000", name: "주철관 원심주조용 금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "pipe" },
-  { hts: "8480.71.8045", kr: "8480.71-0000", name: "고무·플라스틱용 사출 금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "inject" },
-  { hts: "8480.71.8060", kr: "8480.71-0000", name: "고무·플라스틱용 압축 금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "press" },
-  { hts: "8480.79.9010", kr: "8480.79-0000", name: "고무·플라스틱용 블로우 금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "bottle" },
-  { hts: "8480.41.00", kr: "8480.41-0000", name: "금속용 사출·압축 금형 (다이캐스팅)", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
-  { hts: "8480.20.00", kr: "8480.20-0000", name: "몰드베이스", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "base" }
+  { hts: "8480.49.0010", kr: "8480.49-0000", name: "주철관 원심주조용 금형", grp: "금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "pipe" },
+  { hts: "8480.71.8045", kr: "8480.71-0000", name: "고무·플라스틱용 사출 금형", grp: "금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "inject" },
+  { hts: "8480.71.8060", kr: "8480.71-0000", name: "고무·플라스틱용 압축 금형", grp: "금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "press" },
+  { hts: "8480.79.9010", kr: "8480.79-0000", name: "고무·플라스틱용 블로우 금형", grp: "금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "bottle" },
+  { hts: "8480.41.00", kr: "8480.41-0000", name: "금속용 사출·압축 금형 (다이캐스팅)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
+  { hts: "8480.20.00", kr: "8480.20-0000", name: "몰드베이스", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "base" },
+  { hts: "8480.49.0090", kr: "8480.49-0000", name: "금속용 금형 (원심주조 외 기타)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
+  { hts: "8480.79.9090", kr: "8480.79-0000", name: "고무·플라스틱용 금형 (블로우 외 기타)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "inject" },
+  { hts: "8480.10.00", kr: "8480.10-0000", name: "금속 주조용 주형틀 (플라스크)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "base" },
+  { hts: "8480.30.00", kr: "8480.30-0000", name: "주형용 모형 (패턴)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
+  { hts: "8480.50.00", kr: "8480.50-0000", name: "유리 성형용 금형", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "bottle" },
+  { hts: "8480.60.00", kr: "8480.60-0000", name: "광물 성형용 금형 (콘크리트·세라믹)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "press" },
+  { hts: "8207.30.6095", kr: "8207.30-0000", name: "프레스·스탬핑·펀칭 금형 (다이)", grp: "프레스 금형·다이", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록 (8207.30.6062도 등재)", icon: "die" },
+  { hts: "8207.20.0070", kr: "8207.20-0000", name: "금속 인발·압출용 다이", grp: "프레스 금형·다이", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "die" },
+  { hts: "7318.15.80", kr: "7318.15-0000", name: "철강 볼트·나사 (지름 6mm 이상)", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.15.60", kr: "7318.15-0000", name: "철강 볼트·나사 (지름 6mm 미만)", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.16.00", kr: "7318.16-0000", name: "철강 너트", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "7318.22.00", kr: "7318.22-0000", name: "철강 와셔", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
+  { hts: "8481.90.9060", kr: "8481.90-0000", name: "밸브 몸체 (바디)", grp: "밸브", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (알루미늄 파생)", icon: "valve" },
+  { hts: "8481.90.9085", kr: "8481.90-0000", name: "밸브·콕 부품 (기타)", grp: "밸브", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (알루미늄 파생)", icon: "valve" },
+  { hts: "8481.80", kr: "8481.80-0000", name: "산업용 밸브 완제품", grp: "밸브", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "valve" },
+  { hts: "8413.81.00", kr: "8413.81-0000", name: "액체용 펌프 (기타)", grp: "펌프", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "pump" },
+  { hts: "8413.91.9096", kr: "8413.91-0000", name: "펌프 부품 (기타)", grp: "펌프", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "pump" },
+  { hts: "8413.70", kr: "8413.70-0000", name: "원심펌프 완제품", grp: "펌프", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "pump" },
+  { hts: "8482.10.5068", kr: "8482.10-0000", name: "볼베어링 (기타)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.10.5012", kr: "8482.10-0000", name: "리니어 볼베어링", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8482.99.35", kr: "8482.99-0000", name: "볼베어링 부품 (기타)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
+  { hts: "8483.40.90", kr: "8483.40-0000", name: "기어·기어링 (기타)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.10.50", kr: "8483.10-0000", name: "전동축 (기타)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.50.90", kr: "8483.50-0000", name: "플라이휠·풀리 (기타)", grp: "기어·동력전달", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "gear" },
+  { hts: "8483.60.80", kr: "8483.60-0000", name: "축 커플링 (유니버설 조인트 제외)", grp: "기어·동력전달", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "gear" },
+  { hts: "8483.90.20", kr: "8483.90-0000", name: "하우징 베어링 유닛 부품", grp: "기어·동력전달", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "gear" }
 ];
+const GRPS = [...new Set(CODES.map((c) => c.grp))];
 const RATES0 = { "부속서 I-A": [.5, .5], "부속서 I-B": [.25, .25], "부속서 III": [.15, .25], "일반(301조)": [.125, .125] };
 const THR = .15, D28 = new Date(2028, 0, 1);
 const SAMPLE = [
@@ -23,6 +50,7 @@ const SAMPLE = [
   ["사출금형 교체용 코어·캐비티 세트", "기존 플라스틱 사출금형에 끼우는 교체용 코어·캐비티 세트.", "8480.71-0000", "8480.71.8045", .97, 8000, 5600, "B사 (가전)", 40, "ai"],
   ["알루미늄 다이캐스팅 금형", "알루미늄 하우징 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .95, 150000, 118000, "A사 (자동차부품)", 3, "ok"],
   ["몰드베이스", "사출금형용 몰드베이스 (금형 틀만).", "8480.20-0000", "8480.20.00", .98, 12000, 9500, "B사 (가전)", 30, "ok"],
+  ["자동차 도어 프레스 금형", "자동차 도어 패널을 찍어내는 프레스(스탬핑) 금형. 금속 판재용.", "8207.30-0000", "8207.30.6095", .97, 220000, 168000, "A사 (자동차부품)", 2, "ai"],
   ["소형 플라스틱 부품 사출금형", "소형 가전 버튼을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .86, 25000, 18500, "C사 (뷰티 패키징)", 20, "ai"]
 ];
 
@@ -34,23 +62,55 @@ const usd = (n) => (typeof S !== "undefined" && S.cur === "krw") ? krw(n) : usdx
 const pct = (n) => { const v = n * 100; return (Math.abs(v % 1) > 0.05 ? v.toFixed(1) : Math.round(v)) + "%"; };
 const money = (n) => `<span class="${n < 0 ? "neg-v" : ""}">${usd(n)}</span>`;
 const ic = (name, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const code = (h) => CODES.find((c) => c.hts === h) || CODES[5];
-const track = (annex, metal) => ((annex === "부속서 III" || annex === "부속서 I-B") && metal < THR) ? "일반(301조)" : annex;
+const code = (h) => CODES.find((c) => c.hts === h) || CODES.find((c) => c.hts === "8480.20.00");
+/* 72·73·74·76류(철강·구리·알루미늄 제품)는 금속 무게 기준 없이 그대로, 그 밖의 I-B·III 물건은 금속 15% 미만이면 일반 트랙 */
+const NOTHR = /^(72|73|74|76)/;
+const hasThr = (c) => (c.annex === "부속서 III" || c.annex === "부속서 I-B") && !NOTHR.test(c.hts);
+const track = (c, metal) => hasThr(c) && metal < THR ? "일반(301조)" : c.annex;
+const ruleText = (c, metal) => c.annex === "일반(301조)" ? "부속서 목록에 없어서 일반(301조) 트랙으로 계산해요."
+  : !hasThr(c) ? `${c.annex}는 금속 무게 기준 없이 전체 가격에 매겨요.`
+  : `금속 무게 ${pct(metal)}${metal >= THR ? "가 기준(15%) 이상이라 부속서에 남아요." : "가 기준(15%) 미만이라 부속서에서 빠져 일반 트랙이 돼요."}`;
+const ruleShort = (c, metal) => hasThr(c) ? `금속 ${pct(metal)} ${metal >= THR ? "≥ 15% → 부속서 유지" : "< 15% → 일반 트랙"}<br>` : c.annex === "부속서 I-A" ? "I-A는 금속 무게 기준 없음<br>" : "";
 const tile = (it) => `<span class="tile">${ic(code(it.hts).icon)}</span>`;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- 규칙 분류 (AI가 없을 때) ---------- */
+const RULES = [
+  [/프레스|스탬핑|펀칭|프로그레시브|판금/, "8207.30.6095", "금속 판재를 눌러 찍는 프레스(스탬핑) 금형이라 8480이 아니라 8207.30 공구로 봤어요."],
+  [/인발|압출다이|압출금형/, "8207.20.0070", "금속을 뽑아내거나 밀어내는 인발·압출 다이로 봤어요."],
+  [/와셔/, "7318.22.00", "철강 와셔로 봤어요."],
+  [/너트/, "7318.16.00", "철강 너트로 봤어요."],
+  [/볼트|나사|스크류|스크루/, "7318.15.80", "철강 볼트·나사로 봤어요. 지름이 6mm 미만이면 7318.15.60이에요."],
+  [/밸브(바디|몸체)/, "8481.90.9060", "밸브 몸체(바디)만 따로 파는 경우로 봤어요."],
+  [/밸브.*(부품|시트|디스크|스템)/, "8481.90.9085", "밸브 부품으로 봤어요."],
+  [/밸브/, "8481.80", "완성된 산업용 밸브로 봤어요. 완제품은 부속서에 없지만 부품은 I-B예요."],
+  [/임펠러|펌프.*(부품|케이싱)/, "8413.91.9096", "펌프 부품으로 봤어요."],
+  [/원심펌프/, "8413.70", "원심펌프 완제품으로 봤어요."],
+  [/펌프/, "8413.81.00", "기타 액체용 펌프로 봤어요."],
+  [/레이스|베어링.*(부품|리테이너)/, "8482.99.35", "베어링 부품으로 봤어요."],
+  [/리니어/, "8482.10.5012", "리니어 볼베어링으로 봤어요."],
+  [/베어링/, "8482.10.5068", "볼베어링으로 봤어요."],
+  [/커플링/, "8483.60.80", "축 커플링으로 봤어요."],
+  [/풀리|플라이휠/, "8483.50.90", "풀리·플라이휠로 봤어요."],
+  [/샤프트|전동축/, "8483.10.50", "동력을 전하는 전동축으로 봤어요."],
+  [/기어|감속기/, "8483.40.90", "기어·기어링으로 봤어요."],
+  [/유리병|유리용|유리성형/, "8480.50.00", "유리를 성형하는 금형으로 봤어요."],
+  [/콘크리트|세라믹|석고|광물/, "8480.60.00", "광물(콘크리트·세라믹) 성형용 금형으로 봤어요."],
+  [/플라스크|주형틀/, "8480.10.00", "금속 주조용 주형틀로 봤어요."]
+];
 function ruleClassify(desc, kr) {
   const t = String(desc).replace(/\s/g, "");
-  let hts = "8480.71.8045", reason = "'사출'과 '플라스틱'이 보여서 플라스틱용 사출 금형으로 봤어요.";
-  if (/다이캐스팅|알루미늄|금속용|아연|녹인금속/.test(t)) { hts = "8480.41.00"; reason = "녹인 금속을 넣는 다이캐스팅 금형이라 금속용 금형으로 봤어요."; }
+  let hts = "8480.71.8045", reason = "'사출'과 '플라스틱'이 보여서 플라스틱용 사출 금형으로 봤어요.", ask = "사출인지 압축인지, 플라스틱용인지 금속용인지 확인해 주세요.";
+  const hit = RULES.find(([re]) => re.test(t));
+  if (hit) { hts = hit[1]; reason = hit[2]; const g = code(hts).grp; if (g !== "금형") ask = g === "프레스 금형·다이" ? "금속 판재를 찍는 금형인지(8207), 플라스틱·고무용 금형인지(8480) 확인해 주세요." : "재질(철강·알루미늄)과 금속 무게, 완제품인지 부품인지 확인해 주세요."; }
+  else if (/다이캐스팅|알루미늄|금속용|아연|녹인금속/.test(t)) { hts = "8480.41.00"; reason = "녹인 금속을 넣는 다이캐스팅 금형이라 금속용 금형으로 봤어요."; }
   else if (/몰드베이스/.test(t)) { hts = "8480.20.00"; reason = "금형 본체가 아니라 몰드베이스(틀)로 봤어요."; }
   else if (/블로우|PET|병/.test(t)) { hts = "8480.79.9010"; reason = "병을 부풀려 만드는 블로우 금형으로 봤어요."; }
   else if (/주철관|원심/.test(t)) { hts = "8480.49.0010"; reason = "주철관 원심주조용 금형으로 봤어요."; }
   else if (/압축|패킹/.test(t)) { hts = "8480.71.8060"; reason = "눌러서 찍어내는 압축 성형 금형으로 봤어요."; }
   if (/교체|코어|캐비티세트/.test(t)) reason += " 금형 부품 세트라 부품 코드로 따로 볼 수도 있어요.";
   if (kr && code(hts).kr !== kr) { const alt = CODES.find((c) => c.kr === kr); if (alt) { hts = alt.hts; reason += " 한국 HS 코드에 맞춰 조정했어요."; } }
-  return { hts, confidence: .6, reason, ask: "사출인지 압축인지, 플라스틱용인지 금속용인지 확인해 주세요.", by: "rule" };
+  return { hts, confidence: .6, reason, ask, by: "rule" };
 }
 
 /* ---------- 상태 ---------- */
@@ -68,7 +128,7 @@ const save = () => { try { localStorage.setItem("margio-v3", JSON.stringify(S));
 
 /* ---------- 계산 ---------- */
 function calc(it) {
-  const c = code(it.hts), t = track(c.annex, it.metal), r = S.rates[t];
+  const c = code(it.hts), t = track(c, it.metal), r = S.rates[t];
   const K = it.price - it.cost, L = it.price * r[0], M = it.price * r[1];
   return { c, t, now: r[0], fut: r[1], K, L, M, rev: it.price * it.qty, dNow: L * it.qty, dFut: M * it.qty, inc: (M - L) * it.qty, pNow: (K - L) * it.qty, pFut: (K - M) * it.qty };
 }
@@ -118,7 +178,7 @@ function renderJourney(view) {
 async function ai() { try { if (typeof claude === "undefined") return null; return await claude.use("sample"); } catch (e) { return null; } }
 async function aiClassify(desc, kr) {
   const sample = await ai(); if (!sample) return null;
-  const list = CODES.map((c) => `${c.hts} | ${c.name} | 한국 ${c.kr}`).join("\n");
+  const list = CODES.map((c) => `${c.hts} | ${c.grp} | ${c.name} | 한국 ${c.kr}`).join("\n");
   const q = `너는 미국 관세 품목 분류를 돕는 보조야. 아래 후보 중에서만 하나를 골라.\n후보:\n${list}\n\n제품 설명: ${desc}\n한국 HS: ${kr || "모름"}\n\nJSON만 답해: {"hts":"후보 코드 그대로","confidence":0~1 숫자,"reason":"쉬운 해요체 한국어 2문장","ask":"관세사에게 확인할 질문 1개, 해요체"}`;
   try {
     const res = await sample(q, { modelTier: "quick" }); const m = (res.text || "").match(/\{[\s\S]*\}/); if (!m) return null;
@@ -145,6 +205,7 @@ function renderList() {
 function candidates(it) {
   const pick = code(it.hts), ai0 = code(it.aiHts);
   const set = [ai0, pick, ...CODES.filter((c) => c.kr === ai0.kr)];
+  if (set.length < 4) set.push(...CODES.filter((c) => c.grp === ai0.grp && c.hts !== ai0.hts));
   if (set.length < 3) set.push(...CODES.filter((c) => c.annex === "부속서 III"));
   return [...new Map(set.map((c) => [c.hts, c])).values()].slice(0, 4);
 }
@@ -161,7 +222,7 @@ function renderDetail() {
     <div class="dl">${field("metal", "금속 무게 (%)", Math.round(it.metal * 100), 1)}${field("price", "단가 (USD)", it.price, 100)}${field("cost", "원가 (USD)", it.cost, 100)}${field("qty", "연간 수량", it.qty, 1)}</div>
     <h2 class="mini" style="margin:0">미국 HTS 후보</h2>
     <div class="cands">${candidates(it).map((c) => {
-      const t = track(c.annex, it.metal), rr = S.rates[t], chosen = c.hts === it.hts, isAi = c.hts === it.aiHts, done = chosen && it.status === "ok";
+      const t = track(c, it.metal), rr = S.rates[t], chosen = c.hts === it.hts, isAi = c.hts === it.aiHts, done = chosen && it.status === "ok";
       return `<div class="cand ${chosen ? "pick" : ""}"><span class="tile ${chosen ? "" : "gray"}">${ic(c.icon)}</span>
         <div class="body"><span class="code">${esc(c.hts)}</span> ${isAi ? `<span class="badge ai">${ic("spark")}AI 추천</span>` : ""} ${done ? `<span class="badge ok">${ic("check")}확인됨</span>` : ""}
           <div class="meta">${esc(c.name)} · ${esc(t)} · 지금 ${pct(rr[0])} → 2028 ${pct(rr[1])}</div></div>
@@ -169,7 +230,7 @@ function renderDetail() {
     }).join("")}</div>
     <div class="why"><h3>${ic("spark")}${it.by === "ai" ? "AI 판단 근거" : "판단 근거 · 키워드 규칙 (AI 연결 안 됨)"}</h3><p>${esc(it.reason)}</p>
       <div class="conf">확신도 <i><b style="width:${cf}%"></b></i> ${cf}%</div>${it.ask ? `<p class="muted" style="margin-top:8px">확인할 점 · ${esc(it.ask)}</p>` : ""}</div>
-    <div class="why"><h3>${ic("chart")}세율 규칙</h3><p>${esc(r.c.hts)}는 ${esc(r.c.src)}에 따라 <b>${esc(r.c.annex)}</b>예요. ${r.c.annex === "부속서 III" ? `금속 무게 ${pct(it.metal)}${it.metal >= THR ? "가 기준(15%) 이상이라 부속서에 남아요." : "가 기준(15%) 미만이라 부속서에서 빠져 일반 트랙이 돼요."}` : "부속서 목록에 없어서 일반(301조) 트랙으로 계산해요."}</p>
+    <div class="why"><h3>${ic("chart")}세율 규칙</h3><p>${esc(r.c.hts)}는 ${esc(r.c.src)}에 따라 <b>${esc(r.c.annex)}</b>예요. ${ruleText(r.c, it.metal)}</p>
       ${diff ? '<p class="muted" style="margin-top:6px">사용자가 AI 추천과 다른 코드로 확인했어요.</p>' : ""}</div>
     <div class="row"><button type="button" class="btn ghost" id="reAi">${ic("spark")}AI로 다시 판단</button></div>`;
 }
@@ -260,7 +321,7 @@ function renderAnalysis() {
       <td class="num">${esc(it.hts)}</td><td>${it.status === "ok" ? `<span class="badge ok">${ic("check")}확인</span>` : `<span class="badge ai">${ic("spark")}확인 전</span>`}</td><td><span class="badge track">${esc(r.t)}</span></td>
       <td class="n">${usd(r.dNow)}</td><td class="n">${usd(r.dFut)}</td><td class="n"><span class="incbar"><i><b style="width:${Math.round(r.inc / maxInc * 100)}%"></b></i>+${usd(r.inc)}</span></td><td class="n">${money(r.pNow)}</td><td class="n">${money(r.pFut)}</td></tr>`;
     const detail = open ? `<tr class="basis"><td colspan="9"><div class="calc">
-      <div><h4>① 세율 판단</h4><p>${esc(it.hts)} → ${esc(r.c.annex)}<br>${r.c.annex === "부속서 III" ? `금속 ${pct(it.metal)} ${it.metal >= THR ? "≥ 15% → 부속서 유지" : "< 15% → 일반 트랙"}<br>` : ""}지금 ${pct(r.now)} → 2028 ${pct(r.fut)}</p></div>
+      <div><h4>① 세율 판단</h4><p>${esc(it.hts)} → ${esc(r.c.annex)}<br>${ruleShort(r.c, it.metal)}지금 ${pct(r.now)} → 2028 ${pct(r.fut)}</p></div>
       <div><h4>② 관세 계산</h4><p>${usd(it.price)} × ${it.qty}개 = ${usd(r.rev)}<br>지금 ${usd(r.rev)} × ${pct(r.now)} = ${usd(r.dNow)}<br>2028 ${usd(r.rev)} × ${pct(r.fut)} = ${usd(r.dFut)}</p></div>
       <div><h4>③ 이익 계산</h4><p>개당 마진 ${usd(r.K)} × ${it.qty}개 = ${usd(r.K * it.qty)}<br>지금 ${usd(r.K * it.qty)} − ${usd(r.dNow)} = ${money(r.pNow)}<br>2028 ${usd(r.K * it.qty)} − ${usd(r.dFut)} = ${money(r.pFut)}</p></div>
       </div><p class="muted" style="margin:8px 0 0">근거: ${esc(r.c.src)}${it.status !== "ok" ? " · AI 추천 코드라 품목 분류에서 확인이 필요해요" : ""}</p></td></tr>` : "";
@@ -473,6 +534,7 @@ function faq(q) {
   if (/일정|언제까지|마감|캘린더|달력/.test(t)) { const up = allEvents().filter((e) => e.d && e.d >= ymd(new Date())).slice(0, 4); return { text: `다가오는 주요 일정이에요.\n${up.map((e) => `· ${e.d.replace(/-/g, ".")} ${e.t} (D-${dday(e.d)})`).join("\n")}\n일정·뉴스 화면에서 구글 캘린더에 바로 넣을 수 있어요.`, go: "news" }; }
   if (/지원|바우처|정부|보조|도움/.test(t)) return { text: "중기부 수출바우처에 관세 대응 패키지가 합쳐져 있어요. 관세 피해 컨설팅, 대체 공급망 찾기 같은 서비스를 쓸 수 있고, 관세 대응 패키지를 쓰면 기업당 최대 5천만 원까지 한도를 더 받을 수 있어요.\n2026년 사용 기간은 11월 30일까지라, 2027년 공고가 나오면 알려드릴게요. 관세 분석 화면의 '받을 수 있는 정부 지원'에서 자세히 볼 수 있어요.", go: "analysis" };
   if (/환율|원화|원으로/.test(t)) return { text: `위쪽의 '원' 버튼을 누르면 모든 금액을 원화로 바꿔서 보여드려요. 지금은 1달러 = ${(S.fx || 1350).toLocaleString()}원으로 계산해요. 환율은 관세 분석 화면 맨 아래 '세율 가정 바꾸기'에서 바꿀 수 있어요.`, go: "analysis" };
+  if (/볼트|너트|밸브|펌프|베어링|기어|커플링|프레스|다른품목|코드표/.test(t)) return { text: "금형 말고도 프레스 금형, 볼트·너트, 밸브, 펌프, 베어링, 기어까지 관세 코드표에 넣어 뒀어요.\n· 볼트·너트(7318)는 부속서 I-A라 지금도 50%예요.\n· 밸브·펌프 부품, 베어링, 기어 일부는 부속서 I-B(25%)예요.\n· 프레스 금형(8207.30)과 축 커플링 일부는 부속서 III라 2028년에 15% → 25%로 올라요.\n품목 분류 화면의 '관세 코드표 보기'에서 다 볼 수 있어요.", go: "classify" };
   if (/HTS|코드|분류|HS/i.test(t)) return { text: "HTS 코드는 미국이 물건마다 붙이는 10자리 번호예요. 이 번호로 관세가 정해져요.\n한국은 사출·압축 금형을 8480.71-0000 하나로 신고하지만, 미국은 여러 줄로 나누고 줄마다 관세가 달라요. 그래서 마지오가 제품 설명을 보고 미국 코드를 골라드리고, 사장님이 확인하시면 돼요.", go: "classify" };
   if (/2028|언제|바뀌|변경|날짜/.test(t)) return { text: `2028년 1월 1일부터 부속서 III 금형의 관세가 합산 최대 15%에서 25%로 오른다고 보고 계산했어요. 오늘부터 D-${c.days}예요.\n그 전에 바이어와 가격 얘기를 시작해 두시는 게 좋아요.`, go: "analysis" };
   if (/얼마|관세|증가|올라|오르/.test(t)) return { text: `2028년부터 관세를 1년에 ${usd(c.inc)} 더 내게 돼요. 지금 ${usd(c.dNow)}에서 ${usd(c.dFut)}로 늘어요.\n그대로 두면 이익이 ${usd(c.now)}에서 ${usd(c.fut)}로 줄어요.`, go: "analysis" };
@@ -564,9 +626,9 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); toast
 const TERMS = {
   HTS: ["HTS 코드", "미국이 수입하는 물건마다 붙이는 10자리 번호예요. 이 번호로 관세가 정해져요. 한국 HS 코드와 앞 6자리는 같지만, 뒤 4자리는 미국이 따로 나눠요."],
   "232": ["232조 관세", "미국이 '국가 안보'를 이유로 철강·알루미늄·구리가 들어간 물건에 매기는 관세예요. 2026년 4월부터 부속서(목록)별로 세율이 달라졌어요."],
-  track: ["트랙 (부속서)", "같은 금형이라도 어느 목록(부속서)에 들어가느냐에 따라 세율이 달라요. 마지오는 부속서 III(지금 15% → 2028년 25%)와 일반(301조, 12.5%)으로 나눠 계산해요."],
+  track: ["트랙 (부속서)", "같은 금형이라도 어느 목록(부속서)에 들어가느냐에 따라 세율이 달라요. 마지오는 부속서 I-A(50%), I-B(25%), III(지금 15% → 2028년 25%), 일반(301조, 12.5%)으로 나눠 계산해요."],
   DDP: ["누가 관세를 내나요? (DDP · FCA · DAP)", "DDP 조건이면 우리 회사가 미국 관세까지 내고 물건을 넘겨요. FCA·DAP 조건이면 미국 바이어가 수입자로서 관세를 내요. 계약 조건만 바꿔도 관세 부담이 바이어 쪽으로 넘어갈 수 있어요."],
-  metal: ["금속 무게 15% 기준", "부속서 I-B와 III 물건은 금속 무게가 전체의 15%보다 적으면 금속 관세에서 빠져요. 금형은 대부분 85~98%가 금속이라 해당되기 어려워요."]
+  metal: ["금속 무게 15% 기준", "부속서 I-B와 III 물건은 금속 무게가 전체의 15%보다 적으면 금속 관세에서 빠져요. 단, 72·73·74·76류(철강·구리·알루미늄 제품, 볼트·너트 등)는 이 기준 없이 매겨요. 금형은 대부분 85~98%가 금속이라 해당되기 어려워요."]
 };
 document.addEventListener("click", (e) => { const t = e.target.closest(".term"); if (!t) return; e.preventDefault(); const d = TERMS[t.dataset.term]; if (!d) return;
   openModal(d[0], "쉬운 말 풀이", "mascot", `<p style="font-size:17px;line-height:1.7;margin:0">${esc(d[1])}</p><div class="row"><button type="button" class="btn ghost" id="askMore">마지오 매니저에게 더 물어보기</button></div>`);
@@ -584,7 +646,7 @@ function parseTable(txt) {
 }
 async function aiBulk(list) {
   const sample = await ai(); if (!sample) return null;
-  const codes = CODES.map((c) => `${c.hts} | ${c.name} | 한국 ${c.kr}`).join("\n");
+  const codes = CODES.map((c) => `${c.hts} | ${c.grp} | ${c.name} | 한국 ${c.kr}`).join("\n");
   const q = `너는 미국 관세 품목 분류 보조야. 각 품목에 대해 아래 후보 중 하나만 골라.\n후보:\n${codes}\n\n품목:\n${list.map((x, i) => `${i}. ${x.name} / ${x.desc} / 한국 HS ${x.kr || "모름"}`).join("\n")}\n\nJSON 배열만 답해: [{"i":번호,"hts":"후보 코드","confidence":0~1,"reason":"해요체 한 문장"}]`;
   try { const res = await sample(q, { modelTier: "default" }); const m = (res.text || "").match(/\[[\s\S]*\]/); return m ? JSON.parse(m[0]) : null; } catch (e) { return null; }
 }
@@ -690,7 +752,19 @@ function openSupport() {
     <p class="muted">지원 내용과 한도는 해마다 바뀌어요. 신청 전에 공고문을 꼭 확인하세요.</p>`, "green");
   $("vNoti").onclick = () => { S.notify.voucher = true; save(); renderNoti(); $("vNoti").textContent = "알림 신청됨 ✓"; toast("2027년 수출바우처 공고가 나오면 알려드릴게요"); };
 }
-document.addEventListener("click", (e) => { const b = e.target.closest("[data-open-modal]"); if (!b) return; ({ broker: openBroker, report: openReport, support: openSupport })[b.dataset.openModal](); });
+/* ---------- 관세 코드표 ---------- */
+function codesHTML(g) {
+  const list = CODES.filter((c) => g === "all" || c.grp === g);
+  return `<div class="chips" style="margin-bottom:12px">${["all", ...GRPS].map((x) => `<button type="button" data-cg="${esc(x)}" aria-pressed="${x === g}">${x === "all" ? "전체" : esc(x)} <em>${x === "all" ? CODES.length : CODES.filter((c) => c.grp === x).length}</em></button>`).join("")}</div>
+  <div class="scroll"><table class="tbl" style="min-width:560px"><thead><tr><th>미국 HTS</th><th>품목</th><th>부속서</th><th class="n">지금~2027</th><th class="n">2028~</th></tr></thead><tbody>${list.map((c) => { const r = S.rates[c.annex]; const inf = c.src.includes("추론");
+    return `<tr><td class="num" style="white-space:nowrap">${esc(c.hts)}</td><td style="min-width:200px"><span style="display:flex;gap:10px;align-items:center"><span class="tile gray" style="width:30px;height:30px;flex:none">${ic(c.icon)}</span><span>${esc(c.name)}<br><span class="muted" style="font-size:12px">${esc(c.grp)}</span></span></span></td><td style="white-space:nowrap"><span class="badge ${inf ? "ai" : "track"}">${inf ? "추론 · " : ""}${esc(c.annex)}</span></td><td class="n">${pct(r[0])}</td><td class="n">${pct(r[1])}</td></tr>`; }).join("")}</tbody></table></div>
+  <p class="muted" style="margin:10px 0 0;line-height:1.6">· 확정: 2026년 4월 백악관 부속서(I-A·I-B·III)와 6월 관보(2026-11314)의 부속서 III 목록에 실린 코드예요.<br>· 추론: 목록에 없어서 일반(301조) 트랙으로 본 코드예요. 관세사 확인이 필요해요.<br>· I-B·III는 72·73·74·76류가 아니면 금속 무게 15% 미만일 때 일반 트랙이 돼요. 표는 금속 15% 이상 기준이에요.<br>· 건설·농업용 이동 장비(부속서 I-C, 2026년 6월 신설)는 이 표에 없어요.</p>`;
+}
+function openCodes(g = "all") {
+  openModal("관세 코드표", `금형부터 기계 부품까지 ${CODES.length}개 · 세율은 지금 가정 기준`, "sheet", codesHTML(g));
+  $("modalBody").onclick = (e) => { const b = e.target.closest("[data-cg]"); if (b) $("modalBody").innerHTML = codesHTML(b.dataset.cg); };
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-open-modal]"); if (!b) return; ({ broker: openBroker, report: openReport, support: openSupport, codes: () => openCodes() })[b.dataset.openModal](); });
 
 /* ---------- 처음 쓰는 분 안내 ---------- */
 function openOnboard() {

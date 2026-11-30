@@ -992,12 +992,15 @@ function renderCo() {
   const c = S.company;
   $("sampleNote").innerHTML = c ? `${esc(c.name)} · ${S.items.some((x) => /^s\d/.test(x.id)) ? '지금 보이는 품목은 예시예요 · <button type="button" class="link" data-co="up">우리 품목 올리기</button> · ' : ""}숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요.`
     : `예시 회사 (가상) 한빛정밀금형 · 숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요. <button type="button" class="link" data-co="reg">우리 회사 등록하기</button>`;
+  $("coBtnTx").textContent = c ? c.name : "회사 등록"; $("coBtn").classList.toggle("on", !c);
   $("coBox").innerHTML = c ? `<h3>회사 정보</h3><div class="co-card"><b>${esc(c.name)}</b><small>사업자 ${esc(bizFmt(c.biz).slice(0, 7))}***** · ${esc((c.groups || []).join(", "))}</small></div><div class="row"><button type="button" class="btn ghost" data-co="edit">고치기</button><button type="button" class="btn ghost" data-co="welcome">첫 화면 다시 보기</button></div>`
     : `<h3>회사 정보</h3><p class="muted" style="margin:0 0 8px">지금은 예시 회사(한빛정밀금형)로 보고 있어요.</p><button type="button" class="btn wide" data-co="reg">우리 회사 등록하기</button>`;
 }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-co]"); if (!b) return; const a = b.dataset.co;
-  if (a === "reg") { closePanels(); openSignup(0); } else if (a === "edit") { closePanels(); openSignup(1); } else if (a === "welcome") { closePanels(); openSignup(-1); } else if (a === "up") openBulk(); });
+  if (a === "hdr") { closePanels(); if (S.company) openSignup(1); else openSignup(-1); }
+  else if (a === "reg") { closePanels(); openSignup(0); } else if (a === "edit") { closePanels(); openSignup(1); } else if (a === "welcome") { closePanels(); openSignup(-1); } else if (a === "up") openBulk(); });
 const _renderAll = renderAll;
 renderAll = function () { _renderAll(); renderCo(); };
 renderCo();
+try { if (!S.company && !localStorage.getItem("margio-su") && !firstVisit) { setTimeout(() => openSignup(-1), 500); } localStorage.setItem("margio-su", "1"); } catch (e) { }
 }

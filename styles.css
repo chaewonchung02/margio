@@ -552,3 +552,10 @@ body.su-on .fab,body.su-on .bottom-cta{display:none!important}
 .co-card{background:#F5F7FB;border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .co-card b{display:block}.co-card small{color:var(--sub)}
 .sample .link{font-size:inherit}
+.co-btn{font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;max-width:180px;white-space:nowrap}
+.co-btn span{overflow:hidden;text-overflow:ellipsis}
+.co-btn .ic{width:18px;height:18px;color:#64748B}
+.co-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.co-btn.on .ic{color:#fff}
+@media(max-width:600px){.co-btn{padding:0 8px;max-width:96px;font-size:13px;height:34px}.co-btn .ic{display:none}}
+@media(max-width:440px){.logo .word{display:none}}

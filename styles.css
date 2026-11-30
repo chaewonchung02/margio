@@ -580,3 +580,20 @@ body.su-on .fab,body.su-on .bottom-cta{display:none!important}
 .buyers .cnt{display:block;font-size:13px;color:var(--sub)}
 .buyers button{align-content:start;row-gap:12px}
 @media(max-width:600px){.buyers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.buyers button{padding:12px;column-gap:10px}.buyers .blogo{width:38px!important;height:38px!important}.buyers .amt{font-size:15px}}
+
+/* 경쟁국 비교 */
+.comp-say{font-size:16px;line-height:1.6;margin:0 0 14px}
+.comp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cc{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.cc.me{border-color:var(--blue);background:var(--blue-soft)}
+.cc .cn{display:flex;align-items:center;gap:8px;font-size:15px}.cc .fl{font-size:20px}
+.cc .cr{display:flex;align-items:flex-end;gap:8px}.cc .cr span{display:flex;flex-direction:column}
+.cc .cr small{font-size:12px;color:var(--sub)}.cc .cr b{font-size:22px;font-variant-numeric:tabular-nums}.cc .cr b.hi{color:var(--red,#E5484D)}
+.cc .ar{color:var(--sub);padding-bottom:4px}.cc .ar .ic{width:16px;height:16px}
+/* 바이어가 다른 걸 요구하면 */
+.alt-in{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}.alt-in label{max-width:240px;flex:1}
+.alt-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.alt-out>div{background:var(--bg,#F6F8FB);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.alt-out small{font-size:13px;color:var(--sub)}.alt-out b{font-size:24px;font-variant-numeric:tabular-nums}.alt-out em{font-style:normal;font-size:13px;font-weight:500;color:var(--sub);margin-left:4px}
+.alt-say{font-size:16px;line-height:1.6;margin:6px 0}
+@media(max-width:760px){.comp{grid-template-columns:1fr 1fr}.alt-out{grid-template-columns:1fr}}

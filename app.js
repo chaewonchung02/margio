@@ -442,6 +442,54 @@ $("anaTbl").addEventListener("click", (e) => { const b = e.target.closest("[data
 $("rateTbl").addEventListener("change", (e) => { const t = e.target; if (!t.dataset.rate) return; S.rates[t.dataset.rate][+t.dataset.j] = (+t.value || 0) / 100; save(); renderAll(); toast("세율 가정을 바꿨어요. 모든 계산에 반영했어요"); });
 $("reset").onclick = () => { const old = JSON.stringify(S); S = fresh(); save(); renderAll(); toast("예시 데이터로 되돌렸어요", "취소", () => { S = JSON.parse(old); save(); renderAll(); }); };
 
+/* ---------- 경쟁국과 비교 (부속서 III 금형) ---------- */
+const COMP = [
+  { c: "한국", f: "🇰🇷", mfn: 0, why: "한미 FTA 협정세율 0%", me: true },
+  { c: "일본", f: "🇯🇵", mfn: 0, why: "미일 무역협정 0%" },
+  { c: "독일 (EU)", f: "🇩🇪", mfn: .031, why: "일반세율 3.1% (FTA 없음)" },
+  { c: "대만", f: "🇹🇼", mfn: .031, why: "일반세율 3.1% (FTA 없음)" }
+];
+function renderComp() {
+  const r3 = S.rates["부속서 III"] || [.15, .25];
+  const mold = S.items.filter((it) => code(it.hts).annex === "부속서 III" && track(code(it.hts), it.metal) === "부속서 III");
+  const rev = sum(mold, (it) => it.price * it.qty);
+  const rows = COMP.map((x) => { const now = Math.max(r3[0], x.mfn), fut = x.mfn + r3[1]; return { ...x, now, fut }; });
+  const kr = rows[0];
+  $("comp").innerHTML = `<div class="panel-head"><h2>${ic("globe")}경쟁국과 비교 · 부속서 III 금형</h2><span class="muted">사출 금형 8480.71.8045 기준</span></div>
+    <p class="comp-say">지금 15%는 <b>한국만의 혜택이 아니에요.</b> 독일·일본·대만 금형도 같은 조건이라, 2028년엔 <b>다 같이</b> 올라요.${rev ? ` 우리 부속서 III 매출 ${usd(rev)}로 보면 FTA 덕분에 독일·대만산보다 1년에 ${usd(rev * .031)} 덜 내는 셈이에요.` : ""}</p>
+    <div class="comp">${rows.map((x) => `<div class="cc ${x.me ? "me" : ""}"><div class="cn"><span class="fl" aria-hidden="true">${x.f}</span><b>${esc(x.c)}</b>${x.me ? '<span class="badge ok">우리</span>' : ""}</div>
+      <div class="cr"><span><small>지금 ~ 2027</small><b>${pct(x.now)}</b></span><span class="ar">${ic("next")}</span><span><small>2028 ~</small><b class="${x.fut > kr.fut ? "hi" : ""}">${pct(x.fut)}</b></span></div>
+      <small class="muted">${esc(x.why)}</small></div>`).join("")}</div>
+    <p class="muted" style="margin:10px 0 0">기본관세는 미국 HTS 일반세율 3.1%(한국·일본은 협정세율 0%) 기준이에요. 2028년은 '기본관세 + 25%'로 본 로펌 해석을 따랐어요. 중국산은 301조 중국 관세가 따로 붙어서 이 표보다 훨씬 높아요. 실제 신고 전 관세사 확인이 필요해요.</p>`;
+}
+
+/* ---------- 바이어가 다른 걸 요구하면? ---------- */
+function renderAlt() {
+  const rows = negRows(), rev = sum(rows, (x) => x.r.rev), dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut), extra = sum(rows, (x) => x.extra);
+  S.alt = S.alt || { tab: "pay", days: 60, rate: 6 };
+  const a = S.alt, bm = BUYERS[S.buyer], who = S.buyer === "__all" ? "모든 바이어" : S.buyer.replace(/\s*\(.*\)/, "");
+  let body = "";
+  if (a.tab === "pay") {
+    const cost = rev * (a.rate / 100) * (a.days / 365), eq = dFut ? cost / dFut : 0;
+    body = `<div class="alt-in"><label>늘려 달라는 결제기일<select id="altDays">${[30, 60, 90, 120].map((d) => `<option value="${d}" ${a.days === d ? "selected" : ""}>${d}일 더</option>`).join("")}</select></label>
+      <label>우리 회사 대출 금리 (연 %)<input id="altRate" type="number" min="0" max="20" step="0.5" value="${a.rate}"></label></div>
+      <div class="alt-out"><div><small>돈이 늦게 들어와 생기는 이자 비용</small><b>${usd(cost)}<em>/년</em></b></div><div><small>2028년 관세로 치면</small><b>${pct(eq)}<em>를 우리가 더 떠안는 셈</em></b></div></div>
+      <p class="alt-say">${esc(who)}가 관세를 나누는 대신 결제기일을 ${a.days}일 늘려 달라고 하면, 1년에 ${usd(cost)}만큼 손해예요.${extra > 0 ? ` 바이어가 관세를 ${S.ratio}% 나눠 주면 우리는 ${usd(extra)}를 받는데, 연장은 오히려 ${usd(cost)}를 내는 셈이라 차이가 ${usd(extra + cost)}예요. 연장을 받아들이더라도 단가 조정과 묶어서 협상하세요.` : ""}</p>
+      <p class="muted">연 매출 ${usd(rev)} × 금리 ${a.rate}% × ${a.days}/365일로 계산했어요. 실제로는 바이어 신용, 무역보험 한도도 함께 봐야 해요.</p>`;
+  } else {
+    const disc = dNow, newRev = rev - disc, r28 = rev ? dFut / rev : 0, buyerCost = newRev * (1 + r28), up = rev ? buyerCost / rev - 1 : 0;
+    const now = sum(rows, (x) => x.r.pNow);
+    body = `<div class="alt-out"><div><small>단가를 이만큼 낮춰도 지금 이익 유지</small><b>${usd(disc)}<em>/년 (평균 ${pct(rev ? disc / rev : 0)} 인하)</em></b></div><div><small>바이어가 직접 내는 2028 관세 포함 총비용</small><b>${up >= 0 ? "+" : ""}${pct(up)}<em> 지금 대비</em></b></div></div>
+      <p class="alt-say">DDP를 FCA·FOB로 바꾸면 2028년 관세(${usd(dFut)})를 ${esc(who)}가 수입자로서 직접 내요. 우리는 지금 내고 있는 관세(${usd(dNow)})만큼 단가를 낮춰 줘도 이익이 ${usd(now)} 그대로예요. 바이어 입장에선 관세까지 합쳐 지금보다 ${pct(Math.max(0, up))} 더 드는 거라, '관세 전체 나누기'로 단가를 올리는 것과 비교해 설명하기 좋아요.</p>
+      <p class="muted">${bm ? `이 바이어 지금 조건: ${esc(bm.term)}. ` : ""}관세를 매기는 가격 기준이 조건마다 달라서 실제 금액은 조금 다를 수 있어요. 계약서 인도조건(Incoterms)은 관세사·변호사와 함께 바꾸세요.</p>`;
+  }
+  $("alt").innerHTML = `<div class="panel-head"><h2>${ic("deal")}바이어가 다른 걸 요구하면?</h2><span class="muted">${esc(who)} 기준</span></div>
+    <p class="muted hint">조사해 보니 바이어는 단가만이 아니라 결제기일 연장, 인도조건 변경으로도 관세 부담을 넘겨요.</p>
+    <div class="chips" id="altTabs" style="margin-bottom:14px"><button type="button" data-alt="pay" aria-pressed="${a.tab === "pay"}">결제기일 연장</button><button type="button" data-alt="fca" aria-pressed="${a.tab === "fca"}">인도조건 바꾸기 (DDP → FCA)</button></div>${body}`;
+}
+$("alt").addEventListener("click", (e) => { const b = e.target.closest("[data-alt]"); if (!b) return; S.alt.tab = b.dataset.alt; save(); renderAlt(); });
+$("alt").addEventListener("change", (e) => { if (e.target.id === "altDays") S.alt.days = +e.target.value; if (e.target.id === "altRate") S.alt.rate = Math.max(0, +e.target.value || 0); save(); renderAlt(); });
+
 /* ---------- 3. 가격 협상 ---------- */
 function negRows(buyer = S.buyer) {
   return S.items.filter((it) => buyer === "__all" || it.buyer === buyer).map((it) => {
@@ -490,6 +538,7 @@ function renderNeg() {
   vd.innerHTML = ok ? `${ic("check")}이 비율이면 지금 이익을 지킬 수 있어요` : `${ic("alert")}지금 이익보다 ${usd(now - prof)} 적어요 · 유지선까지 ${Math.max(0, Math.ceil(keep * 100 - S.ratio))}%p 더 필요해요`;
   $("negTbl").innerHTML = `<thead><tr><th>품목</th><th class="n">수량</th><th class="n">지금 단가</th><th class="n">바이어 부담/개</th><th class="n">제안 단가</th><th class="n">2028 이익 (연)</th></tr></thead><tbody>` +
     rows.map((x) => `<tr><td>${esc(x.it.name)}</td><td class="n">${x.it.qty}</td><td class="n">${usd(x.it.price)}</td><td class="n">+${usd(x.per)}</td><td class="n">${usd(x.newPrice)}</td><td class="n">${money(x.profit)}</td></tr>`).join("") + "</tbody>";
+  if (S.alt) renderAlt();
 }
 $("buyers").addEventListener("click", (e) => { const b = e.target.closest("[data-buyer]"); if (!b) return; S.buyer = b.dataset.buyer; save(); renderNeg(); });
 document.querySelectorAll("input[name=basis]").forEach((x) => x.onchange = () => { S.basis = x.value; save(); renderNeg(); });
@@ -606,7 +655,7 @@ function applyBig() { document.documentElement.classList.toggle("big", !!S.big);
 $("bigBtn").onclick = () => { S.big = !S.big; save(); applyBig(); toast(S.big ? "글씨를 크게 했어요" : "글씨를 원래대로 했어요"); };
 
 /* ---------- 마지오 매니저 (상담 챗봇) ---------- */
-const QUICK = ["우리 회사 관세 얼마나 올라요?", "요즘 관세 뉴스 뭐가 중요해요?", "다가오는 일정 알려줘요", "적자 나는 품목이 뭐예요?", "바이어한테 얼마나 올려달라고 해요?", "받을 수 있는 정부 지원 있어요?", "2028년에 뭐가 바뀌어요?", "HTS 코드가 뭐예요?", "금속 15% 기준이 뭐예요?", "FTA 있어도 관세 내요?"];
+const QUICK = ["우리 회사 관세 얼마나 올라요?", "15%는 한국만 받는 거예요?", "2028년 25%는 확정이에요?", "요즘 관세 뉴스 뭐가 중요해요?", "다가오는 일정 알려줘요", "적자 나는 품목이 뭐예요?", "바이어한테 얼마나 올려달라고 해요?", "받을 수 있는 정부 지원 있어요?", "2028년에 뭐가 바뀌어요?", "HTS 코드가 뭐예요?", "금속 15% 기준이 뭐예요?", "FTA 있어도 관세 내요?", "AI 분류 믿어도 돼요?", "바이어가 결제기일 늘려 달래요"];
 const VIEWNAME = { classify: "품목 분류", analysis: "관세 분석", negotiate: "가격 협상", news: "일정·뉴스" };
 let chatLog = [], chatBusy = false;
 function ctx() {
@@ -626,6 +675,13 @@ function ctxText(c) {
 }
 function faq(q) {
   const c = ctx(), t = q.replace(/\s/g, "");
+  if (/한국만|우리만|혜택|경쟁국|독일|일본|대만|다른나라/.test(t)) return { text: "아니에요. 금형이 들어간 부속서 III의 '합산 15%'는 정상교역국이면 어느 나라든 똑같이 받아요. 한국 이름이 따로 들어간 15% 상한은 이동식 기계(부속서 I-C)뿐이에요.\n그래서 2027년까지는 독일·일본·대만 금형과 같은 조건이고, 2028년엔 다 같이 25% 체계로 올라요. 다만 한국은 한미 FTA로 기본관세가 0%라, 기본관세(사출 금형 3.1%)를 내는 독일·대만보다 조금 유리할 수 있어요.\n관세 분석 화면의 '경쟁국과 비교'에서 볼 수 있어요.", go: "analysis" };
+  if (/확정|진짜25|정말25|바뀔수|확실/.test(t)) return { text: "지금 포고문(2026년 4월 11021호, 6월 11032호)에 '2028년 1월 1일부터 부속서 III 품목은 I-B 세율'이라고 이미 적혀 있어요. I-B 세율이 25%라서 마지오는 25%로 계산해요.\n다만 조문이 '25%'를 직접 다시 쓰지 않고 다른 조항을 가리키는 방식이고, 나중 포고로 바뀔 수도 있어요. 확정된 건 '현행 규정상 25%로 돌아간다'까지예요. 세율 가정 바꾸기에서 15% 유지 경우도 비교해 보세요.", go: "analysis" };
+  if (/AI|인공지능|믿어|정확도|틀리/.test(t)) return { text: "AI는 미국 코드 '후보'를 골라 드리는 거예요. 미국 세관 판정례로 만든 시험에서 가장 좋은 AI도 10자리 정답률이 40% 정도였어요(2025년 연구).\n그래서 마지오는 AI가 고른 코드를 사장님이 '확인'해야 계산을 확정하고, 헷갈리는 건 관세사 확인 요청서로 묶어 드려요. 세율과 이익 계산은 AI가 아니라 정해진 규칙으로 해요.", go: "classify" };
+  if (/추가요청|창구|1월|5월|9월|새품목|추가될/.test(t)) return { text: "예전엔 1·5·9월에 미국 업계가 품목 추가를 신청하는 창구가 있었는데, 2026년 4월 개편 때 없어졌어요.\n지금은 상무부·USTR이 필요할 때마다 직접 추가해요. 8월에도 14개 품목 추가를 제안했어요. 날짜를 미리 알 수 없어서 마지오가 관보를 보고 알려드릴게요.", go: "news" };
+  if (/결제기일|결제|외상|대금|기일/.test(t)) return { text: "관세를 나누는 대신 결제기일을 늘려 달라는 바이어도 있어요. 그만큼 돈이 늦게 들어오니 이자 비용이 생겨요.\n가격 협상 화면 아래 '바이어가 다른 걸 요구하면?'에서 연장 일수와 금리를 넣으면, 그게 관세 몇 %를 떠안는 것과 같은지 계산해 드려요.", go: "negotiate" };
+  if (/FCA|DDP|인도조건|조건바꾸|수입자/.test(t)) return { text: "DDP는 우리 회사가 미국 관세까지 내는 조건이고, FCA·FOB는 바이어가 수입자로 관세를 내요.\nFCA로 바꾸면 2028년 관세를 바이어가 직접 내는 대신, 보통 단가를 조금 낮춰 줘야 해요. 가격 협상 화면의 '바이어가 다른 걸 요구하면? → 인도조건 바꾸기'에서 얼마까지 낮춰도 되는지 볼 수 있어요.", go: "negotiate" };
+  if (/301|과잉생산|공청회|12\.5/.test(t)) return { text: "부속서에 없는 품목은 232조 대신 301조 관세를 내요. 지금 한국은 12.5%(강제노동 301조)예요.\n11월 25일 USTR이 과잉생산 301조 관세안을 냈는데, 한국은 한미 합의대로 최대 15%예요. 의견서는 2027년 1월 5일까지, 공청회는 1월 25일이고 그 뒤 확정될 수 있어요. 232조가 붙는 금형에는 겹쳐 붙지 않아요.", go: "news" };
   if (/적자|손해|마이너스/.test(t)) return c.loss.length ? { text: `2028년에 적자로 바뀌는 품목은 ${c.loss.length}개예요.\n${c.loss.map((x) => `· ${x.it.name}: ${usd(x.r.pFut)}`).join("\n")}\n관세 분석 화면에서 '적자 품목만'을 누르면 모아서 볼 수 있어요.`, go: "analysis" } : { text: "지금 조건에서는 적자로 바뀌는 품목이 없어요.", go: "analysis" };
   if (/바이어|협상|올려|인상해|메일|가격/.test(t)) return { text: `지금 이익을 그대로 지키려면 2028년 관세 전체의 ${pct(c.be)} 정도를 바이어가 내줘야 해요. 늘어난 관세만 나누는 방식이면 전부(100%)를 넘겨야 같은 이익이 나와요.\n가격 협상 화면에서 바이어별로 비율을 바꿔 보고, 그대로 영어 메일 초안까지 만들 수 있어요.`, go: "negotiate" };
   if (/15|금속|무게/.test(t)) return { text: "부속서 I-B와 III에 있는 물건은 금속 무게가 전체의 15%보다 적으면 금속 관세 대상에서 빠져요.\n그런데 금형은 대부분 금속이라 85~98%예요. 그래서 설계를 바꿔 빠져나가기는 어려워요.", go: "classify" };
@@ -729,6 +785,7 @@ const TERMS = {
   track: ["트랙 (부속서)", "같은 금형이라도 어느 목록(부속서)에 들어가느냐에 따라 세율이 달라요. 마지오는 부속서 I-A(50%), I-B(25%), III(지금 15% → 2028년 25%), 일반(301조, 12.5%)으로 나눠 계산해요."],
   DDP: ["누가 관세를 내나요? (DDP · FCA · DAP)", "DDP 조건이면 우리 회사가 미국 관세까지 내고 물건을 넘겨요. FCA·DAP 조건이면 미국 바이어가 수입자로서 관세를 내요. 계약 조건만 바꿔도 관세 부담이 바이어 쪽으로 넘어갈 수 있어요."],
   fta: ["FTA와 232조 관세", "232조 관세는 국가 안보 조치라서 한미 FTA 혜택과 상관없이 붙어요. FTA로 기본 관세가 0%여도 232조 관세는 내야 해요. 대신 232조가 붙는 철강 제품에는 상호관세가 겹치지 않아요."],
+  ntr: ["부속서 III 15%는 누가 받나요?", "금형이 들어간 부속서 III의 '기본관세 합산 15%'는 정상교역(NTR) 국가면 모두 받아요. 한국만의 혜택이 아니에요. 러시아·북한처럼 정상교역 관계가 아닌 나라만 25%예요. 한국 이름이 들어간 15% 상한은 6월에 생긴 부속서 I-C(이동식 기계)예요."],
   metal: ["금속 무게 15% 기준", "부속서 I-B와 III 물건은 금속 무게가 전체의 15%보다 적으면 금속 관세에서 빠져요. 단, 72·73·74·76류(철강·구리·알루미늄 제품, 볼트·너트 등)는 이 기준 없이 매겨요. 금형은 대부분 85~98%가 금속이라 해당되기 어려워요."]
 };
 document.addEventListener("click", (e) => { const t = e.target.closest(".term"); if (!t) return; e.preventDefault(); const d = TERMS[t.dataset.term]; if (!d) return;
@@ -845,12 +902,21 @@ function openSupport() {
       <li>관세 피해 컨설팅, 대체 공급망 찾기 같은 관세 대응 서비스를 쓸 수 있어요</li>
       <li>관세 대응 패키지를 쓰면 기업당 최대 5천만 원 추가 한도, 최대 1.5억 원까지</li>
       <li>2026년 사용 기간은 11월 30일까지예요. 2026년 공고는 2025년 12월 10일에 나왔어요</li>
+      <li>2025년엔 관세 피해 기업이 몰려 10월에 예산이 일찍 바닥났어요. 2027년 공고가 뜨면 바로 신청하는 게 좋아요</li>
       <li>바우처는 나라 돈 + 회사 분담금으로 만들어요. 나라가 내주는 비율은 중소기업 70%, 중견기업 50%예요</li></ul>
       <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148956276" target="_blank" rel="noopener">정책브리핑에서 보기 →</a></div>
     <div class="sup"><b>긴급지원바우처 (산업통상부 · KOTRA)</b>
       <ul><li>2026년에 2~4차까지 나왔어요. 미국 관세 산정, 미국 관세 환급, 미국 수출 원산지 대응 같은 '통상애로 긴급지원 서비스'를 쓸 수 있어요</li>
       <li>4차는 2026년 12월 31일까지 서비스를 끝내고 정산 요청을 등록해야 해요</li></ul>
       <a href="https://www.motir.go.kr/attach/down/aa4abe331409819421ff269b271f06a6/ec26b409bf1e7066828d6babe27cc67a/778bdbf5db9ced7c8fd52756c00bf0cd" target="_blank" rel="noopener">4차 공고문 보기 →</a></div>
+    <div class="sup"><b>수입규제 대응 지원 (산업통상부)</b>
+      <ul><li>2026년 3월부터 기업당 한도 3,000만 원 → 6,000만 원, 자부담 없음</li>
+      <li>철강·알루미늄·구리 함량관세 계산, 파생상품 추가 절차 대응을 전문가가 도와줘요</li></ul>
+      <a href="https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/865fd6955d57965deea49228cf9b5aec/9a9db098b587ee18b321c826f3707a49" target="_blank" rel="noopener">보도자료 보기 →</a></div>
+    <div class="sup"><b>무역장벽 119 (KOTRA · 옛 관세대응 119)</b>
+      <ul><li>대표전화 1600-7119, 온라인·카카오톡 상담. 2026년 2월 이름을 바꾸고 미국 관세 환급, CBP 사후검증 대응을 더했어요</li>
+      <li>누적 상담 1만 건이 넘었고 3분의 2는 세율 확인 질문이었어요. 세율은 마지오로 먼저 보고, 환급·사후검증처럼 어려운 건 여기에 물어보세요</li></ul>
+      <a href="https://www.kotra.or.kr/subList/41000053001" target="_blank" rel="noopener">무역장벽 119 →</a></div>
     <div class="sup"><b>관세청 추천 수출바우처 (관세행정 분야)</b>
       <ul><li>관세청이 수출 유망 중소기업을 골라 수출바우처에 추천해요 (2026년 공고 3월 6일)</li></ul>
       <a href="https://incheon.korcham.net/file/dext5uploaddata/2026/2026년도 「중기부 수출바우처 사업」 관세행정 분야 추천기업 모집 공고.pdf" target="_blank" rel="noopener">공고문 보기 →</a></div>
@@ -896,34 +962,40 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 const dday = (d) => Math.ceil((new Date(d + "T00:00:00") - new Date(ymd(new Date()) + "T00:00:00")) / 864e5);
 const CATN = { t: "관세", s: "지원사업", k: "우리 할 일", m: "내 일정" }, CATC = { t: "#315CFF", s: "#1FA971", k: "#7A5AF8", m: "#F59E0B" };
 const EVENTS = [
-  { d: "2026-11-25", cat: "t", t: "미국 USTR, 301조 과잉생산 관세안 발표", s: "한국은 한미 합의 15% 상한 유지. 협의가 불만족스러우면 최대 25%까지 검토" },
+  { d: "2026-08-27", cat: "t", t: "파생상품 14개 직권 추가안 의견 마감", s: "상무부가 알루미늄 분말·소화기·농업용 트레일러 등 14개 품목 추가를 제안했어요. 금형 코드는 목록에 없었어요" },
+  { d: "2026-11-25", cat: "t", t: "미국 USTR, 301조 과잉생산 관세안 발표", s: "한국은 한미 합의대로 최대 15%. 합의를 안 지키면 25%까지 열어 둠 (제안 단계)" },
   { d: "2026-11-30", cat: "s", t: "2026 수출바우처 사용 기간 종료", s: "사용 기간 안에 쓴 것만 정산돼요" },
-  { d: "2026-12-10", cat: "s", t: "2027 수출바우처 공고 (예상)", s: "2026년 공고가 2025년 12월 10일에 나왔어요. 날짜는 예상이에요", est: true },
+  { d: "2026-12-10", cat: "s", t: "2027 수출바우처 공고 (예상)", s: "2026년 공고가 2025년 12월 10일에 나왔어요. 2025년엔 10월에 예산이 일찍 바닥났으니 공고 뜨면 바로 신청하세요. 날짜는 예상이에요", est: true },
   { d: "2026-12-15", cat: "k", t: "관세사에게 품목 코드 확인 받기 (추천)", s: "관세 분석 → 관세사 확인 요청서를 보내세요" },
   { d: "2026-12-31", cat: "s", t: "긴급지원바우처 4차 서비스 완료 기한", s: "고환율·수출통제 피해기업 대상. 12월 31일까지 정산 요청 등록" },
-  { d: "2027-01-04", cat: "t", t: "철강 파생상품 추가 요청 창구 (1월)", s: "매년 1·5·9월 미국 업계가 새 품목 추가를 요청할 수 있어요. 접수 뒤 60일 안에 결정. 날짜는 예상이에요", est: true },
+  { d: "2027-01-05", cat: "t", t: "과잉생산 301조 관세 의견서·공청회 신청 마감", s: "USTR 11월 25일 관세안에 이의가 있으면 이날까지 서면 의견을 내요. 정부·무역협회가 대응 중" },
+  { d: "2027-01-25", cat: "t", t: "과잉생산 301조 공청회", s: "공청회 뒤 관세가 확정·시행될 수 있어요. 부속서 밖 품목(일반 트랙) 세율이 바뀔 수 있는 시점" },
   { d: "2027-03-31", cat: "k", t: "바이어별 2028 단가 협상 시작 (추천)", s: "인상일 9개월 전. 가격 협상 화면에서 비율을 정하세요" },
-  { d: "2027-05-03", cat: "t", t: "철강 파생상품 추가 요청 창구 (5월)", s: "목록에 없는 금형 코드가 새로 들어갈 수 있는 시기예요. 날짜는 예상이에요", est: true },
-  { d: "2027-07-01", cat: "k", t: "2028 단가·계약 조건 합의 목표 (추천)", s: "인상일 6개월 전. DDP → FCA·DAP 변경도 이때 함께" },
-  { d: "2027-09-01", cat: "t", t: "철강 파생상품 추가 요청 창구 (9월)", s: "2028년 인상 전 마지막 창구예요. 날짜는 예상이에요", est: true },
+  { d: "2027-07-01", cat: "k", t: "2028 단가·계약 조건 합의 목표 (추천)", s: "인상일 6개월 전. DDP → FCA·DAP 변경, 결제기일 조건도 이때 함께" },
   { d: "2027-10-03", cat: "k", t: "인상 D-90 · 바이어 통보 마무리 (추천)", s: "새 단가 적용 시점을 바이어에게 문서로 알려두세요" },
-  { d: "2027-12-31", cat: "t", t: "부속서 III 15% 한시 적용 끝", s: "2026년 6월 포고령: 한국 등 합의국 15% 적용은 2027년 말까지" },
-  { d: "2028-01-01", cat: "t", t: "부속서 III 금형 25% 적용 시작 (마지오 가정)", s: "15% 한시 적용이 끝나면 25%가 된다고 보고 계산해요" },
-  { d: "", cat: "t", t: "301조 과잉생산 관세 확정·시행", s: "관보 게재 → 의견 수렴·공청회 → 확정. 날짜는 아직 정해지지 않았어요" }
+  { d: "2027-12-31", cat: "t", t: "부속서 III 15% 한시 적용 끝", s: "4월 포고문 11021: 부속서 III의 '기본관세 합산 15%'는 2027년 말까지. 한국만이 아니라 정상교역국 모두 같은 조건" },
+  { d: "2028-01-01", cat: "t", t: "부속서 III 금형 25% 적용 시작", s: "현행 포고문은 2028년부터 부속서 III 품목에 부속서 I-B 세율(25%)을 매긴다고 정해 뒀어요. 이후 포고로 바뀔 수 있어요" }
 ];
 const NEWS = [
-  { d: "2026-06-03", src: "경향신문", tag: "232", title: "파생상품 관세 인하, 대미 수출 약 23억 달러어치 해당", sum: "6월 8일부터 2027년 12월 31일까지 한국 등 합의국의 철강·알루미늄 파생상품 관세가 일부 낮아져요. 산업통상부는 해당 품목이 약 23억 달러 규모라고 봤어요.", impact: "금형(부속서 III)이 여기에 들어가요. 인하는 2027년 말까지라서, 2028년 대비는 지금부터 해야 해요.", url: "https://www.khan.co.kr/article/202606031041001" },
+  { d: "2026-06-03", src: "경향신문", tag: "232", title: "파생상품 관세 인하, 대미 수출 약 23억 달러어치 해당", sum: "6월 8일부터 2027년 12월 31일까지 이동식 건설·농업 기계 등(부속서 I-C) 관세가 한국·일본·EU 등 합의국에 15%로 낮아져요. 산업통상부는 해당 품목이 약 23억 달러 규모라고 봤어요.", impact: "금형은 I-C가 아니라 4월부터 이미 부속서 III(15%)예요. 둘 다 2027년 말까지라서, 2028년 대비는 지금부터 해야 해요.", url: "https://www.khan.co.kr/article/202606031041001" },
   { d: "2026-04-04", src: "뉴시스", tag: "232", title: "철강 함량 15% 이상 파생제품, 가격 전체에 25%", sum: "232조 개편으로 철강·알루미늄·구리 함량이 15% 이상인 파생제품은 제품 가격 전체를 기준으로 관세가 붙게 됐어요.", impact: "금형은 대부분 금속이 85% 넘어서 이 기준을 피하기 어려워요. 마지오의 '금속 무게 15%' 규칙이 여기서 나왔어요.", url: "https://www.newsis.com/view/NISX20260404_0003577737" },
-  { d: "2025-09-18", src: "뉴스토마토", tag: "232", title: "철강 파생상품 추가 요청, 매년 1·5·9월 정례화", sum: "미국은 철강·알루미늄 파생상품을 매년 1월·5월·9월에 업계 요청을 받아 추가할 수 있게 제도를 만들었어요. 접수 뒤 60일 안에 결정해요.", impact: "지금 목록에 없는 다이캐스팅 금형·몰드베이스도 나중에 들어갈 수 있어요. 마지오가 그 시기마다 알려드릴게요.", url: "https://www.newstomato.com/ReadNews.aspx?no=1275239" },
+  { d: "2025-09-18", src: "뉴스토마토", tag: "232", title: "철강 파생상품 추가 요청, 매년 1·5·9월 정례화", sum: "미국은 철강·알루미늄 파생상품을 매년 1월·5월·9월에 업계 요청을 받아 추가할 수 있게 제도를 만들었어요. 접수 뒤 60일 안에 결정해요.", impact: "이 정례 창구는 2026년 4월 개편 때 없어졌어요. 지금은 상무부·USTR이 필요할 때마다 직권으로 품목을 추가해요.", url: "https://www.newstomato.com/ReadNews.aspx?no=1275239" },
   { d: "2025-08-18", src: "산업통상자원부", tag: "232", title: "철강·알루미늄 파생상품 407개 세번 추가", sum: "미국 상무부가 기계류·부품, 자동차부품, 전자기기 등 407개 세번을 232조 파생상품에 추가했어요.", impact: "기계 부품 쪽 코드가 대거 들어간 계기예요. 볼트·베어링·기어가 목록에 있는 이유예요.", url: "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/0ed099db024cf36b7a5e69fdff682e9a/9a9db098b587ee18b321c826f3707a49" },
-  { d: "2026-11-25", src: "연합뉴스", tag: "301", hot: true, title: "美 과잉생산 관세안 발표…한국은 '15% 상한' 유지", sum: "USTR이 한국 등 14개 경제주체에 301조 과잉생산 관세안을 내놨어요. 한국은 기존 한미 합의대로 15% 상한을 지키지만, 협의가 불만족스러우면 최대 25%까지 올릴 수 있다고 했어요.", impact: "부속서에 없는 금형(다이캐스팅·몰드베이스)의 세율이 15% 안에서 정해질 전망이에요. 확정되면 마지오의 12.5% 가정을 바꿔야 해요.", url: "https://m.news.nate.com/view/20261125n38776" },
+  { d: "2026-11-25", src: "연합뉴스", tag: "301", hot: true, title: "美 과잉생산 관세안 발표…한국은 '15% 상한' 유지", sum: "USTR이 한국 등 14개 경제주체에 301조 과잉생산 관세안을 내놨어요. 한국은 기존 한미 합의대로 최대 15%(기존 일반관세 차감)이고, 합의를 안 지키면 25%까지 열어 뒀어요. 의견서는 2027년 1월 5일까지, 공청회는 1월 25일이에요.", impact: "부속서에 없는 금형(다이캐스팅·몰드베이스)의 세율이 15% 안에서 정해질 전망이에요. 확정되면 마지오의 12.5% 가정을 바꿔야 해요.", url: "https://m.news.nate.com/view/20261125n38776" },
   { d: "2026-11-26", src: "서울신문", tag: "301", title: "산업부 \"15% 상한 유지, 선방 이상의 선방\"", sum: "산업부 장관이 15% 유지를 긍정적으로 평가했어요. 다만 디지털 규제 조사가 추가 관세로 이어지면 15% 상한을 둘러싼 불확실성이 다시 커질 수 있어요.", impact: "당장 바뀌는 건 없지만, 추가 조사 소식은 계속 지켜봐야 해요.", url: "https://seoul.co.kr/news/economy/2026/11/26/20261126500004" },
   { d: "2026-11-27", src: "파이낸셜뉴스", tag: "232", title: "과잉생산 추가 관세는 피했지만…철강 50% 부담은 그대로", sum: "자동차는 15% 유지로 불확실성이 줄었지만, 철강은 232조 50% 관세 부담이 여전하다는 분석이에요.", impact: "금형 같은 철강 파생상품의 232조 관세(부속서 III)는 이번 발표와 별개로 그대로예요.", url: "https://www.fnnews.com/news/202611271116008665" },
-  { d: "2026-06-03", src: "이코노미스트", tag: "232", hot: true, title: "한국산 철강·알루미늄 파생상품 관세 25% → 15%", sum: "6월 1일 포고령으로 한국 등 관세 합의국의 파생상품 관세가 15%로 낮아졌어요. 6월 8일부터 내년 말까지 한시 적용이에요.", impact: "마지오가 금형(부속서 III)을 2027년까지 15%, 2028년부터 25%로 계산하는 근거예요.", url: "https://economist.co.kr/article/view/ecn202606030001" },
+  { d: "2026-06-03", src: "이코노미스트", tag: "232", hot: true, title: "한국산 철강·알루미늄 파생상품 관세 25% → 15%", sum: "6월 포고령으로 일부 파생상품 관세가 15%로 낮아졌다는 보도예요. 원문(관보 2026-11314)을 보면 한국 이름이 들어간 15% 상한은 이동식 기계(부속서 I-C)이고, 금형이 속한 부속서 III 15%는 4월부터 모든 정상교역국에 똑같이 적용돼요.", impact: "'15%는 한국만의 혜택'이 아니에요. 독일·일본·대만 금형도 같은 15%라서, 2028년엔 다 같이 오르고 FTA 기본관세 차이만 남아요.", url: "https://economist.co.kr/article/view/ecn202606030001" },
   { d: "2026-06-21", src: "서울경제", tag: "232", hot: true, title: "중소기업 절반 이상 \"우리 품목 부속서도 몰라\"", sum: "중기중앙회 600개사 조사에서 56.3%가 부속서 분류를 모른다고 답했어요. 금형·볼트·자동차 부품처럼 철강 함량이 높은 제품의 부담이 특히 커졌어요.", impact: "금형이 직접 언급된 조사예요. 품목 분류부터 확인하세요.", url: "https://www.sedaily.com/article/20058208" },
   { d: "2026-04-06", src: "데일리안", tag: "232", title: "232조 개편: 통관가격 기준 15·25·50% 정률 관세", sum: "과세 기준이 금속 함량 가치에서 통관 가격으로 바뀌었어요. 철강·알루미늄·구리 무게가 전체의 15% 미만이면 232조 관세가 면제돼요.", impact: "금형 단가 전체에 세율이 붙어요. 마지오 계산 방식의 근거예요.", url: "https://www.dailian.co.kr/news/view/1629938" },
   { d: "2026-07-08", src: "산업통상부", tag: "sup", title: "긴급지원바우처 4차: 고환율·수출통제 피해기업 지원", sum: "환위험 보험료 선금 지원이 새로 생기고 무역보험 지원 한도가 1천만 원에서 2천만 원으로 늘었어요. 서비스는 12월 31일까지 끝내야 지원돼요.", impact: "환율 때문에 부담이 커졌다면, 남은 기간에 쓸 수 있는지 확인해 보세요.", url: "https://www.motir.go.kr/attach/down/aa4abe331409819421ff269b271f06a6/ec26b409bf1e7066828d6babe27cc67a/778bdbf5db9ced7c8fd52756c00bf0cd" },
-  { d: "2025-12-10", src: "헬로티", tag: "sup", title: "2026 수출바우처 1,502억 원…관세 대응 바우처 통합", sum: "관세 피해 컨설팅, 대체 공급망 확보 같은 관세 대응 패키지를 상시로 쓸 수 있게 했고, 패키지를 쓰면 최대 5천만 원까지 한도를 더 줘요.", impact: "2027년 공고도 비슷한 시기(12월)에 나올 가능성이 커요.", url: "https://hellot.net/news/article.html?no=108100" }
+  { d: "2025-12-10", src: "헬로티", tag: "sup", title: "2026 수출바우처 1,502억 원…관세 대응 바우처 통합", sum: "관세 피해 컨설팅, 대체 공급망 확보 같은 관세 대응 패키지를 상시로 쓸 수 있게 했고, 패키지를 쓰면 최대 5천만 원까지 한도를 더 줘요.", impact: "2027년 공고도 비슷한 시기(12월)에 나올 가능성이 커요.", url: "https://hellot.net/news/article.html?no=108100" },
+  { d: "2026-08-07", src: "PlasticsToday", tag: "232", title: "상무부, 파생상품 14개 직권 추가 제안", sum: "4월 개편으로 생긴 '직권 추가' 권한을 처음 썼어요. 알루미늄 분말, 소화기, 농업용 트레일러 등 14개를 제안했고 의견은 8월 27일까지 받았어요. 6월엔 알루미늄 인쇄판·철제 선반이 이미 들어갔어요.", impact: "업계 신청 창구가 없어져서 언제든 품목이 늘 수 있어요. 마지오가 관보를 보고 금형·부품 코드가 들어가면 바로 알려드릴게요.", url: "https://www.plasticstoday.com/legislation-regulations/commerce-department-seeks-public-input-on-expanded-section-232-tariffs" },
+  { d: "2026-07-24", src: "파이낸셜뉴스", tag: "301", title: "강제노동 301조 관세 한국 12.5% 확정", sum: "대법원이 상호관세를 무효화한 뒤 USTR이 대체 관세로 강제노동 301조 관세를 확정했어요. 한국은 12.5%이고, 미국은 한미 합의 15% 상한을 지키겠다고 했어요.", impact: "부속서에 없는 금형(몰드베이스·다이캐스팅 등)은 이 12.5% 트랙이에요. 232조가 붙는 금형에는 겹쳐 붙지 않아요.", url: "https://www.fnnews.com/news/202607241157163816" },
+  { d: "2026-11-25", src: "서울경제", tag: "301", title: "과잉생산 301조, 의견서 1월 5일·공청회 1월 25일", sum: "USTR 관보에 '모든 한국산 품목에 최대 15%'를 검토한다고 적혀 있어요. 이의가 있으면 2027년 1월 5일까지 의견서를 내고, 공청회는 1월 25일이에요.", impact: "일정·뉴스 달력에 두 날짜를 넣어 뒀어요. 일반 트랙 품목이 있다면 결과를 꼭 확인하세요.", url: "https://m.sedaily.com/article/20119101" },
+  { d: "2026-06-24", src: "뉴스1", tag: "232", hot: true, title: "파스너 50%·변속기 부품 25%…\"바이어가 결제기일 연장 요구\"", sum: "232조 개편 뒤 한 파스너 업체는 완제품 가격 전체에 50%를 내게 됐고, 미국 바이어는 관세를 나누는 대신 결제기일을 늘려 달라고 했어요. 변속기 부품 업체는 15%→25%가 됐고 바이어가 신규 프로젝트를 현지 업체에 먼저 묻는대요.", impact: "관세 압박은 단가만이 아니라 결제기일·계약 조건으로도 와요. 가격 협상 화면의 '바이어가 다른 걸 요구하면?'에서 비용을 비교해 보세요.", url: "https://www.news1.kr/industry/sb-founded/6205918" },
+  { d: "2026-04-06", src: "산업통상부", tag: "232", title: "232조 개편, 한미 FTA로 경쟁국보다 유리한 면도", sum: "산업부는 개편으로 중소·중견기업의 계산 부담이 줄고, 파생상품의 한미 FTA 세율이 0%라 경쟁국보다 유리한 면이 있다고 했어요.", impact: "금형은 지금 15%로 경쟁국과 같지만, 2028년엔 기본관세가 있는 독일·대만산보다 3.1%p 낮을 수 있어요(관세 분석 → 경쟁국 비교).", url: "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171700/view" },
+  { d: "2026-03-12", src: "산업통상부", tag: "sup", title: "수입규제 대응 지원 한도 6,000만 원, 자부담 폐지", sum: "중소·중견기업 수입규제 대응 지원 한도를 3,000만 원에서 6,000만 원으로 올리고 자부담을 없앴어요. 철강·알루미늄·구리 함량관세 계산과 파생상품 추가 절차 대응도 계속 지원해요.", impact: "금형 코드가 새로 추가되거나 함량 소명이 필요하면 이 사업으로 전문가 도움을 받을 수 있어요.", url: "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/865fd6955d57965deea49228cf9b5aec/9a9db098b587ee18b321c826f3707a49" },
+  { d: "2026-02-03", src: "이투데이", tag: "sup", title: "관세대응 119 → '무역장벽 119'로 확대", sum: "누적 상담 1만 570건. 이름을 바꾸고 미국 관세 환급, CBP 사후검증 대응, 비관세장벽 상담을 더했어요. 상담 3분의 2는 '세율이 몇 %냐'는 질문이었어요.", impact: "기본 질문은 마지오로 먼저 확인하고, 환급·사후검증처럼 어려운 건 무역장벽 119에 물어보세요(1600-7119).", url: "https://www.etoday.co.kr/news/view/2552377" }
 ];
 const allEvents = () => [...EVENTS, ...S.myEvents.map((e) => ({ ...e, cat: "m" }))].sort((a, b) => (a.d || "9999").localeCompare(b.d || "9999"));
 function gcal(e) {
@@ -993,7 +1065,7 @@ function route() {
   document.querySelectorAll("#nav a").forEach((a) => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   renderJourney(v); renderCta(v);
 }
-function renderAll() { applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderNeg(); renderCal(); renderNews(); renderNoti(); route(); }
+function renderAll() { applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderComp(); renderNeg(); renderAlt(); renderCal(); renderNews(); renderNoti(); route(); }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 $("krSel").insertAdjacentHTML("beforeend", [...new Set(CODES.map((c) => c.kr))].map((k) => `<option>${k}</option>`).join(""));
 applyBig(); renderAll();

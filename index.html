@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 <!-- 아이콘 (두 톤, 둥근 모서리) -->
@@ -111,7 +111,7 @@
       <div class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="품목, 코드, 바이어 검색" aria-label="품목 검색"></div>
       <div class="chips" id="filters" role="tablist" aria-label="상태 필터"></div>
       <ul class="item-list" id="itemList"></ul>
-      <div class="list-acts"><button type="button" class="btn ghost" id="bulkBtn"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>엑셀로 올리기</button><button type="button" class="btn ghost" data-open-modal="codes"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>관세 코드표</button></div>
+      <div class="list-acts"><button type="button" class="btn ghost" id="bulkBtn"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>엑셀로 올리기</button><button type="button" class="btn ghost" data-open-modal="codes"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>관세 코드표</button><button type="button" class="btn ghost" data-open-modal="acc"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>분류 정확도 시험</button></div>
       <details class="add" id="addBox">
         <summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>품목 추가</summary>
         <form id="addForm" class="form">
@@ -153,6 +153,7 @@
     <p class="muted hint">품목을 누르면 계산 근거가 펼쳐져요 · 연간 기준, 회사가 관세를 전부 낼 때</p>
     <div class="scroll"><table class="tbl" id="anaTbl"></table></div>
   </div>
+  <div class="panel" id="strat"></div>
   <div class="panel" id="comp"></div>
   <details class="panel assume">
     <summary>세율 가정 바꾸기</summary>
@@ -269,6 +270,6 @@
 <div class="scrim" id="scrim" hidden></div>
 <div class="su" id="su" hidden role="dialog" aria-modal="true" aria-label="회사 등록"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

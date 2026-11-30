@@ -274,13 +274,13 @@ const BG = {
   all: '<rect x="5" y="5" width="6" height="6" rx="1.8" fill="#fff"/><rect x="13" y="5" width="6" height="6" rx="1.8" fill="#fff" opacity=".75"/><rect x="5" y="13" width="6" height="6" rx="1.8" fill="#fff" opacity=".75"/><rect x="13" y="13" width="6" height="6" rx="1.8" fill="#fff" opacity=".5"/>'
 };
 const BUYERS = {
-  "A사 (자동차부품)": { c1: "#5B9DFF", c2: "#1E5BE6", g: "car", city: "미국 미시간", term: "DDP" },
+  "A사 (자동차부품)": { c1: "#5B9DFF", c2: "#1E5BE6", g: "car", city: "미국 미시간", term: "DDP", note: "자동차 부품 회사지만 우리가 파는 건 부품을 찍는 금형(8480·8207)이에요. 그래서 자동차 232조(부품 15%)가 아니라 금속 232조 부속서가 붙어요." },
   "B사 (가전)": { c1: "#3DDC97", c2: "#0FA968", g: "fridge", city: "미국 켄터키", term: "DDP" },
   "C사 (화장품 용기)": { c1: "#FF8DB8", c2: "#E8457F", g: "beauty", city: "미국 뉴저지", term: "FCA" },
   "D사 (의료기기)": { c1: "#4FD8E8", c2: "#0B9DB3", g: "medical", city: "미국 미네소타", term: "DDP" },
   "E사 (음료)": { c1: "#FFB05A", c2: "#F27A0C", g: "drink", city: "미국 조지아", term: "FOB" },
-  "F사 (전기차)": { c1: "#A48CFF", c2: "#6B4DF0", g: "ev", city: "미국 텍사스", term: "DDP" },
-  "G사 (건설기계)": { c1: "#FFD24D", c2: "#E5A500", g: "dig", city: "미국 일리노이", term: "FCA" },
+  "F사 (전기차)": { c1: "#A48CFF", c2: "#6B4DF0", g: "ev", city: "미국 텍사스", term: "DDP", note: "전기차 회사지만 우리가 파는 건 금형이에요. 자동차 232조가 아니라 금속 232조 부속서 III(금형)·일반 트랙(다이캐스팅 금형)으로 계산했어요." },
+  "G사 (건설기계)": { c1: "#FFD24D", c2: "#E5A500", g: "dig", city: "미국 일리노이", term: "FCA", note: "건설기계 회사지만 우리가 파는 건 금형·볼트예요. 건설·농업 기계 완제품용 부속서 I-C가 아니라 각 품목 코드대로 계산했어요." },
   "H사 (산업설비)": { c1: "#8C9AAE", c2: "#4E5968", g: "plant", city: "미국 노스캐롤라이나", term: "DAP" }
 };
 const splitBuyer = (b) => { const m = String(b).match(/^(.+?)\s*\((.+)\)$/); return m ? [m[1], m[2]] : [String(b), ""]; };
@@ -382,7 +382,7 @@ function renderDetail() {
   $("detail").innerHTML = `
     <div class="d-head">${tile(it)}<div>
       <h2>${esc(it.name)} ${it.status === "ok" ? `<span class="badge ok">${ic("check")}사용자 확인 완료</span>` : `<span class="badge ai">${ic("spark")}AI 추천 · 확인 전</span>`}</h2>
-      <p>${esc(it.desc)}</p><p class="muted">한국 HS ${esc(it.kr || "모름")} · 바이어 ${esc(it.buyer)}</p></div></div>
+      <p>${esc(it.desc)}</p><p class="muted">한국 HS ${esc(it.kr || "모름")} · 바이어 ${esc(it.buyer)}</p>${BUYERS[it.buyer] && BUYERS[it.buyer].note ? `<p class="bnote">${ic("alert")}${esc(BUYERS[it.buyer].note)}</p>` : ""}</div></div>
     <div class="dl">${field("metal", "금속 무게 (%)", Math.round(it.metal * 100), 1)}${field("price", "단가 (USD)", it.price, 100)}${field("cost", "원가 (USD)", it.cost, 100)}${field("qty", "연간 수량", it.qty, 1)}</div>
     <h2 class="mini" style="margin:0">미국 HTS 후보</h2>
     <div class="cands">${candidates(it).map((c) => {
@@ -530,6 +530,57 @@ function renderComp() {
     <p class="muted" style="margin:10px 0 0">기본관세는 미국 HTS 일반세율 3.1%(한국·일본은 협정세율 0%) 기준이에요. 2028년은 '기본관세 + 25%'로 본 로펌 해석을 따랐어요. 중국산은 301조 중국 관세가 따로 붙어서 이 표보다 훨씬 높아요. 실제 신고 전 관세사 확인이 필요해요.</p>`;
 }
 
+/* ---------- 품목별 대응 전략 (2028년 기준 분기) ---------- */
+const STRAT = [
+  { k: "loss", t: "적자로 바뀌는 품목", tone: "red", icon: "alert", act: "단가 재협상부터", go: "neg", why: "2028년 관세가 마진보다 커져요. 이 품목부터 바이어와 가격을 다시 정해야 해요." },
+  { k: "edge", t: "금속 15% 경계 품목", tone: "", icon: "machine", act: "금속 무게 바꿔 보기", go: "sim", why: "금속 무게를 15% 밑으로 낮추면 232조가 빠지고 일반 트랙이 돼요. 설계·소재를 바꿀 여지가 있는지 보세요." },
+  { k: "iii", t: "2028년에 15% → 25% 오르는 금형", tone: "", icon: "inject", act: "관세 나누기 협상", go: "neg", why: "이익은 남지만 2028년부터 크게 줄어요. 2027년 안에 바이어와 나눌 비율을 정하세요." },
+  { k: "ia", t: "지금도 50%인 품목 (부속서 I-A)", tone: "", icon: "bolt", act: "코드표에서 확인", go: "codes", why: "볼트·너트처럼 철강 제품 그 자체라 세율이 가장 높아요. 2028년에 더 오르진 않아요. 단가에 반영됐는지와 다른 코드 가능성을 확인하세요." },
+  { k: "ib", t: "25% 그대로인 부품 (부속서 I-B)", tone: "", icon: "valve", act: "지금 단가 점검", go: "neg", why: "2028년에도 세율은 그대로예요. 이미 내는 관세가 지금 단가에 들어가 있는지만 보면 돼요." },
+  { k: "gen", t: "232조 밖 (일반 트랙)", tone: "green", icon: "check", act: "뉴스로 지켜보기", go: "news", why: "다이캐스팅 금형·몰드베이스 등은 12.5%로 봤어요. 과잉생산 301조(2027년 1월 공청회) 결과로 바뀔 수 있어요." }
+];
+function stratKey(it, r) {
+  if (r.pFut < 0) return "loss";
+  if (hasThr(r.c) && r.t !== "일반(301조)" && it.metal < .3) return "edge";
+  return { "부속서 III": "iii", "부속서 I-A": "ia", "부속서 I-B": "ib" }[r.t] || "gen";
+}
+const simCands = () => S.items.filter((it) => hasThr(code(it.hts))).sort((x, y) => x.metal - y.metal);
+function simHTML() {
+  const list = simCands(); if (!list.length) return '<p class="muted">금속 무게 기준이 적용되는 품목(부속서 I-B·III, 72·73·74·76류 제외)이 없어요.</p>';
+  S.strat = S.strat || {}; let it = list.find((x) => x.id === S.strat.id) || list[0]; S.strat.id = it.id;
+  if (S.strat.m == null || S.strat.for !== it.id) { S.strat.m = Math.round(it.metal * 100); S.strat.for = it.id; }
+  const c = code(it.hts), rev = it.price * it.qty, m = S.strat.m / 100;
+  const t0 = track(c, it.metal), t1 = track(c, m), d0 = rev * S.rates[t0][1], d1 = rev * S.rates[t1][1], save = d0 - d1;
+  return `<div class="sim-in"><label>품목<select id="simItem">${list.map((x) => `<option value="${esc(x.id)}" ${x.id === it.id ? "selected" : ""}>${esc(x.name)} · 지금 금속 ${Math.round(x.metal * 100)}%</option>`).join("")}</select></label>
+    <label>바꾼 뒤 금속 무게 <b id="simMv">${S.strat.m}%</b><input id="simM" type="range" min="0" max="100" step="1" value="${S.strat.m}"></label></div>
+    <div class="alt-out" id="simOut"><div><small>지금 설계 (금속 ${Math.round(it.metal * 100)}%)</small><b>${esc(t0)} · ${pct(S.rates[t0][1])}<em>2028 관세 ${usd(d0)}/년</em></b></div>
+      <div><small>바꾼 설계 (금속 ${S.strat.m}%)</small><b class="${save > 0 ? "good" : ""}">${esc(t1)} · ${pct(S.rates[t1][1])}<em>${save > 0 ? `1년에 ${usd(save)} 아껴요` : "세율이 그대로예요"}</em></b></div></div>
+    <p class="alt-say">${save > 0 ? `금속 무게를 ${Math.round(it.metal * 100)}% → ${S.strat.m}%로 낮추면 232조에서 빠져요. 다만 원가가 1년에 ${usd(save)}보다 더 오르면 손해예요.` : `금속 무게가 15% 이상이면 세율이 같아요. 15% 밑으로 내려야 일반 트랙(${pct(S.rates["일반(301조)"][1])})이 돼요.`}</p>
+    <p class="muted">미국 세관 안내(CSMS 68253075): 부속서 I-B·III 물건이라도 72·73·74·76류가 아니고 철강·알루미늄·구리를 합친 무게가 15% 미만이면 232조가 빠져요. 금형은 대부분 강재라 현실적으로 어렵고, 금속이 적은 부품·조립품에서 쓸 만해요. 성능·바이어 승인·원가를 함께 보고 관세사와 확인하세요.</p>`;
+}
+function renderStrat() {
+  const rows = S.items.map((it) => ({ it, r: calc(it) })), g = {};
+  rows.forEach((x) => { const k = stratKey(x.it, x.r); (g[k] = g[k] || []).push(x); });
+  const cards = STRAT.filter((b) => g[b.k]).map((b) => { const xs = g[b.k], inc = sum(xs, (x) => x.r.inc), fut = sum(xs, (x) => x.r.pFut);
+    return `<div class="sc ${b.tone}"><div class="sh"><span class="tile ${b.tone}">${ic(b.icon)}</span><b>${esc(b.t)}</b><em>${xs.length}개</em></div>
+      <p>${esc(b.why)}</p><small class="muted">${esc(xs.slice(0, 3).map((x) => x.it.name).join(", "))}${xs.length > 3 ? ` 외 ${xs.length - 3}개` : ""}</small>
+      <div class="sf"><span>${inc > 0 ? `관세 +${usd(inc)}/년` : "2028 관세 변화 없음"}<small>2028 이익 ${money(fut)}</small></span><button type="button" class="btn ghost" data-sgo="${b.go}" data-sk="${b.k}">${esc(b.act)} ${ic("next")}</button></div></div>`; }).join("");
+  $("strat").innerHTML = `<div class="panel-head"><h2>${ic("deal")}품목별 대응 전략</h2><span class="muted">2028년 기준으로 품목을 나눴어요</span></div>
+    <p class="comp-say">모든 품목을 똑같이 협상할 필요는 없어요. <b>적자 품목은 재협상</b>, <b>금형은 관세 나누기</b>, <b>25%·50% 그대로인 부품은 단가 점검</b>처럼 순서를 나눠요.</p>
+    <div class="strat">${cards}</div>
+    <h3 class="mini" style="margin:18px 0 8px" id="simH">${ic("machine")}금속 15% 경계 · 설계 바꾸면 얼마 아낄까?</h3><div id="sim">${simHTML()}</div>`;
+}
+$("strat").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-sgo]"); if (!b) return;
+  const rows = S.items.map((it) => ({ it, r: calc(it) })).filter((x) => stratKey(x.it, x.r) === b.dataset.sk);
+  if (b.dataset.sgo === "neg") { const by = {}; rows.forEach((x) => { by[x.it.buyer] = (by[x.it.buyer] || 0) + x.r.inc; }); const top = Object.entries(by).sort((a, c) => c[1] - a[1])[0]; if (top) S.buyer = top[0]; save(); location.hash = "negotiate"; renderAll(); window.scrollTo(0, 0); }
+  else if (b.dataset.sgo === "sim") { if (rows[0]) { S.strat = { id: rows[0].it.id }; $("sim").innerHTML = simHTML(); } $("simH").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+  else if (b.dataset.sgo === "codes") openCodes();
+  else if (b.dataset.sgo === "news") location.hash = "news";
+});
+$("strat").addEventListener("change", (e) => { if (e.target.id === "simItem") { S.strat = { id: e.target.value }; save(); $("sim").innerHTML = simHTML(); } });
+$("strat").addEventListener("input", (e) => { if (e.target.id !== "simM") return; S.strat.m = +e.target.value; save(); const v = e.target.value; const h = simHTML(); const tmp = document.createElement("div"); tmp.innerHTML = h; $("simOut").replaceWith(tmp.querySelector("#simOut")); $("simMv").textContent = v + "%"; const say = tmp.querySelector(".alt-say"); document.querySelector("#sim .alt-say").replaceWith(say); });
+
 /* ---------- 바이어가 다른 걸 요구하면? ---------- */
 function renderAlt() {
   const rows = negRows(), rev = sum(rows, (x) => x.r.rev), dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut), extra = sum(rows, (x) => x.extra);
@@ -582,7 +633,7 @@ function renderNeg() {
   const now = sum(rows, (x) => x.r.pNow), base = sum(rows, (x) => x.r.pFut), prof = sum(rows, (x) => x.profit);
   const extra = sum(rows, (x) => x.extra), rev = sum(rows, (x) => x.r.rev);
   if (!$("negHero")) $("negOut").innerHTML = `
-    <div class="panel-head"><h2 id="negTitle"></h2><span class="muted" id="negCnt"></span></div>
+    <div class="panel-head"><h2 id="negTitle"></h2><span class="muted" id="negCnt"></span></div><p class="bnote" id="negNote" hidden></p>
     <div class="neg-grid"><div>${gaugeHTML("gN")}</div><div>
       <p class="neg-say" id="negSay"></p>
       <div class="muted">2028년 우리 연간 이익</div>
@@ -595,7 +646,7 @@ function renderNeg() {
   const keepPct = now ? prof / now : 0;
   setGauge("gN", keepPct, "지금 이익 대비");
   $("negSay").innerHTML = `${esc(S.buyer === "__all" ? "모든 바이어" : S.buyer.replace(/\s*\(.*\)/, ""))}와 ${S.basis === "inc" ? "늘어난 관세" : "관세 전체"}를 ${S.ratio}% 나누면<br>지금 이익의 <em>${pct(Math.max(0, keepPct))}</em>를 지켜요`;
-  const bm = BUYERS[S.buyer]; $("negTitle").innerHTML = `${blogo(S.buyer, 30)}<span>${esc(S.buyer === "__all" ? "전체 바이어" : S.buyer)} · 2028년 기준${bm ? `<small class="muted" style="font-weight:500"> · ${esc(bm.city)} · ${esc(bm.term)}</small>` : ""}</span>`; $("negCnt").textContent = `${rows.length}개 품목`;
+  const bm = BUYERS[S.buyer]; $("negTitle").innerHTML = `${blogo(S.buyer, 30)}<span>${esc(S.buyer === "__all" ? "전체 바이어" : S.buyer)} · 2028년 기준${bm ? `<small class="muted" style="font-weight:500"> · ${esc(bm.city)} · ${esc(bm.term)}</small>` : ""}</span>`; $("negNote").hidden = !(bm && bm.note); $("negNote").innerHTML = bm && bm.note ? ic("alert") + esc(bm.note) : ""; $("negCnt").textContent = `${rows.length}개 품목`;
   countUp($("negHero"), prof, (v) => money(v));
   $("negDelta").textContent = `안 나눌 때보다 +${usd(prof - base)}`;
   $("r1").textContent = usd(now); countUp($("r2"), extra, (v) => usd(v) + "/년"); $("r3").textContent = pct(rev ? extra / rev : 0);
@@ -722,7 +773,7 @@ function applyBig() { document.documentElement.classList.toggle("big", !!S.big);
 $("bigBtn").onclick = () => { S.big = !S.big; save(); applyBig(); toast(S.big ? "글씨를 크게 했어요" : "글씨를 원래대로 했어요"); };
 
 /* ---------- 마지오 매니저 (상담 챗봇) ---------- */
-const QUICK = ["우리 회사 관세 얼마나 올라요?", "15%는 한국만 받는 거예요?", "2028년 25%는 확정이에요?", "요즘 관세 뉴스 뭐가 중요해요?", "다가오는 일정 알려줘요", "적자 나는 품목이 뭐예요?", "바이어한테 얼마나 올려달라고 해요?", "받을 수 있는 정부 지원 있어요?", "2028년에 뭐가 바뀌어요?", "HTS 코드가 뭐예요?", "금속 15% 기준이 뭐예요?", "FTA 있어도 관세 내요?", "AI 분류 믿어도 돼요?", "바이어가 결제기일 늘려 달래요"];
+const QUICK = ["우리 회사 관세 얼마나 올라요?", "15%는 한국만 받는 거예요?", "2028년 25%는 확정이에요?", "요즘 관세 뉴스 뭐가 중요해요?", "다가오는 일정 알려줘요", "적자 나는 품목이 뭐예요?", "바이어한테 얼마나 올려달라고 해요?", "받을 수 있는 정부 지원 있어요?", "2028년에 뭐가 바뀌어요?", "HTS 코드가 뭐예요?", "금속 15% 기준이 뭐예요?", "FTA 있어도 관세 내요?", "AI 분류 믿어도 돼요?", "자동차 부품 회사에 팔면 자동차 관세예요?", "금속을 줄이면 관세가 줄어요?", "바이어가 결제기일 늘려 달래요"];
 const VIEWNAME = { classify: "품목 분류", analysis: "관세 분석", negotiate: "가격 협상", news: "일정·뉴스" };
 let chatLog = [], chatBusy = false;
 function ctx() {
@@ -742,11 +793,13 @@ function ctxText(c) {
 }
 function faq(q) {
   const c = ctx(), t = q.replace(/\s/g, "");
+  if (/자동차부품|차부품|자동차관세|자동차232|자동차회사|전기차회사/.test(t)) return { text: "바이어가 자동차 회사여도, 우리가 파는 게 금형이면 자동차 232조가 아니에요.\n자동차 232조(부품 15%)는 범퍼·도어 같은 자동차 부품(8708 등)에 붙어요. 금형은 8480·8207로 분류돼서 금속 232조가 붙어요. 사출 금형은 부속서 III라 지금 15%, 2028년 25%예요.\n반대로 부품 자체를 판다면 대부분 자동차 232조만 붙고 금속 232조는 겹치지 않아요. 애매하면 관세사에게 확인해 주세요.", go: "classify" };
+  if (/금속을줄|금속줄|설계변경|소재변경|15%밑|15%미만|경계/.test(t)) return { text: "네, 일부 품목은 그래요. 부속서 I-B·III 물건은 72·73·74·76류(철강·구리·알루미늄 제품)가 아니면, 철강·알루미늄·구리를 합친 무게가 15% 미만일 때 232조가 빠지고 일반 트랙(12.5%)이 돼요.\n금형은 대부분 강재라 현실적으로 어렵고, 금속 비중이 낮은 부품·조립품에서 쓸 만해요. 관세 분석 → 품목별 대응 전략에서 금속 무게를 바꿔 보면 1년에 얼마 아끼는지 바로 보여 드려요.\n성능, 바이어 승인, 원가도 같이 따져 보고 관세사와 확인하세요.", go: "analysis" };
   if (/사출성형기|성형기|머시닝|로봇|컨베이어|설비|공작기계/.test(t)) return { text: "네, 금형뿐 아니라 사출성형기(8477.10), 성형기 부품(8477.90), 머시닝센터(8457.10), 압연기 롤(8455.30), 산업용 로봇(8428.70), 컨베이어(8428.33·39), 대형 변압기(8504.23)도 부속서 III예요.\n그래서 지금은 합산 15%, 2028년부터 25% 체계로 같이 올라요. 품목 분류 화면의 '관세 코드표'에서 '성형기·공작기계', '산업설비·공조'를 눌러 보세요.", go: "classify" };
   if (/플랜지|관이음|스프링|체인|단조|주물/.test(t)) return { text: "플랜지·관이음쇠(7307), 스프링(7320), 롤러 체인(7315), 단조·주조 철강 제품(7325·7326)은 부속서 I-A라 지금도 50%예요. 73류라 금속 무게 15% 기준도 없어요.\n관세 코드표의 '관이음·플랜지', '스프링·체인·단조품'에서 코드를 볼 수 있어요.", go: "classify" };
   if (/한국만|우리만|혜택|경쟁국|독일|일본|대만|다른나라/.test(t)) return { text: "아니에요. 금형이 들어간 부속서 III의 '합산 15%'는 정상교역국이면 어느 나라든 똑같이 받아요. 한국 이름이 따로 들어간 15% 상한은 이동식 기계(부속서 I-C)뿐이에요.\n그래서 2027년까지는 독일·일본·대만 금형과 같은 조건이고, 2028년엔 다 같이 25% 체계로 올라요. 다만 한국은 한미 FTA로 기본관세가 0%라, 기본관세(사출 금형 3.1%)를 내는 독일·대만보다 조금 유리할 수 있어요.\n관세 분석 화면의 '경쟁국과 비교'에서 볼 수 있어요.", go: "analysis" };
   if (/확정|진짜25|정말25|바뀔수|확실/.test(t)) return { text: "지금 포고문(2026년 4월 11021호, 6월 11032호)에 '2028년 1월 1일부터 부속서 III 품목은 I-B 세율'이라고 이미 적혀 있어요. I-B 세율이 25%라서 마지오는 25%로 계산해요.\n다만 조문이 '25%'를 직접 다시 쓰지 않고 다른 조항을 가리키는 방식이고, 나중 포고로 바뀔 수도 있어요. 확정된 건 '현행 규정상 25%로 돌아간다'까지예요. 세율 가정 바꾸기에서 15% 유지 경우도 비교해 보세요.", go: "analysis" };
-  if (/AI|인공지능|믿어|정확도|틀리/.test(t)) return { text: "AI는 미국 코드 '후보'를 골라 드리는 거예요. 미국 세관 판정례로 만든 시험에서 가장 좋은 AI도 10자리 정답률이 40% 정도였어요(2025년 연구).\n그래서 마지오는 AI가 고른 코드를 사장님이 '확인'해야 계산을 확정하고, 헷갈리는 건 관세사 확인 요청서로 묶어 드려요. 세율과 이익 계산은 AI가 아니라 정해진 규칙으로 해요.", go: "classify" };
+  if (/AI|인공지능|믿어|정확도|틀리/.test(t)) return { text: `AI는 미국 코드 '후보'를 골라 드리는 거예요. 미국 세관 판정례로 만든 시험에서 가장 좋은 AI도 10자리 정답률이 40% 정도였어요(2025년 연구).\n마지오 자체 시험(정답을 매긴 15개 품목)에서는 키워드 규칙이 ${accRule().filter((x) => x.ok).length}개를 맞혔어요. 품목 분류 → 분류 정확도 시험에서 볼 수 있어요.\n그래서 마지오는 AI가 고른 코드를 사장님이 '확인'해야 계산을 확정하고, 헷갈리는 건 관세사 확인 요청서로 묶어 드려요. 세율과 이익 계산은 AI가 아니라 정해진 규칙으로 해요.`, go: "classify" };
   if (/추가요청|창구|1월|5월|9월|새품목|추가될/.test(t)) return { text: "예전엔 1·5·9월에 미국 업계가 품목 추가를 신청하는 창구가 있었는데, 2026년 4월 개편 때 없어졌어요.\n지금은 상무부·USTR이 필요할 때마다 직접 추가해요. 8월에도 14개 품목 추가를 제안했어요. 날짜를 미리 알 수 없어서 마지오가 관보를 보고 알려드릴게요.", go: "news" };
   if (/결제기일|결제|외상|대금|기일/.test(t)) return { text: "관세를 나누는 대신 결제기일을 늘려 달라는 바이어도 있어요. 그만큼 돈이 늦게 들어오니 이자 비용이 생겨요.\n가격 협상 화면 아래 '바이어가 다른 걸 요구하면?'에서 연장 일수와 금리를 넣으면, 그게 관세 몇 %를 떠안는 것과 같은지 계산해 드려요.", go: "negotiate" };
   if (/FCA|DDP|인도조건|조건바꾸|수입자/.test(t)) return { text: "DDP는 우리 회사가 미국 관세까지 내는 조건이고, FCA·FOB는 바이어가 수입자로 관세를 내요.\nFCA로 바꾸면 2028년 관세를 바이어가 직접 내는 대신, 보통 단가를 조금 낮춰 줘야 해요. 가격 협상 화면의 '바이어가 다른 걸 요구하면? → 인도조건 바꾸기'에서 얼마까지 낮춰도 되는지 볼 수 있어요.", go: "negotiate" };
@@ -924,12 +977,25 @@ ${list.map((it, i) => { const c = code(it.hts); return `${i + 1}. ${it.name}
 
 감사합니다.`;
 }
+function brokerRows() {
+  return (todo().length ? todo() : S.items).map((it) => { const r = calc(it); return { name: it.name, desc: it.desc, kr: it.kr || "모름", hts: it.hts, annex: r.c.annex, track: r.t, metal: Math.round(it.metal * 100), rev: r.rev, dFut: r.dFut, st: it.status === "ok" ? "사용자 확인" : "AI 추천 (확인 전)", ask: it.ask || "이 코드와 부속서 분류가 맞는지" }; });
+}
+function brokerTable(sep) {
+  const q = (v) => sep === "," ? `"${String(v).replace(/"/g, '""')}"` : String(v).replace(/[\t\n]/g, " ");
+  return [["번호", "품목", "제품 설명", "한국 HS", "미국 HTS (추정)", "부속서", "적용 트랙", "금속 무게(%)", "연 매출(USD)", "2028 관세(USD)", "상태", "확인할 점", "관세사 회신 코드", "관세사 의견"], ...brokerRows().map((x, i) => [i + 1, x.name, x.desc, x.kr, x.hts, x.annex, x.track, x.metal, Math.round(x.rev), Math.round(x.dFut), x.st, x.ask, "", ""])].map((r) => r.map(q).join(sep)).join("\n");
+}
 function openBroker() {
   openModal("관세사 확인 요청서", `확인 전 품목 ${todo().length || S.items.length}개를 정리했어요`, "file", `
     <p style="margin:0 0 10px">그대로 복사해서 문자·카카오톡·메일로 보내세요. 고칠 곳은 바로 고쳐도 돼요.</p>
     <textarea id="brokerTxt">${esc(brokerText())}</textarea>
-    <div class="row"><button type="button" class="btn" id="brokerCopy">복사하기</button></div>`);
+    <div class="row"><button type="button" class="btn" id="brokerCopy">복사하기</button></div>
+    <h3 style="margin:18px 0 6px">관세사 확인용 요약표</h3>
+    <p class="muted" style="margin:0 0 8px">관세사가 칸마다 답을 채워 돌려주면 돼요. 엑셀·구글 시트에 그대로 붙여 넣을 수 있어요.</p>
+    <div class="scroll"><table class="tbl" style="min-width:620px"><thead><tr><th>품목</th><th>한국 HS</th><th>미국 HTS (추정)</th><th>부속서</th><th class="n">금속</th><th class="n">2028 관세/년</th><th>확인할 점</th></tr></thead><tbody>${brokerRows().map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${esc(x.kr)}</td><td class="num">${esc(x.hts)}</td><td>${esc(x.annex)}</td><td class="n">${x.metal}%</td><td class="n">${usd(x.dFut)}</td><td style="min-width:180px">${esc(x.ask)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="row"><button type="button" class="btn ghost" id="brokerTsv">표 복사 (엑셀에 붙여넣기)</button><button type="button" class="btn ghost" id="brokerCsv">CSV 파일 받기</button></div>`);
   $("brokerCopy").onclick = () => copyText($("brokerTxt").value);
+  $("brokerTsv").onclick = () => copyText(brokerTable("\t"));
+  $("brokerCsv").onclick = () => { try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + brokerTable(",")], { type: "text/csv" })); a.download = "관세사_확인표.csv"; a.click(); toast("CSV 파일을 받았어요"); } catch (e) { toast("이 화면에서는 파일 받기가 막혀 있어요. '표 복사'를 써 주세요"); } };
 }
 function reportData() {
   const rows = S.items.map((it) => ({ it, r: calc(it) })), inc = sum(rows, (x) => x.r.inc), now = sum(rows, (x) => x.r.pNow), fut = sum(rows, (x) => x.r.pFut);
@@ -966,6 +1032,11 @@ function openReport() {
 }
 function openSupport() {
   openModal("받을 수 있는 정부 지원", "관세 때문에 힘든 수출 중소기업용", "gift", `
+    <div class="sup tools"><b>먼저 써 볼 무료 조회 도구</b>
+      <ul><li><b>KOTRA 온라인 관세 확인 시스템</b> · 한국 HS 6자리나 품목명을 넣으면 미국 코드 후보와 추가관세율이 나와요. 화면에 적힌 기준일이 2026년 6월 11일이라, 그 뒤 바뀐 내용은 늦게 반영될 수 있어요. <a href="https://www.kotra.or.kr/cmm/trade_barrier_119_v2.html" target="_blank" rel="noopener">조회하기 →</a></li>
+      <li><b>관세청 미국 HTS↔한국 HSK 10단위 연계표</b> · 철강·구리·알루미늄 연계표(2026년 4월 30일) 등 품목군별 엑셀 파일이에요. 법적 효력은 없고, 개정될 때마다 새 글이 올라와요. <a href="https://www.customs.go.kr/ftaportalkor/na/ntt/selectNttList.do?bbsId=3620&mi=13965" target="_blank" rel="noopener">연계표 보기 →</a></li>
+      <li><b>관세청 품목분류 사전심사 (대미 수출 신속처리)</b> · 미국 코드가 애매하면 관세청에 미리 심사를 받을 수 있어요. 회신까지 시간이 걸려서 바이어 협상 직전보다는 미리 신청하는 게 좋아요.</li></ul>
+      <p class="muted" style="margin:6px 0 0">이 도구들은 '코드와 세율'까지 알려줘요. 그 세율로 우리 이익이 얼마나 줄고 바이어에게 얼마를 말할지는 마지오가 계산해요.</p></div>
     <div class="sup"><b>수출바우처 · 관세 대응 패키지 (중소벤처기업부)</b>
       <ul><li>2026년 예산 1,502억 원. 관세 대응 바우처를 일반 수출바우처와 합쳐서 운영해요</li>
       <li>관세 피해 컨설팅, 대체 공급망 찾기 같은 관세 대응 서비스를 쓸 수 있어요</li>
@@ -993,6 +1064,53 @@ function openSupport() {
     <p class="muted">지원 내용과 한도는 해마다 바뀌어요. 신청 전에 공고문을 꼭 확인하세요.</p>`, "green");
   $("vNoti").onclick = () => { S.notify.voucher = true; save(); renderNoti(); $("vNoti").textContent = "알림 신청됨 ✓"; toast("2027년 수출바우처 공고가 나오면 알려드릴게요"); };
 }
+/* ---------- 분류 정확도 시험 (직접 정답을 매긴 15개) ---------- */
+const TESTSET = [
+  ["스마트폰 케이스용 플라스틱 사출금형. NAK80 강재.", "8480.71.8045"],
+  ["실리콘 고무 키패드를 눌러 찍는 압축 성형 금형.", "8480.71.8060"],
+  ["도어 손잡이용 아연 다이캐스팅 금형.", "8480.41.00"],
+  ["샴푸병을 만드는 PE 블로우 금형.", "8480.79.9010"],
+  ["자동차 브래킷을 찍는 순차이송(프로그레시브) 프레스 금형.", "8207.30.6095"],
+  ["알루미늄 창호 프로파일 압출 다이.", "8207.20.0070"],
+  ["와인병을 만드는 유리 성형 금형.", "8480.50.00"],
+  ["콘크리트 블록 성형 몰드.", "8480.60.00"],
+  ["사출금형용 표준 몰드베이스.", "8480.20.00"],
+  ["350톤 사출성형기 본체.", "8477.10.90"],
+  ["금형 가공용 5축 CNC 머시닝센터.", "8457.10.00"],
+  ["금형 냉각수를 돌리는 원심펌프 완제품.", "8413.70"],
+  ["금형 이젝터 핀을 밀어 주는 코일 스프링.", "7320.20.50"],
+  ["헤드램프용 고광택 PC 플라스틱 사출금형.", "8480.71.8045"],
+  ["TV 후면 커버 사출금형의 교체용 코어.", "8480.71.8045"]
+];
+const accRule = () => TESTSET.map(([d, a]) => { const g = ruleClassify(d, "").hts; return { d, a, g, ok: g === a }; });
+let accAi = null, accBusy = false;
+function accHTML() {
+  const rs = accRule(), n = rs.filter((x) => x.ok).length, N = rs.length, wrong = rs.filter((x) => !x.ok);
+  const an = accAi ? accAi.filter((x, i) => x === TESTSET[i][1]).length : 0, done = accAi && accAi.length === N;
+  const mark = (g, a) => g ? `<span class="badge ${g === a ? "ok" : "red"}">${g === a ? "맞음" : "틀림"}</span> <span class="num muted">${esc(g)}</span>` : '<span class="muted">-</span>';
+  const canAi = typeof claude !== "undefined";
+  return `<div class="acc-sum"><div><small>키워드 규칙 (항상 켜짐)</small><b>${n}/${N}<em>${pct(n / N)}</em></b></div>
+    <div><small>AI 분류 (Claude 연결 시)</small><b>${done ? `${an}/${N}<em>${pct(an / N)}</em>` : accAi ? `시험 중 ${accAi.length}/${N}` : "아직 안 함"}</b></div></div>
+    <div class="row" style="margin:0 0 12px">${canAi ? `<button type="button" class="btn" id="accRun" ${accBusy ? "disabled" : ""}>${ic("spark")}${accBusy ? "AI가 푸는 중이에요" : done ? "AI로 다시 시험" : "AI로도 시험하기"}</button>` : '<span class="muted">AI 시험은 Claude 앱 버전(아티팩트)에서 눌러 볼 수 있어요. 여기서는 키워드 규칙만 돌아요.</span>'}<button type="button" class="btn ghost" id="accCopy">결과 표 복사</button></div>
+    <div class="scroll"><table class="tbl" style="min-width:640px"><thead><tr><th>#</th><th>제품 설명 (시험 문제)</th><th>정답 HTS</th><th>키워드 규칙</th><th>AI</th></tr></thead><tbody>
+    ${rs.map((x, i) => `<tr><td>${i + 1}</td><td style="min-width:220px">${esc(x.d)}</td><td class="num">${esc(x.a)}</td><td>${mark(x.g, x.a)}</td><td>${mark(accAi && accAi[i], x.a)}</td></tr>`).join("")}</tbody></table></div>
+    ${wrong.length ? `<p style="margin:12px 0 0"><b>규칙이 틀린 문제</b> · ${wrong.map((x) => esc(x.d)).join(" / ")}${wrong.every((x) => /금형/.test(x.d)) ? "<br>모두 설명에 '금형'이 들어간 기계·부품이에요. 금형 설명을 기계로 잘못 읽지 않게 막은 규칙이 반대로 막았어요. 이런 품목은 AI 판단과 사람 확인이 꼭 필요해요." : ""}</p>` : ""}
+    <p class="muted" style="margin:10px 0 0;line-height:1.6">· 정답은 미국 HTS 품목 설명을 보고 저희가 직접 매겼어요. 규칙을 만든 사람이 문제도 만들어서 실제보다 높게 나올 수 있어요.<br>· 마지오는 코드 ${CODES.length}개 후보 안에서 고르는 시험이라, 전체 HTS에서 고르는 것보다 쉬운 문제예요.<br>· 참고: 미국 세관 판정례로 한 시험에서 일반 AI 모델은 10자리 정답률이 40% 안팎이었고(2025년 연구), 판정례 103건 공개 시험에서 상용 분류 서비스는 44~89%로 갈렸어요(Tarifflo 벤치마크). 그래서 마지오는 맞든 틀리든 사람이 '확인'해야 계산을 확정해요.</p>`;
+}
+function openAcc() {
+  openModal("분류 정확도 시험", `정답을 매긴 금형·설비 ${TESTSET.length}개로 시험했어요`, "check", accHTML());
+  const bind = () => {
+    $("accCopy").onclick = () => copyText(["번호\t제품 설명\t정답 HTS\t키워드 규칙\t규칙 정답\tAI\tAI 정답", ...accRule().map((x, i) => [i + 1, x.d, x.a, x.g, x.ok ? "O" : "X", (accAi && accAi[i]) || "", accAi && accAi[i] ? (accAi[i] === x.a ? "O" : "X") : ""].join("\t"))].join("\n"));
+    const b = $("accRun"); if (b) b.onclick = async () => {
+      accBusy = true; accAi = []; $("modalBody").innerHTML = accHTML(); bind();
+      for (const [d] of TESTSET) { const o = await aiClassify(d, ""); accAi.push(o ? o.hts : "실패"); if (!$("accRun")) break; $("modalBody").innerHTML = accHTML(); bind(); }
+      accBusy = false; if ($("accRun")) { $("modalBody").innerHTML = accHTML(); bind(); }
+      toast("AI 시험을 끝냈어요");
+    };
+  };
+  bind();
+}
+
 /* ---------- 관세 코드표 ---------- */
 let codeQ = "", codeG = "all";
 function codesHTML(g) {
@@ -1010,7 +1128,7 @@ function openCodes(g = (S.company && S.company.groups && S.company.groups.length
   $("modalBody").onclick = (e) => { const b = e.target.closest("[data-cg]"); if (b) { codeG = b.dataset.cg; $("modalBody").innerHTML = codesHTML(codeG); } };
   $("modalBody").oninput = (e) => { if (e.target.id !== "codeQ") return; codeQ = e.target.value; const pos = e.target.selectionStart; $("modalBody").innerHTML = codesHTML(codeG); const f = $("codeQ"); f.focus(); f.setSelectionRange(pos, pos); };
 }
-document.addEventListener("click", (e) => { const b = e.target.closest("[data-open-modal]"); if (!b) return; ({ broker: openBroker, report: openReport, support: openSupport, codes: () => openCodes() })[b.dataset.openModal](); });
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-open-modal]"); if (!b) return; ({ broker: openBroker, report: openReport, support: openSupport, acc: openAcc, codes: () => openCodes() })[b.dataset.openModal](); });
 
 /* ---------- 처음 쓰는 분 안내 ---------- */
 function openOnboard() {
@@ -1036,16 +1154,19 @@ const EVENTS = [
   { d: "2026-11-30", cat: "s", t: "2026 수출바우처 사용 기간 종료", s: "사용 기간 안에 쓴 것만 정산돼요" },
   { d: "2026-12-10", cat: "s", t: "2027 수출바우처 공고 (예상)", s: "2026년 공고가 2025년 12월 10일에 나왔어요. 2025년엔 10월에 예산이 일찍 바닥났으니 공고 뜨면 바로 신청하세요. 날짜는 예상이에요", est: true },
   { d: "2026-12-15", cat: "k", t: "관세사에게 품목 코드 확인 받기 (추천)", s: "관세 분석 → 관세사 확인 요청서를 보내세요" },
+  { d: "2026-10-28", cat: "t", t: "로봇·산업기계 232조 포고문 (관세는 보류)", s: "안보 위협이라고 결론 냈지만 당장 관세는 없음. 180일 동안 교역국과 협상" },
   { d: "2026-12-31", cat: "s", t: "긴급지원바우처 4차 서비스 완료 기한", s: "고환율·수출통제 피해기업 대상. 12월 31일까지 정산 요청 등록" },
   { d: "2027-01-05", cat: "t", t: "과잉생산 301조 관세 의견서·공청회 신청 마감", s: "USTR 11월 25일 관세안에 이의가 있으면 이날까지 서면 의견을 내요. 정부·무역협회가 대응 중" },
   { d: "2027-01-25", cat: "t", t: "과잉생산 301조 공청회", s: "공청회 뒤 관세가 확정·시행될 수 있어요. 부속서 밖 품목(일반 트랙) 세율이 바뀔 수 있는 시점" },
   { d: "2027-03-31", cat: "k", t: "바이어별 2028 단가 협상 시작 (추천)", s: "인상일 9개월 전. 가격 협상 화면에서 비율을 정하세요" },
+  { d: "2027-04-26", cat: "t", t: "로봇·산업기계 232조 협상 결과 보고 기한 (예상)", s: "10월 28일 포고문에서 180일 뒤. 협상이 안 되면 산업기계·부품에 새 관세가 붙을 수 있어요. 날짜는 180일로 계산한 예상이에요", est: true },
   { d: "2027-07-01", cat: "k", t: "2028 단가·계약 조건 합의 목표 (추천)", s: "인상일 6개월 전. DDP → FCA·DAP 변경, 결제기일 조건도 이때 함께" },
   { d: "2027-10-03", cat: "k", t: "인상 D-90 · 바이어 통보 마무리 (추천)", s: "새 단가 적용 시점을 바이어에게 문서로 알려두세요" },
   { d: "2027-12-31", cat: "t", t: "부속서 III 15% 한시 적용 끝", s: "4월 포고문 11021: 부속서 III의 '기본관세 합산 15%'는 2027년 말까지. 한국만이 아니라 정상교역국 모두 같은 조건" },
   { d: "2028-01-01", cat: "t", t: "부속서 III 금형 25% 적용 시작", s: "현행 포고문은 2028년부터 부속서 III 품목에 부속서 I-B 세율(25%)을 매긴다고 정해 뒀어요. 이후 포고로 바뀔 수 있어요" }
 ];
 const NEWS = [
+  { d: "2026-10-28", src: "Sidley Austin", tag: "232", hot: true, title: "로봇·산업기계 232조, 관세 대신 협상부터", sum: "트럼프 대통령이 로봇·산업기계와 그 부품 수입이 안보를 위협한다고 결론 냈지만, 당장 관세는 매기지 않았어요. 상무부와 USTR이 교역국과 협상하고 180일 안에 결과를 보고해요.", impact: "금형을 거는 사출성형기·머시닝센터를 함께 파는 회사는 2027년 봄 결과를 봐야 해요. 새 관세가 생기면 금속 232조와 어느 쪽이 붙을지가 관건이라, 마지오가 관보를 계속 볼게요.", url: "https://www.sidley.com/en/insights/newsupdates/2026/11/white-house-pursues-trade-talks-on-robotics-and-machinery-holds-off-on-tariffs" },
   { d: "2026-06-03", src: "경향신문", tag: "232", title: "파생상품 관세 인하, 대미 수출 약 23억 달러어치 해당", sum: "6월 8일부터 2027년 12월 31일까지 이동식 건설·농업 기계 등(부속서 I-C) 관세가 한국·일본·EU 등 합의국에 15%로 낮아져요. 산업통상부는 해당 품목이 약 23억 달러 규모라고 봤어요.", impact: "금형은 I-C가 아니라 4월부터 이미 부속서 III(15%)예요. 둘 다 2027년 말까지라서, 2028년 대비는 지금부터 해야 해요.", url: "https://www.khan.co.kr/article/202606031041001" },
   { d: "2026-04-04", src: "뉴시스", tag: "232", title: "철강 함량 15% 이상 파생제품, 가격 전체에 25%", sum: "232조 개편으로 철강·알루미늄·구리 함량이 15% 이상인 파생제품은 제품 가격 전체를 기준으로 관세가 붙게 됐어요.", impact: "금형은 대부분 금속이 85% 넘어서 이 기준을 피하기 어려워요. 마지오의 '금속 무게 15%' 규칙이 여기서 나왔어요.", url: "https://www.newsis.com/view/NISX20260404_0003577737" },
   { d: "2025-09-18", src: "뉴스토마토", tag: "232", title: "철강 파생상품 추가 요청, 매년 1·5·9월 정례화", sum: "미국은 철강·알루미늄 파생상품을 매년 1월·5월·9월에 업계 요청을 받아 추가할 수 있게 제도를 만들었어요. 접수 뒤 60일 안에 결정해요.", impact: "이 정례 창구는 2026년 4월 개편 때 없어졌어요. 지금은 상무부·USTR이 필요할 때마다 직권으로 품목을 추가해요.", url: "https://www.newstomato.com/ReadNews.aspx?no=1275239" },
@@ -1058,7 +1179,7 @@ const NEWS = [
   { d: "2026-04-06", src: "데일리안", tag: "232", title: "232조 개편: 통관가격 기준 15·25·50% 정률 관세", sum: "과세 기준이 금속 함량 가치에서 통관 가격으로 바뀌었어요. 철강·알루미늄·구리 무게가 전체의 15% 미만이면 232조 관세가 면제돼요.", impact: "금형 단가 전체에 세율이 붙어요. 마지오 계산 방식의 근거예요.", url: "https://www.dailian.co.kr/news/view/1629938" },
   { d: "2026-07-08", src: "산업통상부", tag: "sup", title: "긴급지원바우처 4차: 고환율·수출통제 피해기업 지원", sum: "환위험 보험료 선금 지원이 새로 생기고 무역보험 지원 한도가 1천만 원에서 2천만 원으로 늘었어요. 서비스는 12월 31일까지 끝내야 지원돼요.", impact: "환율 때문에 부담이 커졌다면, 남은 기간에 쓸 수 있는지 확인해 보세요.", url: "https://www.motir.go.kr/attach/down/aa4abe331409819421ff269b271f06a6/ec26b409bf1e7066828d6babe27cc67a/778bdbf5db9ced7c8fd52756c00bf0cd" },
   { d: "2025-12-10", src: "헬로티", tag: "sup", title: "2026 수출바우처 1,502억 원…관세 대응 바우처 통합", sum: "관세 피해 컨설팅, 대체 공급망 확보 같은 관세 대응 패키지를 상시로 쓸 수 있게 했고, 패키지를 쓰면 최대 5천만 원까지 한도를 더 줘요.", impact: "2027년 공고도 비슷한 시기(12월)에 나올 가능성이 커요.", url: "https://hellot.net/news/article.html?no=108100" },
-  { d: "2026-08-07", src: "PlasticsToday", tag: "232", title: "상무부, 파생상품 14개 직권 추가 제안", sum: "4월 개편으로 생긴 '직권 추가' 권한을 처음 썼어요. 알루미늄 분말, 소화기, 농업용 트레일러 등 14개를 제안했고 의견은 8월 27일까지 받았어요. 6월엔 알루미늄 인쇄판·철제 선반이 이미 들어갔어요.", impact: "업계 신청 창구가 없어져서 언제든 품목이 늘 수 있어요. 마지오가 관보를 보고 금형·부품 코드가 들어가면 바로 알려드릴게요.", url: "https://www.plasticstoday.com/legislation-regulations/commerce-department-seeks-public-input-on-expanded-section-232-tariffs" },
+  { d: "2026-08-07", src: "PlasticsToday", tag: "232", title: "상무부, 파생상품 14개 직권 추가 제안", sum: "4월 개편으로 생긴 '직권 추가' 권한을 처음 썼어요. 알루미늄 분말, 소화기, 농업용 트레일러 등 14개를 제안했고 의견은 8월 27일까지 받았어요. 코드로는 20개(알루미늄 분말 7603.10, 용접기 부품 8515.90, 전선 8544.49 등)이고 제안 세율은 15~50%, 대부분 25%예요. 6월엔 알루미늄 인쇄판·철제 선반이 이미 들어갔어요.", impact: "업계 신청 창구가 없어져서 언제든 품목이 늘 수 있어요. 마지오가 관보를 보고 금형·부품 코드가 들어가면 바로 알려드릴게요.", url: "https://www.plasticstoday.com/legislation-regulations/commerce-department-seeks-public-input-on-expanded-section-232-tariffs" },
   { d: "2026-07-24", src: "파이낸셜뉴스", tag: "301", title: "강제노동 301조 관세 한국 12.5% 확정", sum: "대법원이 상호관세를 무효화한 뒤 USTR이 대체 관세로 강제노동 301조 관세를 확정했어요. 한국은 12.5%이고, 미국은 한미 합의 15% 상한을 지키겠다고 했어요.", impact: "부속서에 없는 금형(몰드베이스·다이캐스팅 등)은 이 12.5% 트랙이에요. 232조가 붙는 금형에는 겹쳐 붙지 않아요.", url: "https://www.fnnews.com/news/202607241157163816" },
   { d: "2026-11-25", src: "서울경제", tag: "301", title: "과잉생산 301조, 의견서 1월 5일·공청회 1월 25일", sum: "USTR 관보에 '모든 한국산 품목에 최대 15%'를 검토한다고 적혀 있어요. 이의가 있으면 2027년 1월 5일까지 의견서를 내고, 공청회는 1월 25일이에요.", impact: "일정·뉴스 달력에 두 날짜를 넣어 뒀어요. 일반 트랙 품목이 있다면 결과를 꼭 확인하세요.", url: "https://m.sedaily.com/article/20119101" },
   { d: "2026-06-24", src: "뉴스1", tag: "232", hot: true, title: "파스너 50%·변속기 부품 25%…\"바이어가 결제기일 연장 요구\"", sum: "232조 개편 뒤 한 파스너 업체는 완제품 가격 전체에 50%를 내게 됐고, 미국 바이어는 관세를 나누는 대신 결제기일을 늘려 달라고 했어요. 변속기 부품 업체는 15%→25%가 됐고 바이어가 신규 프로젝트를 현지 업체에 먼저 묻는대요.", impact: "관세 압박은 단가만이 아니라 결제기일·계약 조건으로도 와요. 가격 협상 화면의 '바이어가 다른 걸 요구하면?'에서 비용을 비교해 보세요.", url: "https://www.news1.kr/industry/sb-founded/6205918" },
@@ -1134,7 +1255,7 @@ function route() {
   document.querySelectorAll("#nav a").forEach((a) => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   renderJourney(v); renderCta(v);
 }
-function renderAll() { applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderComp(); renderNeg(); renderAlt(); renderCal(); renderNews(); renderNoti(); route(); }
+function renderAll() { applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderStrat(); renderComp(); renderNeg(); renderAlt(); renderCal(); renderNews(); renderNoti(); route(); }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 $("krSel").insertAdjacentHTML("beforeend", [...new Set(CODES.map((c) => c.kr))].map((k) => `<option>${k}</option>`).join(""));
 applyBig(); renderAll();

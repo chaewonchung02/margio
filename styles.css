@@ -627,3 +627,33 @@ body.su-on .fab,body.su-on .bottom-cta{display:none!important}
 .needbox .ic{width:16px;height:16px;flex:none;margin-top:1px}
 .bulkerr{margin:8px 0 6px;padding-left:18px;color:var(--red);font-size:13px;line-height:1.6}
 .tbl th small{display:block;font-weight:500;font-size:11px;color:var(--sub)}
+/* 18차: 대응 전략 탭 */
+.ssum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.ssum .ss{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line,#E5E8EB);border-radius:99px;padding:8px 14px 8px 8px;text-decoration:none;color:var(--ink);font-size:14px}
+.ssum .ss:hover{border-color:var(--blue)}
+.ssum .ss b{font-weight:600}.ssum .ss em{font-style:normal;font-weight:700;color:var(--blue-ink)}
+.ssum .ss.red em{color:var(--red)}
+.no{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--sub);font-size:12px;font-weight:700}
+.ss.red .no,.sg.red .no{background:var(--red);color:#fff}
+.sgs{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.sg{background:#fff;border:1px solid var(--line,#E5E8EB);border-radius:18px;padding:18px 20px;scroll-margin-top:90px}
+.sg.red{border-color:#F6C6C8;box-shadow:inset 4px 0 0 var(--red)}
+.sg-top{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:14px;align-items:center}
+.sg-top .tile{width:40px;height:40px}
+.sg-t h3{margin:0 0 4px;font-size:18px;line-height:1.35}.sg-t h3 em{font-style:normal;font-size:15px;color:var(--blue-ink);margin-left:4px}
+.sg.red .sg-t h3 em{color:var(--red)}
+.sg-t p{margin:0;color:var(--sub);line-height:1.55;font-size:14px}
+.sg-n{display:flex;gap:22px}.sg-n>div{display:flex;flex-direction:column;align-items:flex-end;min-width:118px}
+.sg-n small{font-size:12px;color:var(--sub)}.sg-n b{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sg-a{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:150px}.sg-a small{font-size:12px;color:var(--sub);text-align:center}
+.sg-a .btn{white-space:nowrap;justify-content:center}
+.sg details{margin-top:12px;border-top:1px dashed var(--line,#E5E8EB);padding-top:10px}
+.sg summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--blue-ink);list-style:none}
+.sg summary::-webkit-details-marker{display:none}.sg summary::before{content:"▸ ";}.sg details[open] summary::before{content:"▾ "}
+.sg-tbl{margin-top:8px}.sg-tbl td:first-child{display:flex;align-items:center;gap:8px}.sg-tbl .tile{width:28px;height:28px;flex:none}
+@media(max-width:900px){.sg-top{grid-template-columns:auto auto minmax(0,1fr)}.sg-n,.sg-a{grid-column:1/-1}.sg-n{justify-content:flex-start}.sg-n>div{align-items:flex-start}.sg-a{flex-direction:row;align-items:center;justify-content:space-between}}
+.sg-top{grid-template-columns:auto auto minmax(0,1fr) 270px 168px}
+.sg-n{justify-content:flex-end}.sg-n>div{min-width:124px}
+.sg-tbl{min-width:600px}.sg-tbl td:first-child{white-space:nowrap}.sg-tbl td:nth-child(2){white-space:nowrap}
+@media(max-width:900px){.sg-top{grid-template-columns:auto auto minmax(0,1fr)}.sg-n{justify-content:flex-start}}
+@media(max-width:600px){.ssum{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 4px}.ssum .ss{flex:none}.sg{padding:16px}.sg-t h3{font-size:16px}}

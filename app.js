@@ -327,7 +327,8 @@ function renderCta(view) {
   if (view === "classify") {
     if (n) { btn.innerHTML = `다음 품목 확인하기 · ${n}개 남음`; btn.onclick = goNext; }
     else { btn.innerHTML = `관세 분석 보기 ${ic("next")}`; btn.onclick = () => { location.hash = "analysis"; }; }
-  } else if (view === "analysis") { btn.innerHTML = `가격 협상하러 가기 ${ic("next")}`; btn.onclick = () => { location.hash = "negotiate"; }; }
+  } else if (view === "analysis") { btn.innerHTML = `대응 전략 보기 ${ic("next")}`; btn.onclick = () => { location.hash = "strategy"; }; }
+  else if (view === "strategy") { btn.innerHTML = `가격 협상하러 가기 ${ic("next")}`; btn.onclick = () => { location.hash = "negotiate"; }; }
   else if (view === "news") { btn.innerHTML = `${ic("chat")}이번 주 관세 소식 물어보기`; btn.onclick = () => { openChat(); ask("이번 주 관세 뉴스 중에 우리 회사에 중요한 거 알려줘요"); }; }
   else { btn.innerHTML = `${ic("spark")}이 조건으로 메일 쓰기`; btn.onclick = () => { $("draft").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); $("btnDraft").click(); }; }
   $("bottomCta").hidden = false;
@@ -544,13 +545,13 @@ function renderComp() {
 
 /* ---------- 품목별 대응 전략 (2028년 기준 분기) ---------- */
 const STRAT = [
-  { k: "loss", t: "적자로 바뀌는 품목", tone: "red", icon: "alert", act: "단가 재협상부터", go: "neg", why: "2028년 관세가 마진보다 커져요. 이 품목부터 바이어와 가격을 다시 정해야 해요." },
-  { k: "edge", t: "금속 15% 경계 품목", tone: "", icon: "machine", act: "금속 무게 바꿔 보기", go: "sim", why: "금속 무게를 15% 밑으로 낮추면 232조가 빠지고 일반 트랙이 돼요. 설계·소재를 바꿀 여지가 있는지 보세요." },
-  { k: "iii", t: "2028년에 15% → 25% 오르는 금형 (우리 부담)", tone: "", icon: "inject", act: "관세 나누기 협상", go: "neg", why: "이익은 남지만 2028년부터 크게 줄어요. 2027년 안에 바이어와 나눌 비율을 정하세요." },
-  { k: "ia", t: "지금도 50%인 품목 (부속서 I-A)", tone: "", icon: "bolt", act: "코드표에서 확인", go: "codes", why: "볼트·너트처럼 철강 제품 그 자체라 세율이 가장 높아요. 2028년에 더 오르진 않아요. 단가에 반영됐는지와 다른 코드 가능성을 확인하세요." },
-  { k: "ib", t: "25% 그대로인 부품 (부속서 I-B)", tone: "", icon: "valve", act: "지금 단가 점검", go: "neg", why: "2028년에도 세율은 그대로예요. 이미 내는 관세가 지금 단가에 들어가 있는지만 보면 돼요." },
-  { k: "byr", t: "바이어가 관세를 직접 내는 품목", tone: "green", icon: "deal", act: "협상 화면에서 대비", go: "neg", why: "FCA·FOB·DAP라 늘어난 관세는 바이어가 수입자로 내요. 우리 이익은 그대로지만, 바이어 비용이 늘어 단가 인하 요구가 올 수 있어요." },
-  { k: "gen", t: "232조 밖 (일반 트랙)", tone: "green", icon: "check", act: "뉴스로 지켜보기", go: "news", why: "다이캐스팅 금형·몰드베이스 등은 12.5%로 봤어요. 과잉생산 301조(2027년 1월 공청회) 결과로 바뀔 수 있어요." }
+  { k: "loss", t: "적자로 바뀌는 품목", tone: "red", icon: "alert", act: "단가 재협상", go: "neg", when: "지금 바로", why: "2028년 관세가 마진보다 커져요. 이 품목부터 바이어와 가격을 다시 정하세요." },
+  { k: "iii", t: "15% → 25% 오르는 금형 (우리 부담)", tone: "", icon: "inject", act: "관세 나누기 협상", go: "neg", when: "2027년 상반기", why: "이익은 남지만 크게 줄어요. 2027년 안에 바이어와 나눌 비율을 정하세요." },
+  { k: "byr", t: "바이어가 관세를 내는 품목", tone: "", icon: "deal", act: "인하 요구 대비", go: "neg", when: "협상 전", why: "늘어난 관세는 바이어가 내요. 우리 이익은 그대로지만 단가를 깎아 달라는 요구가 올 수 있어요." },
+  { k: "edge", t: "금속 15% 경계 품목", tone: "", icon: "machine", act: "금속 무게 바꿔 보기", go: "sim", when: "설계 검토 때", why: "금속 무게를 15% 밑으로 낮추면 232조가 빠지고 일반 트랙이 돼요." },
+  { k: "ia", t: "지금도 50%인 품목 (부속서 I-A)", tone: "", icon: "bolt", act: "코드표에서 확인", go: "codes", when: "관세사 확인 때", why: "세율이 가장 높지만 2028년에 더 오르진 않아요. 단가 반영 여부와 다른 코드 가능성을 확인하세요." },
+  { k: "ib", t: "25% 그대로인 부품 (부속서 I-B)", tone: "", icon: "valve", act: "지금 단가 점검", go: "neg", when: "여유 있을 때", why: "2028년에도 세율은 같아요. 이미 내는 관세가 지금 단가에 들어가 있는지만 보세요." },
+  { k: "gen", t: "232조 밖 (일반 트랙)", tone: "green", icon: "check", act: "뉴스로 지켜보기", go: "news", when: "2027년 1월", why: "12.5%로 봤어요. 과잉생산 301조 공청회(2027년 1월) 결과로 바뀔 수 있어요." }
 ];
 function stratKey(it, r) {
   if (newLoss(r)) return "loss";
@@ -572,28 +573,37 @@ function simHTML() {
     <p class="alt-say">${save > 0 ? `금속 무게를 ${fmtM(it.metal)} → ${S.strat.m}%로 낮추면 232조에서 빠져요. 다만 원가가 1년에 ${usd(save)}보다 더 오르면 손해예요.` : `금속 무게가 15% 이상이면 세율이 같아요. 15% 밑으로 내려야 일반 트랙(${pct(S.rates["일반(301조)"][1])})이 돼요.`}</p>
     <p class="muted">미국 세관 안내(CSMS 68253075): 부속서 I-B·III 물건이라도 72·73·74·76류가 아니고 철강·알루미늄·구리를 합친 무게가 15% 미만이면 232조가 빠져요. 금형은 대부분 강재라 현실적으로 어렵고, 금속이 적은 부품·조립품에서 쓸 만해요. 성능·바이어 승인·원가를 함께 보고 관세사와 확인하세요.</p>`;
 }
+let stratOpen = new Set(["loss"]);
 function renderStrat() {
   const rows = S.items.map((it) => ({ it, r: calc(it) })), g = {};
   rows.forEach((x) => { const k = stratKey(x.it, x.r); (g[k] = g[k] || []).push(x); });
-  const cards = STRAT.filter((b) => g[b.k]).map((b) => { const xs = g[b.k], inc = sum(xs, (x) => x.r.inc), fut = sum(xs, (x) => x.r.pFut);
-    return `<div class="sc ${b.tone}"><div class="sh"><span class="tile ${b.tone}">${ic(b.icon)}</span><b>${esc(b.t)}</b><em>${xs.length}개</em></div>
-      <p>${esc(b.why)}</p><small class="muted">${esc(xs.slice(0, 3).map((x) => x.it.name).join(", "))}${xs.length > 3 ? ` 외 ${xs.length - 3}개` : ""}</small>
-      <div class="sf"><span>${inc > 0 ? `관세 +${usd(inc)}/년` : "2028 관세 변화 없음"}<small>2028 이익 ${money(fut)}</small></span><button type="button" class="btn ghost" data-sgo="${b.go}" data-sk="${b.k}">${esc(b.act)} ${ic("next")}</button></div></div>`; }).join("");
-  $("strat").innerHTML = `<div class="panel-head"><h2>${ic("deal")}품목별 대응 전략</h2><span class="muted">2028년 기준으로 품목을 나눴어요</span></div>
-    <p class="comp-say">모든 품목을 똑같이 협상할 필요는 없어요. <b>적자 품목은 재협상</b>, <b>우리가 관세를 내는 금형은 관세 나누기</b>, <b>바이어가 관세를 내는 품목은 인하 요구 대비</b>처럼 순서를 나눠요.</p>
-    <div class="strat">${cards}</div>
-    <h3 class="mini" style="margin:18px 0 8px" id="simH">${ic("machine")}금속 15% 경계 · 설계 바꾸면 얼마 아낄까?</h3><div id="sim">${simHTML()}</div>`;
+  const list = STRAT.filter((b) => g[b.k]), totInc = sum(rows, (x) => x.r.inc);
+  $("stratSum").innerHTML = list.map((b, i) => `<a href="#st-${b.k}" class="ss ${b.tone}" data-jump="${b.k}"><span class="no">${i + 1}</span><b>${esc(b.t.replace(/\s*\(.*\)/, ""))}</b><em>${g[b.k].length}개</em></a>`).join("");
+  $("strat").innerHTML = list.map((b, i) => {
+    const xs = g[b.k].slice().sort((a, c) => c.r.inc - a.r.inc || a.r.pFut - c.r.pFut), inc = sum(xs, (x) => x.r.inc), fut = sum(xs, (x) => x.r.pFut), now = sum(xs, (x) => x.r.pNow);
+    return `<article class="sg ${b.tone}" id="st-${b.k}">
+      <div class="sg-top"><span class="no">${i + 1}</span><span class="tile ${b.tone}">${ic(b.icon)}</span>
+        <div class="sg-t"><h3>${esc(b.t)} <em>${xs.length}개</em></h3><p>${esc(b.why)}</p></div>
+        <div class="sg-n"><div><small>우리가 더 내는 관세</small><b>${inc > 0 ? "+" + usd(inc) : "없음"}</b></div><div><small>2028 이익</small><b>${money(fut)}</b><small>지금 ${usd(now)}</small></div></div>
+        <div class="sg-a"><small>${esc(b.when)}</small><button type="button" class="btn" data-sgo="${b.go}" data-sk="${b.k}">${esc(b.act)} ${ic("next")}</button></div></div>
+      <details data-sk="${b.k}" ${stratOpen.has(b.k) ? "open" : ""}><summary>품목 ${xs.length}개 보기</summary>
+        <div class="scroll"><table class="tbl sg-tbl"><thead><tr><th>품목</th><th>바이어</th><th>트랙</th><th class="n">우리 부담 증가</th><th class="n">2028 이익</th></tr></thead><tbody>${xs.map((x) => `<tr><td>${tile(x.it)}${esc(x.it.name)}</td><td>${esc(x.it.buyer)}</td><td><span class="badge track">${esc(x.r.t)}</span></td><td class="n">${x.r.inc > 0 ? "+" + usd(x.r.inc) : '<span class="muted">-</span>'}</td><td class="n">${money(x.r.pFut)}</td></tr>`).join("")}</tbody></table></div></details>
+    </article>`; }).join("") || '<p class="empty">품목을 올리면 할 일별로 나눠 드려요.</p>';
+  $("stratLead").innerHTML = `${list.length}개 묶음 · 2028년 우리가 더 내는 관세 합계 <b>+${usd(totInc)}</b>`;
+  $("sim").innerHTML = simHTML();
 }
+$("strat").addEventListener("toggle", (e) => { const d = e.target; if (d.tagName !== "DETAILS") return; if (d.open) stratOpen.add(d.dataset.sk); else stratOpen.delete(d.dataset.sk); }, true);
+$("stratSum").addEventListener("click", (e) => { const a = e.target.closest("[data-jump]"); if (!a) return; e.preventDefault(); const el = $("st-" + a.dataset.jump); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
 $("strat").addEventListener("click", (e) => {
   const b = e.target.closest("[data-sgo]"); if (!b) return;
   const rows = S.items.map((it) => ({ it, r: calc(it) })).filter((x) => stratKey(x.it, x.r) === b.dataset.sk);
   if (b.dataset.sgo === "neg") { const by = {}; rows.forEach((x) => { by[x.it.buyer] = (by[x.it.buyer] || 0) + x.r.inc; }); const top = Object.entries(by).sort((a, c) => c[1] - a[1])[0]; if (top) S.buyer = top[0]; save(); location.hash = "negotiate"; renderAll(); window.scrollTo(0, 0); }
-  else if (b.dataset.sgo === "sim") { if (rows[0]) { S.strat = { id: rows[0].it.id }; $("sim").innerHTML = simHTML(); } $("simH").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+  else if (b.dataset.sgo === "sim") { if (rows[0]) { S.strat = { id: rows[0].it.id }; $("sim").innerHTML = simHTML(); } $("simPanel").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
   else if (b.dataset.sgo === "codes") openCodes();
   else if (b.dataset.sgo === "news") location.hash = "news";
 });
-$("strat").addEventListener("change", (e) => { if (e.target.id === "simItem") { S.strat = { id: e.target.value }; save(); $("sim").innerHTML = simHTML(); } });
-$("strat").addEventListener("input", (e) => { if (e.target.id !== "simM") return; S.strat.m = +e.target.value; save(); const v = e.target.value; const h = simHTML(); const tmp = document.createElement("div"); tmp.innerHTML = h; $("simOut").replaceWith(tmp.querySelector("#simOut")); $("simMv").textContent = v + "%"; const say = tmp.querySelector(".alt-say"); document.querySelector("#sim .alt-say").replaceWith(say); });
+$("simPanel").addEventListener("change", (e) => { if (e.target.id === "simItem") { S.strat = { id: e.target.value }; save(); $("sim").innerHTML = simHTML(); } });
+$("simPanel").addEventListener("input", (e) => { if (e.target.id !== "simM") return; S.strat.m = +e.target.value; save(); const v = e.target.value; const h = simHTML(); const tmp = document.createElement("div"); tmp.innerHTML = h; $("simOut").replaceWith(tmp.querySelector("#simOut")); $("simMv").textContent = v + "%"; const say = tmp.querySelector(".alt-say"); document.querySelector("#sim .alt-say").replaceWith(say); });
 
 /* ---------- 바이어가 다른 걸 요구하면? ---------- */
 function renderAlt() {
@@ -1284,7 +1294,7 @@ $("icsBtn").onclick = () => {
 };
 
 /* ---------- 탭 ---------- */
-const VIEWS = ["classify", "analysis", "negotiate", "news"];
+const VIEWS = ["classify", "analysis", "strategy", "negotiate", "news"];
 const currentView = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : "classify"; };
 function route() {
   const v = currentView();

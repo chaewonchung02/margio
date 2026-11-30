@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 <!-- 아이콘 (두 톤, 둥근 모서리) -->
@@ -86,7 +86,8 @@
     <nav class="tabs" id="nav" aria-label="화면">
       <a href="#classify"><i class="step-n">1</i>품목 분류</a>
       <a href="#analysis"><i class="step-n">2</i>관세 분석</a>
-      <a href="#negotiate"><i class="step-n">3</i>가격 협상</a>
+      <a href="#strategy"><i class="step-n">3</i>대응 전략</a>
+      <a href="#negotiate"><i class="step-n">4</i>가격 협상</a>
       <a href="#news" class="tab-news"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>일정·뉴스</a>
     </nav>
     <div class="acts">
@@ -154,7 +155,6 @@
     <p class="muted hint">품목을 누르면 계산 근거가 펼쳐져요 · 연간 기준, 회사가 관세를 전부 낼 때</p>
     <div class="scroll"><table class="tbl" id="anaTbl"></table></div>
   </div>
-  <div class="panel" id="strat"></div>
   <div class="panel" id="comp"></div>
   <details class="panel assume">
     <summary>세율 가정 바꾸기</summary>
@@ -166,7 +166,18 @@
   </details>
 </section>
 
-<!-- 3. 가격 협상 -->
+<!-- 3. 대응 전략 -->
+<section id="strategy" hidden>
+  <div class="sec-head"><div><h1>대응 전략</h1><p class="lead">모든 품목을 똑같이 협상할 필요는 없어요. 할 일별로 묶었으니 <b>위에서부터 차례로</b> 보세요.</p></div><span class="dday" id="stratLead"></span></div>
+  <nav class="ssum" id="stratSum" aria-label="전략 묶음 바로가기"></nav>
+  <div class="sgs" id="strat"></div>
+  <div class="panel" id="simPanel">
+    <div class="panel-head"><h2><svg class="ic" aria-hidden="true"><use href="#i-machine"/></svg>금속 15% 경계 · 설계를 바꾸면 얼마 아낄까?</h2></div>
+    <div id="sim"></div>
+  </div>
+</section>
+
+<!-- 4. 가격 협상 -->
 <section id="negotiate" hidden>
   <div class="sec-head"><div><h1>가격 협상</h1><p class="lead">바이어와 부담 기준을 고르고 비율을 바꾸면 2028년 이익이 바로 다시 계산돼요.</p></div></div>
   <div class="panel">
@@ -271,6 +282,6 @@
 <div class="scrim" id="scrim" hidden></div>
 <div class="su" id="su" hidden role="dialog" aria-modal="true" aria-label="회사 등록"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

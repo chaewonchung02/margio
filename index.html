@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 <!-- 아이콘 (두 톤, 둥근 모서리) -->
@@ -96,26 +96,25 @@
 
 <main>
 <p class="sample">예시 회사 (가상) 한빛정밀금형 · 숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요.</p>
-<ol class="journey" id="journey" aria-label="진행 단계"></ol>
+<ol class="journey" id="journey" aria-label="진행 단계" hidden></ol>
 
 <!-- 1. 품목 분류 -->
 <section id="classify">
   <div class="sec-head"><div><h1>품목 분류</h1><p class="lead">품목을 고르면 미국 <button type="button" class="term" data-term="HTS">HTS 코드</button> 후보와 판단 근거가 나와요. AI 추천은 확인해야 계산에 확정돼요.</p></div></div>
-  <div class="hero-card" id="heroC"></div>
+  <div class="hero-card slim" id="heroC"></div>
   <div class="split">
     <aside class="panel list-panel">
       <div class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="품목, 코드, 바이어 검색" aria-label="품목 검색"></div>
       <div class="chips" id="filters" role="tablist" aria-label="상태 필터"></div>
       <ul class="item-list" id="itemList"></ul>
-      <button type="button" class="btn soft wide" id="bulkBtn" style="margin:4px 0 6px"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>엑셀로 한 번에 올리기</button>
-      <button type="button" class="btn ghost wide" data-open-modal="codes" style="margin:0 0 6px"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>관세 코드표 보기 · 금형~기계 부품 32개</button>
+      <div class="list-acts"><button type="button" class="btn ghost" id="bulkBtn"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>엑셀로 올리기</button><button type="button" class="btn ghost" data-open-modal="codes"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>관세 코드표</button></div>
       <details class="add" id="addBox">
         <summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>품목 추가</summary>
         <form id="addForm" class="form">
           <label>품목명<input name="name" required placeholder="예: 냉장고 도어 사출금형"></label>
           <label>제품 설명<textarea name="desc" required placeholder="무엇을 만드는 금형인지, 재질, 방식"></textarea></label>
           <div class="two">
-            <label>한국 HS<select name="kr"><option value="">모름</option><option>8480.71-0000</option><option>8480.79-0000</option><option>8480.41-0000</option><option>8480.49-0000</option><option>8480.20-0000</option></select></label>
+            <label>한국 HS<select name="kr" id="krSel"><option value="">모름</option></select></label>
             <label>금속 무게 (%)<input name="metal" type="number" min="0" max="100" value="90"></label>
             <label>단가 (USD)<input name="price" type="number" min="0" step="100" value="50000"></label>
             <label>원가 (USD)<input name="cost" type="number" min="0" step="100" value="38000"></label>
@@ -142,7 +141,7 @@
     <button type="button" class="tcard" data-open-modal="report"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><b>한 장 요약 보고서</b><small>회의·은행 상담용으로 인쇄해요</small></button>
     <button type="button" class="tcard" data-open-modal="support"><span class="tile green"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><b>받을 수 있는 정부 지원</b><small>관세 대응 바우처 최대 5천만 원 추가</small></button>
   </div>
-  <div class="two-col"><div class="panel rank" id="topInc"></div><div class="panel rank" id="topBuyer"></div></div>
+  <div class="two-col" hidden><div class="panel rank" id="topInc"></div><div class="panel rank" id="topBuyer"></div></div>
   <div class="panel">
     <div class="panel-head"><h2>품목별 비교</h2>
       <div class="chips" id="sorts" aria-label="정렬"></div>
@@ -193,7 +192,7 @@
     <div class="skeleton" id="skel" hidden><i></i><i></i><i></i><i></i></div>
     <div id="draftBody">
       <label>제목<input id="dSubj" placeholder="초안을 만들면 여기에 나와요"></label>
-      <label>본문<textarea id="dBody" rows="12"></textarea></label>
+      <label>본문<textarea id="dBody" rows="9"></textarea></label>
       <button class="btn ghost" id="copy" type="button">복사하기</button>
     </div>
   </div>
@@ -218,6 +217,7 @@
     <div class="panel-head"><h2><svg class="ic blue" aria-hidden="true"><use href="#i-news"/></svg>관세 뉴스 클리핑</h2><div class="chips" id="newsF"></div></div>
     <p class="muted hint">11월 30일 기준 · 마지오가 고른 관세 뉴스예요. 정식 서비스에서는 매일 자동으로 모아서 알려드려요.</p>
     <div class="news" id="newsList"></div>
+    <button type="button" class="btn ghost wide" id="newsMore" style="margin-top:12px" hidden></button>
   </div>
 </section>
 <p class="foot muted">마지오는 판단을 돕는 도구예요. 실제 신고 코드와 세율은 관세사와 공식 고시로 확인하세요.</p>
@@ -261,6 +261,6 @@
 </div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

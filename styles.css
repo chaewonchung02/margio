@@ -430,3 +430,53 @@ html.big body{zoom:1.14}
 @media(max-width:900px){.cal-wrap,.news{grid-template-columns:minmax(0,1fr)}.tab-news{border-left:0;margin-left:0}}
 @media(max-width:600px){#evForm{grid-template-columns:minmax(0,1fr)}.cal-grid button{font-size:14px;border-radius:10px}}
 @media(max-width:600px){.tabs a{padding:12px 7px;font-size:14px;gap:5px}.tabs .step-n{display:none}.tab-news{padding-left:7px!important}}
+
+/* ---------- 9차: 아이콘 색 다양하게 (네모 배경은 파랑) · 화면 단순하게 ---------- */
+.tile.gray,.tile.green{background:var(--blue-soft)}
+.tile.gray .ic{opacity:.55}
+.tile:has(use[href="#i-inject"]){color:#FF7A30}
+.tile:has(use[href="#i-press"]){color:#8B5CF6}
+.tile:has(use[href="#i-bottle"]){color:#14B8A6}
+.tile:has(use[href="#i-cast"]){color:#F59E0B}
+.tile:has(use[href="#i-base"]){color:#64748B}
+.tile:has(use[href="#i-pipe"]){color:#A16207}
+.tile:has(use[href="#i-die"]){color:#EC4899}
+.tile:has(use[href="#i-bolt"]){color:#57534E}
+.tile:has(use[href="#i-valve"]){color:#16A34A}
+.tile:has(use[href="#i-pump"]){color:#0891B2}
+.tile:has(use[href="#i-bearing"]){color:#CA8A04}
+.tile:has(use[href="#i-gear"]){color:#65A30D}
+.tile:has(use[href="#i-check"]){color:#12A150}
+.tile:has(use[href="#i-chart"]){color:#F97316}
+.tile:has(use[href="#i-coin"]){color:#EAB308}
+.tile:has(use[href="#i-deal"]){color:#10B981}
+.tile:has(use[href="#i-mail"]){color:#8B5CF6}
+.tile:has(use[href="#i-spark"]){color:#7C5CFF}
+.tile:has(use[href="#i-file"]){color:#64748B}
+.tile:has(use[href="#i-gift"]){color:#EC4899}
+.tile:has(use[href="#i-sheet"]){color:#16A34A}
+.tile:has(use[href="#i-news"]){color:#F97316}
+.tile:has(use[href="#i-cal"]){color:#E8488A}
+.tile.red{background:var(--red-soft);color:var(--red)}
+
+/* 품목 목록: 한 줄 이름 + 코드, 확인 완료는 체크만 */
+.item-list .txt{min-width:0}
+.item-list .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-list button{padding:9px 10px}
+.okmark{display:grid;place-items:center;color:#12A150;flex:none}
+.okmark .ic{width:20px;height:20px}
+.list-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.list-acts .btn{min-height:40px;font-size:14px;padding:0 10px}
+
+/* 품목 분류 상단: 얇은 안내 띠 */
+.hero-card.slim{padding:14px 20px;gap:14px;flex-wrap:nowrap}
+.hero-card.slim .mascot{width:48px;height:48px}
+.hero-card.slim .who{display:none}
+.hero-card.slim .big{font-size:18px}
+.hero-card.slim .sub{font-size:14px;margin-top:2px}
+
+/* 바로 할 수 있는 일: 짧은 버튼 줄 */
+.todo-cards .tcard{padding:10px 14px;grid-template-rows:auto}
+.todo-cards .tcard .tile{grid-row:auto;width:34px;height:34px;border-radius:10px}
+.todo-cards .tcard .tile .ic{width:20px;height:20px}
+.todo-cards .tcard small{display:none}

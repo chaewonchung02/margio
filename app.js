@@ -198,8 +198,8 @@ function renderList() {
     .map(([k, l, c]) => `<button type="button" data-filter="${k}" aria-pressed="${S.filter === k}">${l} <em>${c}</em></button>`).join("");
   const list = visibleItems();
   $("itemList").innerHTML = list.length ? list.map((it) => `<li><button type="button" data-id="${esc(it.id)}" aria-current="${it.id === S.sel}">
-    ${tile(it)}<span class="txt"><span class="nm">${esc(it.name)}</span><span class="cd">${esc(it.hts)} · ${esc(it.buyer)}</span></span>
-    ${it.status === "ok" ? `<span class="badge ok">${ic("check")}확인</span>` : `<span class="badge ai">${ic("spark")}AI 추천</span>`}</button></li>`).join("")
+    ${tile(it)}<span class="txt"><span class="nm">${esc(it.name)}</span><span class="cd">${esc(it.hts)}</span></span>
+    ${it.status === "ok" ? `<span class="okmark" title="확인 완료" aria-label="확인 완료">${ic("check")}</span>` : `<span class="badge ai">AI 추천</span>`}</button></li>`).join("")
     : `<li class="empty">조건에 맞는 품목이 없어요</li>`;
 }
 function candidates(it) {
@@ -229,8 +229,8 @@ function renderDetail() {
         ${done ? '<span class="muted">계산에 사용 중</span>' : `<button type="button" class="btn ${isAi ? "" : "ghost"}" data-confirm="${esc(c.hts)}">${isAi && n > 1 ? "확인하고 다음" : "이 코드로 확인"}</button>`}</div>`;
     }).join("")}</div>
     <div class="why"><h3>${ic("spark")}${it.by === "ai" ? "AI 판단 근거" : "판단 근거 · 키워드 규칙 (AI 연결 안 됨)"}</h3><p>${esc(it.reason)}</p>
-      <div class="conf">확신도 <i><b style="width:${cf}%"></b></i> ${cf}%</div>${it.ask ? `<p class="muted" style="margin-top:8px">확인할 점 · ${esc(it.ask)}</p>` : ""}</div>
-    <div class="why"><h3>${ic("chart")}세율 규칙</h3><p>${esc(r.c.hts)}는 ${esc(r.c.src)}에 따라 <b>${esc(r.c.annex)}</b>예요. ${ruleText(r.c, it.metal)}</p>
+      <div class="conf">확신도 <i><b style="width:${cf}%"></b></i> ${cf}%</div>${it.ask ? `<p class="muted" style="margin-top:8px">확인할 점 · ${esc(it.ask)}</p>` : ""}
+    <h3 style="margin-top:14px">${ic("chart")}세율 규칙</h3><p>${esc(r.c.hts)}는 ${esc(r.c.src)}에 따라 <b>${esc(r.c.annex)}</b>예요. ${ruleText(r.c, it.metal)}</p>
       ${diff ? '<p class="muted" style="margin-top:6px">사용자가 AI 추천과 다른 코드로 확인했어요.</p>' : ""}</div>
     <div class="row"><button type="button" class="btn ghost" id="reAi">${ic("spark")}AI로 다시 판단</button></div>`;
 }
@@ -434,7 +434,7 @@ function renderHeroC() {
   $("heroC").innerHTML = `<svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg><div class="ht"><div class="who">한빛정밀금형 사장님,</div>
     ${n ? `<div class="big">확인할 품목이 <em>${n}개</em> 남았어요</div><p class="sub">AI가 고른 미국 코드를 한 번씩만 봐주세요. 확인한 코드로 관세를 계산해요.</p>`
       : `<div class="big">모든 품목 확인을 끝냈어요</div><p class="sub">이제 2028년에 관세와 이익이 어떻게 바뀌는지 볼 차례예요.</p>`}</div>
-    ${n ? `<button type="button" class="btn" data-next>다음 품목 확인 ${ic("next")}</button>` : `<a class="btn" href="#analysis">관세 분석 보기 ${ic("next")}</a>`}`;
+`;
 }
 $("heroC").addEventListener("click", (e) => { if (e.target.closest("[data-next]")) goNext(); });
 $("topBuyer").addEventListener("click", (e) => { const b = e.target.closest("[data-goB]"); if (!b) return; S.buyer = b.getAttribute("data-goB"); save(); location.hash = "negotiate"; renderNeg(); });
@@ -833,16 +833,20 @@ function renderCal() {
     : `<li class="empty">이 날은 일정이 없어요</li>`;
   const days = Math.max(0, Math.ceil((D28 - now) / 864e5)); $("dday2").innerHTML = `${ic("cal")}세율 인상까지 D-${days}`;
 }
+let newsAll = false;
 function renderNews() {
   const F = [["all", "전체"], ["232", "금형·232조"], ["301", "한미·301조"], ["sup", "지원사업"]];
   $("newsF").innerHTML = F.map(([k, l]) => `<button type="button" data-nf="${k}" aria-pressed="${S.newsF === k}">${l}</button>`).join("");
   const TAG = { "232": "금형·232조", "301": "한미·301조", sup: "지원사업" };
-  $("newsList").innerHTML = NEWS.filter((n) => S.newsF === "all" || n.tag === S.newsF).map((n, i) => `<article class="nitem ${n.hot ? "hot" : ""}">
+  const NL = NEWS.filter((n) => S.newsF === "all" || n.tag === S.newsF), more = NL.length > 4 && !newsAll;
+  $("newsMore").hidden = !more; $("newsMore").textContent = `뉴스 ${NL.length - 4}건 더 보기`;
+  $("newsList").innerHTML = (more ? NL.slice(0, 4) : NL).map((n, i) => `<article class="nitem ${n.hot ? "hot" : ""}">
     <div class="nm">${n.hot ? '<span class="badge ai">꼭 볼 뉴스</span>' : ""}<span class="cat ${n.tag === "sup" ? "s" : "t"}">${TAG[n.tag]}</span><span>${n.d.replace(/-/g, ".")} · ${esc(n.src)}</span></div>
     <h3>${esc(n.title)}</h3><p>${esc(n.sum)}</p>
     <div class="nimp"><svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg><span><b>우리 회사에는</b>${esc(n.impact)}</span></div>
     <div class="acts2"><a href="${esc(n.url)}" target="_blank" rel="noopener">원문 보기 ${ic("link")}</a><button type="button" class="link" data-nask="${NEWS.indexOf(n)}">매니저에게 더 물어보기</button></div></article>`).join("");
 }
+$("newsMore").onclick = () => { newsAll = true; renderNews(); };
 $("calPrev").onclick = () => { S.calM--; if (S.calM < 0) { S.calM = 11; S.calY--; } S.calSel = ""; save(); renderCal(); };
 $("calNext").onclick = () => { S.calM++; if (S.calM > 11) { S.calM = 0; S.calY++; } S.calSel = ""; save(); renderCal(); };
 $("calToday").onclick = () => { S.calM = -1; S.calSel = ""; save(); renderCal(); };
@@ -873,6 +877,7 @@ function route() {
 }
 function renderAll() { applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderNeg(); renderCal(); renderNews(); renderNoti(); route(); }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+$("krSel").insertAdjacentHTML("beforeend", [...new Set(CODES.map((c) => c.kr))].map((k) => `<option>${k}</option>`).join(""));
 applyBig(); renderAll();
 let firstVisit = false; try { if (!localStorage.getItem("margio-onboard")) { localStorage.setItem("margio-onboard", "1"); firstVisit = true; setTimeout(openOnboard, 600); } } catch (e) { }
 try { if (!firstVisit && !sessionStorage.getItem("margio-hello")) { sessionStorage.setItem("margio-hello", "1"); const n = notis().filter((x) => x.act).length; setTimeout(() => toast(`새 알림이 ${n}개 있어요`, "보기", () => { renderNoti(); openPanel("drawer"); }), 900); } } catch (e) { }

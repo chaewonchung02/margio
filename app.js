@@ -91,30 +91,30 @@ const GRPS = [...new Set(CODES.map((c) => c.grp))];
 const RATES0 = { "부속서 I-A": [.5, .5], "부속서 I-B": [.25, .25], "부속서 III": [.15, .25], "일반(301조)": [.125, .125] };
 const THR = .15, D28 = new Date(2028, 0, 1);
 const SAMPLE = [
-  ["자동차 범퍼 사출금형", "자동차 범퍼를 만드는 대형 플라스틱 사출금형. P20 강재, 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 180000, 140000, "Fordway Automotive (자동차부품)", 4, "ok"],
-  ["가전 하우징 사출금형", "냉장고 외장 하우징을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .90, 85000, 64000, "Whirlwind Appliance (가전)", 10, "ok"],
-  ["화장품 용기 다캐비티 사출금형", "화장품 뚜껑을 한 번에 16개 찍는 다캐비티 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .88, 60000, 44000, "Revlane Beauty Pack (화장품 용기)", 12, "ai"],
-  ["의료기기 부품 정밀 사출금형", "주사기 부품용 정밀 플라스틱 사출금형. 클린룸 대응.", "8480.71-0000", "8480.71.8045", .85, 120000, 86000, "Medtrix Devices (의료기기)", 5, "ai"],
-  ["고무 패킹 압축금형", "자동차 고무 패킹을 눌러 찍는 압축 성형 금형.", "8480.71-0000", "8480.71.8060", .93, 30000, 23000, "Fordway Automotive (자동차부품)", 15, "ok"],
-  ["PET 병 블로우 금형", "PET 생수병을 부풀려 만드는 블로우 금형.", "8480.79-0000", "8480.79.9010", .90, 45000, 33000, "Coastal Cola Bottling (음료)", 8, "ai"],
-  ["사출금형 교체용 코어·캐비티 세트", "기존 플라스틱 사출금형에 끼우는 교체용 코어·캐비티 세트.", "8480.71-0000", "8480.71.8045", .97, 8000, 5600, "Whirlwind Appliance (가전)", 40, "ai"],
-  ["알루미늄 다이캐스팅 금형", "알루미늄 하우징 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .95, 150000, 118000, "Fordway Automotive (자동차부품)", 3, "ok"],
-  ["몰드베이스", "사출금형용 몰드베이스 (금형 틀만).", "8480.20-0000", "8480.20.00", .98, 12000, 9500, "Whirlwind Appliance (가전)", 30, "ok"],
-  ["자동차 도어 프레스 금형", "자동차 도어 패널을 찍어내는 프레스(스탬핑) 금형. 금속 판재용.", "8207.30-0000", "8207.30.6095", .97, 220000, 168000, "Fordway Automotive (자동차부품)", 2, "ai"],
-  ["소형 플라스틱 부품 사출금형", "소형 가전 버튼을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .86, 25000, 18500, "Revlane Beauty Pack (화장품 용기)", 20, "ai"],
-  ["전기차 배터리 하우징 다이캐스팅 금형", "전기차 배터리 케이스를 만드는 대형 알루미늄 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .96, 260000, 205000, "Tesler EV Parts (전기차)", 2, "ok"],
-  ["전기차 도어 트림 사출금형", "전기차 실내 도어 트림을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .9, 140000, 104000, "Tesler EV Parts (전기차)", 3, "ai"],
-  ["자동차 램프 렌즈 사출금형", "헤드램프 렌즈를 만드는 고광택 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .91, 95000, 70000, "Fordway Automotive (자동차부품)", 4, "ai"],
-  ["굴착기 캐빈 패널 프레스 금형", "굴착기 운전석 철판을 찍어내는 프레스(스탬핑) 금형.", "8207.30-0000", "8207.30.6095", .98, 180000, 138000, "Caterpine Machinery (건설기계)", 2, "ai"],
-  ["금형 고정용 고장력 볼트 세트", "금형을 기계에 고정하는 M16 고장력 볼트 (합금강).", "7318.15-0000", "7318.15.80", 1, 900, 520, "Caterpine Machinery (건설기계)", 400, "ok"],
-  ["냉각수 제어 밸브 바디", "산업설비 냉각 라인용 스테인리스 밸브 바디 (가공품).", "8481.90-0000", "8481.90.9060", .95, 1200, 800, "Honeyway Controls (산업설비)", 300, "ai"],
-  ["유압 펌프 케이싱", "유압 펌프용 주철 케이싱 부품.", "8413.91-0000", "8413.91.9096", .9, 2500, 1700, "Honeyway Controls (산업설비)", 120, "ai"],
-  ["정밀 리니어 베어링 블록", "자동화 설비용 리니어 볼베어링 블록.", "8482.10-0000", "8482.10.5012", .98, 300, 190, "Honeyway Controls (산업설비)", 800, "ai"],
-  ["인슐린 펜 부품 정밀 사출금형", "인슐린 펜 외장 부품용 정밀 플라스틱 사출금형. 클린룸 대응.", "8480.71-0000", "8480.71.8045", .88, 130000, 92000, "Medtrix Devices (의료기기)", 3, "ai"],
-  ["음료 프리폼 48캐비티 사출금형", "음료용 프리폼을 한 번에 48개 찍는 플라스틱 사출금형. 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 210000, 160000, "Coastal Cola Bottling (음료)", 2, "ai"],
-  ["가전 도어 힌지 프레스 금형", "냉장고 도어 힌지 철판을 찍는 프로그레시브 프레스 금형.", "8207.30-0000", "8207.30.6095", .97, 75000, 56000, "Whirlwind Appliance (가전)", 4, "ai"]
+  ["자동차 범퍼 사출금형", "자동차 범퍼를 만드는 대형 플라스틱 사출금형. P20 강재, 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 180000, 140000, "A사 (자동차부품)", 4, "ok"],
+  ["가전 하우징 사출금형", "냉장고 외장 하우징을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .90, 85000, 64000, "B사 (가전)", 10, "ok"],
+  ["화장품 용기 다캐비티 사출금형", "화장품 뚜껑을 한 번에 16개 찍는 다캐비티 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .88, 60000, 44000, "C사 (화장품 용기)", 12, "ai"],
+  ["의료기기 부품 정밀 사출금형", "주사기 부품용 정밀 플라스틱 사출금형. 클린룸 대응.", "8480.71-0000", "8480.71.8045", .85, 120000, 86000, "D사 (의료기기)", 5, "ai"],
+  ["고무 패킹 압축금형", "자동차 고무 패킹을 눌러 찍는 압축 성형 금형.", "8480.71-0000", "8480.71.8060", .93, 30000, 23000, "A사 (자동차부품)", 15, "ok"],
+  ["PET 병 블로우 금형", "PET 생수병을 부풀려 만드는 블로우 금형.", "8480.79-0000", "8480.79.9010", .90, 45000, 33000, "E사 (음료)", 8, "ai"],
+  ["사출금형 교체용 코어·캐비티 세트", "기존 플라스틱 사출금형에 끼우는 교체용 코어·캐비티 세트.", "8480.71-0000", "8480.71.8045", .97, 8000, 5600, "B사 (가전)", 40, "ai"],
+  ["알루미늄 다이캐스팅 금형", "알루미늄 하우징 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .95, 150000, 118000, "A사 (자동차부품)", 3, "ok"],
+  ["몰드베이스", "사출금형용 몰드베이스 (금형 틀만).", "8480.20-0000", "8480.20.00", .98, 12000, 9500, "B사 (가전)", 30, "ok"],
+  ["자동차 도어 프레스 금형", "자동차 도어 패널을 찍어내는 프레스(스탬핑) 금형. 금속 판재용.", "8207.30-0000", "8207.30.6095", .97, 220000, 168000, "A사 (자동차부품)", 2, "ai"],
+  ["소형 플라스틱 부품 사출금형", "소형 가전 버튼을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .86, 25000, 18500, "C사 (화장품 용기)", 20, "ai"],
+  ["전기차 배터리 하우징 다이캐스팅 금형", "전기차 배터리 케이스를 만드는 대형 알루미늄 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .96, 260000, 205000, "F사 (전기차)", 2, "ok"],
+  ["전기차 도어 트림 사출금형", "전기차 실내 도어 트림을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .9, 140000, 104000, "F사 (전기차)", 3, "ai"],
+  ["자동차 램프 렌즈 사출금형", "헤드램프 렌즈를 만드는 고광택 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .91, 95000, 70000, "A사 (자동차부품)", 4, "ai"],
+  ["굴착기 캐빈 패널 프레스 금형", "굴착기 운전석 철판을 찍어내는 프레스(스탬핑) 금형.", "8207.30-0000", "8207.30.6095", .98, 180000, 138000, "G사 (건설기계)", 2, "ai"],
+  ["금형 고정용 고장력 볼트 세트", "금형을 기계에 고정하는 M16 고장력 볼트 (합금강).", "7318.15-0000", "7318.15.80", 1, 900, 520, "G사 (건설기계)", 400, "ok"],
+  ["냉각수 제어 밸브 바디", "산업설비 냉각 라인용 스테인리스 밸브 바디 (가공품).", "8481.90-0000", "8481.90.9060", .95, 1200, 800, "H사 (산업설비)", 300, "ai"],
+  ["유압 펌프 케이싱", "유압 펌프용 주철 케이싱 부품.", "8413.91-0000", "8413.91.9096", .9, 2500, 1700, "H사 (산업설비)", 120, "ai"],
+  ["정밀 리니어 베어링 블록", "자동화 설비용 리니어 볼베어링 블록.", "8482.10-0000", "8482.10.5012", .98, 300, 190, "H사 (산업설비)", 800, "ai"],
+  ["인슐린 펜 부품 정밀 사출금형", "인슐린 펜 외장 부품용 정밀 플라스틱 사출금형. 클린룸 대응.", "8480.71-0000", "8480.71.8045", .88, 130000, 92000, "D사 (의료기기)", 3, "ai"],
+  ["음료 프리폼 48캐비티 사출금형", "음료용 프리폼을 한 번에 48개 찍는 플라스틱 사출금형. 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 210000, 160000, "E사 (음료)", 2, "ai"],
+  ["가전 도어 힌지 프레스 금형", "냉장고 도어 힌지 철판을 찍는 프로그레시브 프레스 금형.", "8207.30-0000", "8207.30.6095", .97, 75000, 56000, "B사 (가전)", 4, "ai"]
 ];
-const DATA_VER = 2;
+const DATA_VER = 3;
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -133,9 +133,9 @@ const ruleText = (c, metal) => c.annex === "일반(301조)" ? "부속서 목록�
   : !hasThr(c) ? `${c.annex}는 금속 무게 기준 없이 전체 가격에 매겨요.`
   : `금속 무게 ${pct(metal)}${metal >= THR ? "가 기준(15%) 이상이라 부속서에 남아요." : "가 기준(15%) 미만이라 부속서에서 빠져 일반 트랙이 돼요."}`;
 const ruleShort = (c, metal) => hasThr(c) ? `금속 ${pct(metal)} ${metal >= THR ? "≥ 15% → 부속서 유지" : "< 15% → 일반 트랙"}<br>` : c.annex === "부속서 I-A" ? "I-A는 금속 무게 기준 없음<br>" : "";
-const CN = () => (S.company && S.company.name) || "한빛정밀금형";
-const CNfull = () => (S.company && S.company.name) || "(가상) 한빛정밀금형";
-const CNen = () => (S.company && (S.company.en || S.company.name)) || "Hanbit Precision Mold (sample company)";
+const CN = () => (S.company && S.company.name) || "이화정밀금형";
+const CNfull = () => (S.company && S.company.name) || "(가상) 이화정밀금형";
+const CNen = () => (S.company && (S.company.en || S.company.name)) || "Ewha Precision Mold (sample company)";
 const tile = (it) => `<span class="tile">${ic(code(it.hts).icon)}</span>`;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -185,7 +185,7 @@ const fresh = () => ({
     return { id: "s" + i, name, desc, kr, hts, aiHts: hts, metal, price, cost, buyer, qty, status, conf: status === "ok" ? .9 : r.confidence, reason: r.reason, ask: r.ask, by: "rule" };
   }),
   rates: JSON.parse(JSON.stringify(RATES0)),
-  sel: "s2", open: {}, buyer: "Whirlwind Appliance (가전)", basis: "inc", ratio: 50, filter: "all", q: "", sort: "inc", lossOnly: false, mailed: {}, notify: { rate: true, dday: true, weekly: false, voucher: false, ch: "카카오 알림톡" }, big: false, cur: "usd", fx: 1350, myEvents: [], calY: 0, calM: -1, calSel: "", newsF: "all"
+  sel: "s2", open: {}, buyer: "B사 (가전)", basis: "inc", ratio: 50, filter: "all", q: "", sort: "inc", lossOnly: false, mailed: {}, notify: { rate: true, dday: true, weekly: false, voucher: false, ch: "카카오 알림톡" }, big: false, cur: "usd", fx: 1350, myEvents: [], calY: 0, calM: -1, calSel: "", newsF: "all"
 });
 let S = fresh();
 try { const v = JSON.parse(localStorage.getItem("margio-v3") || "null"); if (v && Array.isArray(v.items)) {
@@ -193,6 +193,35 @@ try { const v = JSON.parse(localStorage.getItem("margio-v3") || "null"); if (v &
   S = { ...S, ...v }; } } catch (e) { }
 if (S.dataVer !== DATA_VER) { S.dataVer = DATA_VER; try { localStorage.setItem("margio-v3", JSON.stringify(S)); } catch (e) { } }
 const save = () => { try { localStorage.setItem("margio-v3", JSON.stringify(S)); } catch (e) { } };
+
+/* ---------- 바이어 로고 (가상 회사, 토스식 둥근 네모 + 업종 그림) ---------- */
+const BG = {
+  car: '<path d="M5 15.5l1.6-4.6A2.5 2.5 0 0 1 9 9.2h6a2.5 2.5 0 0 1 2.4 1.7l1.6 4.6v3a1 1 0 0 1-1 1h-1.2a1 1 0 0 1-1-1v-1H7.2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" fill="#fff"/><circle cx="8.3" cy="15.6" r="1.3" fill="var(--c2)"/><circle cx="15.7" cy="15.6" r="1.3" fill="var(--c2)"/><path d="M7.7 13.3l.9-2.4h6.8l.9 2.4z" fill="var(--c2)" opacity=".45"/>',
+  fridge: '<rect x="7" y="3.5" width="10" height="17" rx="2.4" fill="#fff"/><rect x="7" y="9" width="10" height="1.4" fill="var(--c2)" opacity=".5"/><rect x="9" y="5.4" width="1.4" height="2.4" rx=".7" fill="var(--c2)"/><rect x="9" y="11.8" width="1.4" height="3.4" rx=".7" fill="var(--c2)"/>',
+  beauty: '<rect x="9" y="11" width="6" height="9.5" rx="1.6" fill="#fff"/><path d="M10 11V7.2L14 4.5V11z" fill="#fff" opacity=".85"/><rect x="9" y="13.2" width="6" height="1.2" fill="var(--c2)" opacity=".45"/>',
+  medical: '<path d="M10 4.5h4v5.5h5.5v4H14v5.5h-4V14H4.5v-4H10z" fill="#fff"/>',
+  drink: '<path d="M10 3.5h4v2.2l1.8 2.4V19a1.5 1.5 0 0 1-1.5 1.5H9.7A1.5 1.5 0 0 1 8.2 19V8.1L10 5.7z" fill="#fff"/><rect x="8.2" y="11" width="7.6" height="4.2" fill="var(--c2)" opacity=".45"/>',
+  ev: '<path d="M13.2 3.5L6.5 13.2h4.6l-1.3 7.3 6.7-9.7h-4.6z" fill="#fff"/>',
+  dig: '<rect x="4" y="15" width="11" height="4.5" rx="2.2" fill="#fff"/><rect x="6" y="10.5" width="6" height="4.5" rx="1" fill="#fff"/><path d="M11.5 11.5l5-4.5 2.5 3.5-1.6 1-1.4-1.9-3.7 3.3z" fill="#fff" opacity=".9"/><path d="M17.6 11.4l2.4 1v3.2l-3-1.2z" fill="#fff"/>',
+  plant: '<path d="M4 20V11l4.5 3V11l4.5 3V8h3.5v-3.5h2.5V20z" fill="#fff"/><rect x="7" y="16.5" width="2" height="2" rx=".5" fill="var(--c2)" opacity=".5"/><rect x="11" y="16.5" width="2" height="2" rx=".5" fill="var(--c2)" opacity=".5"/>',
+  all: '<rect x="5" y="5" width="6" height="6" rx="1.8" fill="#fff"/><rect x="13" y="5" width="6" height="6" rx="1.8" fill="#fff" opacity=".75"/><rect x="5" y="13" width="6" height="6" rx="1.8" fill="#fff" opacity=".75"/><rect x="13" y="13" width="6" height="6" rx="1.8" fill="#fff" opacity=".5"/>'
+};
+const BUYERS = {
+  "A사 (자동차부품)": { c1: "#5B9DFF", c2: "#1E5BE6", g: "car", city: "미국 미시간", term: "DDP" },
+  "B사 (가전)": { c1: "#3DDC97", c2: "#0FA968", g: "fridge", city: "미국 켄터키", term: "DDP" },
+  "C사 (화장품 용기)": { c1: "#FF8DB8", c2: "#E8457F", g: "beauty", city: "미국 뉴저지", term: "FCA" },
+  "D사 (의료기기)": { c1: "#4FD8E8", c2: "#0B9DB3", g: "medical", city: "미국 미네소타", term: "DDP" },
+  "E사 (음료)": { c1: "#FFB05A", c2: "#F27A0C", g: "drink", city: "미국 조지아", term: "FOB" },
+  "F사 (전기차)": { c1: "#A48CFF", c2: "#6B4DF0", g: "ev", city: "미국 텍사스", term: "DDP" },
+  "G사 (건설기계)": { c1: "#FFD24D", c2: "#E5A500", g: "dig", city: "미국 일리노이", term: "FCA" },
+  "H사 (산업설비)": { c1: "#8C9AAE", c2: "#4E5968", g: "plant", city: "미국 노스캐롤라이나", term: "DAP" }
+};
+const splitBuyer = (b) => { const m = String(b).match(/^(.+?)\s*\((.+)\)$/); return m ? [m[1], m[2]] : [String(b), ""]; };
+function blogo(b, size = 44) {
+  const k = b === "__all" ? { c1: "#4A5468", c2: "#191F28", g: "all" } : BUYERS[b];
+  if (!k) { const n = splitBuyer(b)[0]; return `<span class="blogo" style="--c1:#B0B8C4;--c2:#8B95A1;width:${size}px;height:${size}px"><b>${esc(n.slice(0, 1))}</b></span>`; }
+  return `<span class="blogo" style="--c1:${k.c1};--c2:${k.c2};width:${size}px;height:${size}px"><svg viewBox="0 0 24 24" aria-hidden="true">${BG[k.g]}</svg></span>`;
+}
 
 /* ---------- 계산 ---------- */
 function calc(it) {
@@ -426,7 +455,8 @@ function renderNeg() {
   if (S.buyer !== "__all" && !buyers.includes(S.buyer)) S.buyer = buyers[0] || "__all";
   $("buyers").innerHTML = ["__all", ...buyers].map((b) => {
     const rows = negRows(b), inc = sum(rows, (x) => x.r.inc);
-    return `<button type="button" role="radio" data-buyer="${esc(b)}" aria-checked="${S.buyer === b}"><b>${b === "__all" ? "전체 바이어" : esc(b)}</b><small>${rows.length}개 품목 · 관세 +${usd(inc)}/년</small>${S.mailed[b] ? `<span class="badge ok" style="margin-top:6px">${ic("mail")}초안 작성</span>` : ""}</button>`;
+    const [nm, ind] = b === "__all" ? ["전체 바이어", `${buyers.length}곳`] : splitBuyer(b), meta = BUYERS[b];
+    return `<button type="button" role="radio" data-buyer="${esc(b)}" aria-checked="${S.buyer === b}">${blogo(b)}<span class="bt"><b>${esc(nm)}</b><span class="ind">${esc(ind)}</span></span><span class="foot"><span class="amt">+${usd(inc)}<em>/년</em></span><span class="cnt">${rows.length}개 품목${meta ? ` · ${esc(meta.term)}` : ""}</span></span>${S.mailed[b] ? `<span class="badge ok" style="margin-top:6px">${ic("mail")}초안 작성</span>` : ""}</button>`;
   }).join("");
   document.querySelectorAll("input[name=basis]").forEach((x) => { x.checked = x.value === S.basis; });
   const rows = negRows(), keep = keepLine(rows);
@@ -450,7 +480,7 @@ function renderNeg() {
   const keepPct = now ? prof / now : 0;
   setGauge("gN", keepPct, "지금 이익 대비");
   $("negSay").innerHTML = `${esc(S.buyer === "__all" ? "모든 바이어" : S.buyer.replace(/\s*\(.*\)/, ""))}와 ${S.basis === "inc" ? "늘어난 관세" : "관세 전체"}를 ${S.ratio}% 나누면<br>지금 이익의 <em>${pct(Math.max(0, keepPct))}</em>를 지켜요`;
-  $("negTitle").textContent = `${S.buyer === "__all" ? "전체 바이어" : S.buyer} · 2028년 기준`; $("negCnt").textContent = `${rows.length}개 품목`;
+  const bm = BUYERS[S.buyer]; $("negTitle").innerHTML = `${blogo(S.buyer, 30)}<span>${esc(S.buyer === "__all" ? "전체 바이어" : S.buyer)} · 2028년 기준${bm ? `<small class="muted" style="font-weight:500"> · ${esc(bm.city)} · ${esc(bm.term)}</small>` : ""}</span>`; $("negCnt").textContent = `${rows.length}개 품목`;
   countUp($("negHero"), prof, (v) => money(v));
   $("negDelta").textContent = `안 나눌 때보다 +${usd(prof - base)}`;
   $("r1").textContent = usd(now); countUp($("r2"), extra, (v) => usd(v) + "/년"); $("r3").textContent = pct(rev ? extra / rev : 0);
@@ -707,7 +737,7 @@ document.addEventListener("click", (e) => { const t = e.target.closest(".term");
 
 /* ---------- 엑셀로 한 번에 올리기 ---------- */
 const BULK_HEAD = ["품목명", "제품 설명", "한국 HS", "금속 무게(%)", "단가(USD)", "원가(USD)", "연간 수량", "바이어"];
-const BULK_EX = [["냉장고 도어 사출금형", "냉장고 문 손잡이용 플라스틱 사출금형", "8480.71-0000", "90", "70000", "52000", "6", "Whirlwind Appliance (가전)"], ["샴푸 용기 블로우 금형", "샴푸 병을 부풀려 만드는 금형", "8480.79-0000", "88", "40000", "30000", "5", "Revlane Beauty Pack (화장품 용기)"]];
+const BULK_EX = [["냉장고 도어 사출금형", "냉장고 문 손잡이용 플라스틱 사출금형", "8480.71-0000", "90", "70000", "52000", "6", "B사 (가전)"], ["샴푸 용기 블로우 금형", "샴푸 병을 부풀려 만드는 금형", "8480.79-0000", "88", "40000", "30000", "5", "C사 (화장품 용기)"]];
 function parseTable(txt) {
   const lines = txt.replace(/\r/g, "").split("\n").filter((l) => l.trim());
   const sep = lines[0] && lines[0].includes("\t") ? "\t" : ",";
@@ -1006,8 +1036,8 @@ function renderSu() {
   } else if (st === "name") {
     ok = !!(d.name || "").trim();
     body = `<h1>회사 이름이 뭐예요?</h1><p class="su-sub">화면과 보고서에 이 이름으로 나와요</p>
-      <input class="su-in" id="suName" autocomplete="organization" placeholder="예: 한빛정밀금형" value="${esc(d.name || "")}">
-      <label class="su-lab">영문 이름 <small>(선택 · 영어 메일에 써요)</small><input class="su-in sm" id="suEn" placeholder="예: Hanbit Precision Mold" value="${esc(d.en || "")}"></label>`;
+      <input class="su-in" id="suName" autocomplete="organization" placeholder="예: 이화정밀금형" value="${esc(d.name || "")}">
+      <label class="su-lab">영문 이름 <small>(선택 · 영어 메일에 써요)</small><input class="su-in sm" id="suEn" placeholder="예: Ewha Precision Mold" value="${esc(d.en || "")}"></label>`;
     cta = `<button type="button" class="btn wide big" data-su="next" ${ok ? "" : "disabled"}>다음</button>`;
   } else if (st === "prod") {
     ok = d.groups.length > 0;
@@ -1074,10 +1104,10 @@ $("su").addEventListener("click", (e) => {
 function renderCo() {
   const c = S.company;
   $("sampleNote").innerHTML = c ? `${esc(c.name)} · ${S.items.some((x) => /^s\d/.test(x.id)) ? '지금 보이는 품목은 예시예요 · <button type="button" class="link" data-co="up">우리 품목 올리기</button> · ' : ""}숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요.`
-    : `예시 회사 (가상) 한빛정밀금형 · 숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요. <button type="button" class="link" data-co="reg">우리 회사 등록하기</button>`;
+    : `예시 회사 (가상) 이화정밀금형 · 숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요. <button type="button" class="link" data-co="reg">우리 회사 등록하기</button>`;
   $("coBtnTx").textContent = c ? c.name : "회사 등록"; $("coBtn").classList.toggle("on", !c);
   $("coBox").innerHTML = c ? `<h3>회사 정보</h3><div class="co-card"><b>${esc(c.name)}</b><small>사업자 ${esc(bizFmt(c.biz).slice(0, 7))}***** · ${esc((c.groups || []).join(", "))}</small></div><div class="row"><button type="button" class="btn ghost" data-co="edit">고치기</button><button type="button" class="btn ghost" data-co="welcome">첫 화면 다시 보기</button></div>`
-    : `<h3>회사 정보</h3><p class="muted" style="margin:0 0 8px">지금은 예시 회사(한빛정밀금형)로 보고 있어요.</p><button type="button" class="btn wide" data-co="reg">우리 회사 등록하기</button>`;
+    : `<h3>회사 정보</h3><p class="muted" style="margin:0 0 8px">지금은 예시 회사(이화정밀금형)로 보고 있어요.</p><button type="button" class="btn wide" data-co="reg">우리 회사 등록하기</button>`;
 }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-co]"); if (!b) return; const a = b.dataset.co;
   if (a === "hdr") { closePanels(); if (S.company) openSignup(1); else openSignup(-1); }

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <!-- 아이콘 (두 톤, 둥근 모서리) -->
@@ -96,7 +96,7 @@
 </header>
 
 <main>
-<p class="sample" id="sampleNote">예시 회사 (가상) 한빛정밀금형 · 숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요.</p>
+<p class="sample" id="sampleNote">예시 회사 (가상) 이화정밀금형 · 숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요.</p>
 <ol class="journey" id="journey" aria-label="진행 단계" hidden></ol>
 
 <!-- 1. 품목 분류 -->
@@ -207,7 +207,7 @@
       <div class="cal-grid" id="calGrid" role="grid"></div>
       <div class="legend"><span><i style="background:#315CFF"></i>관세</span><span><i style="background:#1FA971"></i>지원사업</span><span><i style="background:#7A5AF8"></i>우리 할 일</span><span><i style="background:#F59E0B"></i>내 일정</span></div>
       <details class="add" id="evBox"><summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>내 일정 추가</summary>
-        <form id="evForm" class="form two"><label>날짜<input type="date" name="d" required></label><label>내용<input name="t" required placeholder="예: Fordway 단가 미팅"></label><button type="submit" class="btn">추가</button></form></details>
+        <form id="evForm" class="form two"><label>날짜<input type="date" name="d" required></label><label>내용<input name="t" required placeholder="예: A사 단가 미팅"></label><button type="submit" class="btn">추가</button></form></details>
     </div>
     <div class="panel">
       <div class="panel-head"><h2 id="evTitle">다가오는 일정</h2><div class="row" style="margin:0"><button type="button" class="link" id="evAll" hidden>전체 보기</button><button type="button" class="btn ghost" id="icsBtn">캘린더 파일 받기</button></div></div>
@@ -264,6 +264,6 @@
 <div class="scrim" id="scrim" hidden></div>
 <div class="su" id="su" hidden role="dialog" aria-modal="true" aria-label="회사 등록"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

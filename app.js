@@ -135,46 +135,32 @@ const CODES = [
 const GRPS = [...new Set(CODES.map((c) => c.grp))];
 const RATES0 = { "부속서 I-A": [.5, .5], "부속서 I-B": [.25, .25], "부속서 III": [.15, .25], "일반(301조)": [.125, .125] };
 const THR = .15, D28 = new Date(2028, 0, 1);
+/* 예시 회사: (가상) 이화정밀금형 · 직원 10명
+   - 단가 = 금형 무게(가정) × 2025년 한국→미국 kg당 실제 수출단가 (UN Comtrade, 한국 관세청 보고치)
+     848071 $19.70/kg · 848079 $22.67/kg · 848041 $11.88/kg · 848020 $2.58/kg · 820730 $11.03/kg
+   - 원가 = 단가 × 94.4% (금형 업종 평균 제조원가 78.8% + 판관비 15.6%, 2025 뿌리산업 실태조사 · 영업이익률 5.6%)
+   - 규모 = 10명 × 1인당 매출 2.43억 원(업종 평균) = 연 24억 원, 미국 비중 30%(가정)
+   - DDP 품목은 지금 관세(2026년 세율)를 이미 판매가에 얹어 받고 있다고 봐요(incl). 2028년 인상분이 새 부담이에요. */
 const SAMPLE = [
-  ["자동차 범퍼 사출금형", "자동차 범퍼를 만드는 대형 플라스틱 사출금형. P20 강재, 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 180000, 140000, "A사 (자동차부품)", 4, "ok"],
-  ["가전 하우징 사출금형", "냉장고 외장 하우징을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .90, 85000, 64000, "B사 (가전)", 10, "ok"],
-  ["화장품 용기 다캐비티 사출금형", "화장품 뚜껑을 한 번에 16개 찍는 다캐비티 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .88, 60000, 44000, "C사 (화장품 용기)", 12, "ai"],
-  ["의료기기 부품 정밀 사출금형", "주사기 부품용 정밀 플라스틱 사출금형. 클린룸 대응.", "8480.71-0000", "8480.71.8045", .85, 120000, 86000, "D사 (의료기기)", 5, "ai"],
-  ["고무 패킹 압축금형", "자동차 고무 패킹을 눌러 찍는 압축 성형 금형.", "8480.71-0000", "8480.71.8060", .93, 30000, 23000, "A사 (자동차부품)", 15, "ok"],
-  ["PET 병 블로우 금형", "PET 생수병을 부풀려 만드는 블로우 금형.", "8480.79-0000", "8480.79.9010", .90, 45000, 33000, "E사 (음료)", 8, "ai"],
-  ["사출금형 교체용 코어·캐비티 세트", "기존 플라스틱 사출금형에 끼우는 교체용 코어·캐비티 세트.", "8480.71-0000", "8480.71.8045", .97, 8000, 5600, "B사 (가전)", 40, "ai"],
-  ["알루미늄 다이캐스팅 금형", "알루미늄 하우징 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .95, 150000, 118000, "A사 (자동차부품)", 3, "ok"],
-  ["몰드베이스", "사출금형용 몰드베이스 (금형 틀만).", "8480.20-0000", "8480.20.00", .98, 12000, 9500, "B사 (가전)", 30, "ok"],
-  ["자동차 도어 프레스 금형", "자동차 도어 패널을 찍어내는 프레스(스탬핑) 금형. 금속 판재용.", "8207.30-0000", "8207.30.6095", .97, 220000, 168000, "A사 (자동차부품)", 2, "ai"],
-  ["소형 플라스틱 부품 사출금형", "소형 가전 버튼을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .86, 25000, 18500, "C사 (화장품 용기)", 20, "ai"],
-  ["전기차 배터리 하우징 다이캐스팅 금형", "전기차 배터리 케이스를 만드는 대형 알루미늄 다이캐스팅 금형. 녹인 금속을 주입.", "8480.41-0000", "8480.41.00", .96, 260000, 205000, "F사 (전기차)", 2, "ok"],
-  ["전기차 도어 트림 사출금형", "전기차 실내 도어 트림을 만드는 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .9, 140000, 104000, "F사 (전기차)", 3, "ai"],
-  ["자동차 램프 렌즈 사출금형", "헤드램프 렌즈를 만드는 고광택 플라스틱 사출금형.", "8480.71-0000", "8480.71.8045", .91, 95000, 70000, "A사 (자동차부품)", 4, "ai"],
-  ["굴착기 캐빈 패널 프레스 금형", "굴착기 운전석 철판을 찍어내는 프레스(스탬핑) 금형.", "8207.30-0000", "8207.30.6095", .98, 180000, 138000, "G사 (건설기계)", 2, "ai"],
-  ["금형 고정용 고장력 볼트 세트", "금형을 기계에 고정하는 M16 고장력 볼트 (합금강).", "7318.15-0000", "7318.15.80", 1, 900, 520, "G사 (건설기계)", 400, "ok"],
-  ["냉각수 제어 밸브 바디", "산업설비 냉각 라인용 스테인리스 밸브 바디 (가공품).", "8481.90-0000", "8481.90.9060", .95, 1200, 800, "H사 (산업설비)", 300, "ai"],
-  ["유압 펌프 케이싱", "유압 펌프용 주철 케이싱 부품.", "8413.91-0000", "8413.91.9096", .9, 2500, 1700, "H사 (산업설비)", 120, "ai"],
-  ["정밀 리니어 베어링 블록", "자동화 설비용 리니어 볼베어링 블록.", "8482.10-0000", "8482.10.5012", .98, 300, 190, "H사 (산업설비)", 800, "ai"],
-  ["인슐린 펜 부품 정밀 사출금형", "인슐린 펜 외장 부품용 정밀 플라스틱 사출금형. 클린룸 대응.", "8480.71-0000", "8480.71.8045", .88, 130000, 92000, "D사 (의료기기)", 3, "ai"],
-  ["음료 프리폼 48캐비티 사출금형", "음료용 프리폼을 한 번에 48개 찍는 플라스틱 사출금형. 핫러너 포함.", "8480.71-0000", "8480.71.8045", .92, 210000, 160000, "E사 (음료)", 2, "ai"],
-  ["가전 도어 힌지 프레스 금형", "냉장고 도어 힌지 철판을 찍는 프로그레시브 프레스 금형.", "8207.30-0000", "8207.30.6095", .97, 75000, 56000, "B사 (가전)", 4, "ai"]
+  ["가전 하우징 사출금형", "냉장고 외장 하우징을 만드는 플라스틱 사출금형. 약 5톤.", "8480.71-0000", "8480.71.8045", .90, 98509, 92993, "A사 (가전)", 2, "ok"],
+  ["화장품 용기 다캐비티 사출금형", "화장품 뚜껑을 한 번에 여러 개 찍는 다캐비티 플라스틱 사출금형. 약 1.8톤.", "8480.71-0000", "8480.71.8045", .88, 35463, 33477, "C사 (화장품·음료)", 3, "ai"],
+  ["자동차 도어 프레스 금형", "자동차 도어 패널을 찍어내는 프레스(스탬핑) 금형. 금속 판재용. 약 9톤.", "8207.30-0000", "8207.30.6095", .97, 99236, 93679, "B사 (자동차부품)", 1, "ai"],
+  ["PET 병 블로우 금형", "PET 음료병을 부풀려 만드는 블로우 금형. 약 0.9톤.", "8480.79-0000", "8480.79.9010", .90, 20404, 19261, "C사 (화장품·음료)", 2, "ai"],
+  ["알루미늄 다이캐스팅 금형", "알루미늄 하우징 다이캐스팅 금형. 녹인 금속을 주입. 약 2.5톤.", "8480.41-0000", "8480.41.00", .95, 29712, 28048, "B사 (자동차부품)", 1, "ok"],
+  ["몰드베이스", "사출금형용 몰드베이스 (금형 틀만). 약 1.2톤.", "8480.20-0000", "8480.20.00", .98, 3091, 2918, "A사 (가전)", 6, "ok"]
 ];
 const BUYERS = {
-  "A사 (자동차부품)": { c1: "#5B9DFF", c2: "#1E5BE6", g: "car", city: "미국 미시간", term: "DDP", note: "자동차 부품 회사지만 우리가 파는 건 부품을 찍는 금형(8480·8207)이에요. 그래서 자동차 232조(부품 15%)가 아니라 금속 232조 부속서가 붙어요." },
-  "B사 (가전)": { c1: "#3DDC97", c2: "#0FA968", g: "fridge", city: "미국 켄터키", term: "DDP" },
-  "C사 (화장품 용기)": { c1: "#FF8DB8", c2: "#E8457F", g: "beauty", city: "미국 뉴저지", term: "FCA" },
-  "D사 (의료기기)": { c1: "#4FD8E8", c2: "#0B9DB3", g: "medical", city: "미국 미네소타", term: "DDP" },
-  "E사 (음료)": { c1: "#FFB05A", c2: "#F27A0C", g: "drink", city: "미국 조지아", term: "FOB" },
-  "F사 (전기차)": { c1: "#A48CFF", c2: "#6B4DF0", g: "ev", city: "미국 텍사스", term: "DDP", note: "전기차 회사지만 우리가 파는 건 금형이에요. 자동차 232조가 아니라 금속 232조 부속서 III(금형)·일반 트랙(다이캐스팅 금형)으로 계산했어요." },
-  "G사 (건설기계)": { c1: "#FFD24D", c2: "#E5A500", g: "dig", city: "미국 일리노이", term: "FCA", note: "건설기계 회사지만 우리가 파는 건 금형·볼트예요. 건설·농업 기계 완제품용 부속서 I-C가 아니라 각 품목 코드대로 계산했어요." },
-  "H사 (산업설비)": { c1: "#8C9AAE", c2: "#4E5968", g: "plant", city: "미국 노스캐롤라이나", term: "DAP" }
+  "A사 (가전)": { c1: "#3DDC97", c2: "#0FA968", g: "fridge", city: "미국 켄터키", term: "DDP" },
+  "B사 (자동차부품)": { c1: "#5B9DFF", c2: "#1E5BE6", g: "car", city: "미국 미시간", term: "FCA", note: "자동차 부품 회사지만 우리가 파는 건 부품을 찍는 금형(8480·8207)이에요. 그래서 자동차 232조(부품 15%)가 아니라 금속 232조 부속서가 붙어요." },
+  "C사 (화장품·음료)": { c1: "#FF8DB8", c2: "#E8457F", g: "beauty", city: "미국 뉴저지", term: "FOB" }
 };
-const DATA_VER = 4;
+const FX0 = 1333.7; /* 2026.12.1 서울외국환중개 매매기준율 */
+const DATA_VER = 5;
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const usdx = (n) => (n < 0 ? "-" : "") + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
-const krw = (n) => { const v = Math.round(Math.abs(n) * (S.fx || 1350)), sg = n < 0 ? "-" : ""; if (v >= 1e8) { const e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return `${sg}${e}억${m ? " " + m.toLocaleString() + "만" : ""}원`; } if (v >= 1e4) return `${sg}${Math.round(v / 1e4).toLocaleString()}만원`; return `${sg}${v.toLocaleString()}원`; };
+const krw = (n) => { const v = Math.round(Math.abs(n) * (S.fx || FX0)), sg = n < 0 ? "-" : ""; if (v >= 1e8) { const e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return `${sg}${e}억${m ? " " + m.toLocaleString() + "만" : ""}원`; } if (v >= 1e4) return `${sg}${Math.round(v / 1e4).toLocaleString()}만원`; return `${sg}${v.toLocaleString()}원`; };
 const usd = (n) => (typeof S !== "undefined" && S.cur === "krw") ? krw(n) : usdx(n);
 const pct = (n) => { const v = n * 100; return (Math.abs(v % 1) > 0.05 ? v.toFixed(1) : Math.round(v)) + "%"; };
 const money = (n) => `<span class="${n < 0 ? "neg-v" : ""}">${usd(n)}</span>`;
@@ -261,14 +247,15 @@ function ruleClassify(desc, kr) {
 const fresh = () => ({
   items: SAMPLE.map(([name, desc, kr, hts, metal, price, cost, buyer, qty, status], i) => {
     const r = ruleClassify(desc, kr);
-    return { id: "s" + i, name, desc, kr, hts, aiHts: hts, metal, price, cost, buyer, qty, status, payer: (BUYERS[buyer] || {}).term === "DDP" ? "us" : "buyer", conf: null, need: r.need, reason: r.reason, ask: r.ask, by: "rule" };
+    const ddp = (BUYERS[buyer] || {}).term === "DDP";
+    return { id: "s" + i, name, desc, kr, hts, aiHts: hts, metal, price, cost, buyer, qty, status, payer: ddp ? "us" : "buyer", incl: ddp, conf: null, need: r.need, reason: r.reason, ask: r.ask, by: "rule" };
   }),
   rates: JSON.parse(JSON.stringify(RATES0)),
-  sel: "s2", open: {}, buyer: "B사 (가전)", basis: "inc", ratio: 50, filter: "all", q: "", sort: "inc", lossOnly: false, mailed: {}, notify: { rate: true, dday: true, weekly: false, voucher: false, ch: "카카오 알림톡" }, big: false, cur: "usd", fx: 1350, myEvents: [], calY: 0, calM: -1, calSel: "", newsF: "all"
+  sel: "s2", open: {}, buyer: "A사 (가전)", basis: "inc", ratio: 50, filter: "all", q: "", sort: "inc", lossOnly: false, mailed: {}, notify: { rate: true, dday: true, weekly: false, voucher: false, ch: "카카오 알림톡" }, big: false, cur: "usd", fx: FX0, fxr: { q: FX0, pre: 30, hedge: 0, hr: FX0 }, myEvents: [], calY: 0, calM: -1, calSel: "", newsF: "all"
 });
 let S = fresh();
 try { const v = JSON.parse(localStorage.getItem("margio-v3") || "null"); if (v && Array.isArray(v.items)) {
-  if ((v.dataVer || 1) < DATA_VER) { const f = fresh(), own = v.items.filter((x) => !/^s\d+$/.test(x.id)); v.items = [...f.items, ...own]; v.buyer = f.buyer; v.sel = f.sel; v.mailed = {}; v.open = {}; }
+  if ((v.dataVer || 1) < DATA_VER) { const f = fresh(), own = v.items.filter((x) => !/^s\d+$/.test(x.id)); v.items = [...f.items, ...own]; v.buyer = f.buyer; v.sel = f.sel; v.mailed = {}; v.open = {}; v.fx = f.fx; v.fxr = f.fxr; v.alt = null; }
   S = { ...S, ...v }; } } catch (e) { }
 if (S.dataVer !== DATA_VER) { S.dataVer = DATA_VER; try { localStorage.setItem("margio-v3", JSON.stringify(S)); } catch (e) { } }
 const save = () => { try { localStorage.setItem("margio-v3", JSON.stringify(S)); } catch (e) { } };
@@ -299,8 +286,9 @@ const PYL = { us: "우리 회사 부담", buyer: "바이어 부담", "": "부담
 /* c* = 미국 통관 때 붙는 관세 전체, d*·inc = 그중 우리 회사가 직접 내는 몫, p* = 우리 이익 */
 function calc(it) {
   const c = code(it.hts), t = track(c, it.metal), r = S.rates[t], py = payerOf(it), mine = py === "buyer" ? 0 : 1;
-  const K = it.price - it.cost, L = it.price * r[0], M = it.price * r[1], q = it.qty;
-  return { c, t, now: r[0], fut: r[1], K, L, M, py, mine, rev: it.price * q, cNow: L * q, cFut: M * q, cInc: (M - L) * q, dNow: L * q * mine, dFut: M * q * mine, inc: (M - L) * q * mine, pNow: (K - L * mine) * q, pFut: (K - M * mine) * q };
+  const L = it.price * r[0], M = it.price * r[1], q = it.qty, add = it.incl && mine ? L : 0, K = it.price + add - it.cost;
+  /* price = 미국 과세가격(관세 뺀 값). incl이면 지금 관세(add)를 판매가에 얹어 받는 DDP 계약 */
+  return { c, t, now: r[0], fut: r[1], K, L, M, py, mine, add, base: it.price * q, rev: (it.price + add) * q, cNow: L * q, cFut: M * q, cInc: (M - L) * q, dNow: L * q * mine, dFut: M * q * mine, inc: (M - L) * q * mine, pNow: (K - L * mine) * q, pFut: (K - M * mine) * q };
 }
 /* 적자 전환 = 지금 이익 0 이상 → 2028 이익 0 미만 (원래 적자인 품목은 빼요) */
 const newLoss = (r) => r.pNow >= 0 && r.pFut < 0;
@@ -500,7 +488,7 @@ function renderAnalysis() {
       <td class="n">${usd(r.cNow)}</td><td class="n">${usd(r.cFut)}</td><td class="n"><span class="incbar"><i><b style="width:${Math.round(r.inc / maxInc * 100)}%"></b></i>+${usd(r.inc)}</span></td><td class="n">${money(r.pNow)}</td><td class="n">${money(r.pFut)}</td></tr>`;
     const detail = open ? `<tr class="basis"><td colspan="10"><div class="calc">
       <div><h4>① 세율 판단</h4><p>${esc(it.hts)} → ${esc(r.c.annex)}<br>${ruleShort(r.c, it.metal)}지금 ${pct(r.now)} → 2028 ${pct(r.fut)}</p></div>
-      <div><h4>② 관세 계산</h4><p>${usd(it.price)} × ${it.qty}개 = ${usd(r.rev)}<br>지금 ${usd(r.rev)} × ${pct(r.now)} = ${usd(r.dNow)}<br>2028 ${usd(r.rev)} × ${pct(r.fut)} = ${usd(r.dFut)}</p></div>
+      <div><h4>② 관세 계산</h4><p>과세가격 ${usd(it.price)} × ${it.qty}개 = ${usd(r.base)}<br>지금 ${usd(r.base)} × ${pct(r.now)} = ${usd(r.cNow)}<br>2028 ${usd(r.base)} × ${pct(r.fut)} = ${usd(r.cFut)}${r.add ? `<br><small class="muted">DDP 판매가 ${usd(it.price + r.add)}에는 지금 관세 ${usd(r.add)}가 들어 있어요. 미국 과세가격은 관세를 뺀 금액이에요.</small>` : ""}</p></div>
       <div><h4>③ 이익 계산 · ${esc(PYL[r.py])}</h4><p>개당 마진 ${usd(r.K)} × ${it.qty}개 = ${usd(r.K * it.qty)}<br>${r.mine ? `지금 ${usd(r.K * it.qty)} − ${usd(r.dNow)} = ${money(r.pNow)}<br>2028 ${usd(r.K * it.qty)} − ${usd(r.dFut)} = ${money(r.pFut)}${r.py ? "" : "<br><small>관세 내는 쪽을 몰라서 우리가 낸다고 가정했어요</small>"}` : "관세는 바이어가 수입자로 내서 우리 이익에서 빼지 않아요"}<br><span class="payseg">관세 내는 쪽 ${["us", "buyer"].map((v) => `<button type="button" data-pay="${v}" data-pid="${esc(it.id)}" aria-pressed="${r.py === v}">${v === "us" ? "우리(DDP)" : "바이어"}</button>`).join("")}</span></p></div>
       </div><p class="muted" style="margin:8px 0 0">근거: ${esc(r.c.src)}${it.status !== "ok" ? " · 추천 코드라 품목 분류에서 확인이 필요해요" : ""}</p></td></tr>` : "";
     return main + detail;
@@ -540,8 +528,55 @@ function renderComp() {
     <div class="comp">${rows.map((x) => `<div class="cc ${x.me ? "me" : ""}"><div class="cn"><span class="fl" aria-hidden="true">${x.f}</span><b>${esc(x.c)}</b>${x.me ? '<span class="badge ok">우리</span>' : ""}</div>
       <div class="cr"><span><small>지금 ~ 2027</small><b>${pct(x.now)}</b></span><span class="ar">${ic("next")}</span><span><small>2028 ~</small><b class="${x.fut > kr.fut ? "hi" : ""}">${pct(x.fut)}</b></span></div>
       <small class="muted">${esc(x.why)}</small></div>`).join("")}</div>
-    <p class="muted" style="margin:10px 0 0">기본관세는 미국 HTS 일반세율 3.1%(한국·일본은 협정세율 0%) 기준이에요. 2028년은 '기본관세 + 25%'로 본 로펌 해석을 따랐어요. 중국산은 301조 중국 관세가 따로 붙어서 이 표보다 훨씬 높아요. 실제 신고 전 관세사 확인이 필요해요.</p>`;
+    <p class="muted" style="margin:10px 0 0">기본관세는 미국 HTS 일반세율 3.1%(한국·일본은 협정세율 0%) 기준이에요. 2028년 세율은 포고문이 '25%'를 직접 쓰지 않고 다른 조항 세율을 가리켜서 해석이 두 가지예요. 이 표는 '기본관세 + 25%'(로펌 해석), 우리 회사 계산은 '합산 25%'로 봤어요. 한국 금형은 한미 FTA로 기본관세가 0%라 어느 쪽이든 우리 회사 결과는 같아요. 중국산은 301조 중국 관세가 따로 붙어서 이 표보다 훨씬 높아요. 실제 신고 전 관세사 확인이 필요해요.</p>`;
 }
+
+/* ---------- 환율 리스크 (원가는 원화, 매출·관세는 달러) ---------- */
+/* 원가: 견적(계약) 때 환율로 원화가 정해짐 / 선금: 받은 날(=계약일) 환율로 고정 / 헤지: 선물환·환변동보험 환율로 고정 / 나머지 매출과 DDP 관세: 그날 환율 */
+const won = (v) => krw(v / (S.fx || FX0));
+function fxCalc(fx) {
+  const F = S.fxr || (S.fxr = { q: FX0, pre: 30, hedge: 0, hr: FX0 }), x = fx || S.fx || FX0, pre = F.pre / 100, h = F.hedge / 100;
+  const rows = S.items.map((it) => ({ it, r: calc(it) }));
+  const cost = sum(rows, (o) => o.it.cost * o.it.qty), rev28 = sum(rows, (o) => o.r.rev), duty28 = sum(rows, (o) => o.r.dFut);
+  const locked = rev28 * (pre * F.q + (1 - pre) * h * F.hr), open = rev28 * (1 - pre) * (1 - h) - duty28, costW = cost * F.q;
+  const prof = (z) => locked + open * z - costW;
+  const be = open > 0 ? (costW - locked) / open : 0;
+  return { x, rev28, cost, duty28, locked, open, costW, prof, be, room: be > 0 ? x / be - 1 : 1, p: prof(x) };
+}
+function renderFx() {
+  const F = S.fxr || (S.fxr = { q: FX0, pre: 30, hedge: 0, hr: FX0 }), f = fxCalc();
+  const tone = f.room < 0 ? "red" : f.room < .03 ? "warn" : "ok", say = f.room < 0 ? "지금 환율이면 2028년 미국 사업이 적자예요" : f.room < .03 ? "원화가 조금만 더 강해져도 적자예요" : "아직 여유가 있어요";
+  const rows = [-.1, -.05, 0, .05, .1].map((d) => { const z = f.x * (1 + d), p = f.prof(z); return `<tr><td>${d > 0 ? "+" : ""}${Math.round(d * 100)}%</td><td class="n">${Math.round(z).toLocaleString()}원</td><td class="n ${p < 0 ? "neg-v" : ""}">${won(p)}</td><td class="n">${f.rev28 ? pct(p / (f.rev28 * z)) : "-"}</td></tr>`; }).join("");
+  $("fxr").innerHTML = `<div class="panel-head"><h2>${ic("chart")}환율 리스크 · 2028년 기준</h2><span class="muted">원가는 원화, 매출과 관세는 달러</span></div>
+    <p class="muted hint">금형 원가(인건비·소재비)는 계약 때 원화로 정해지는데, 돈은 달러로 나중에 들어와요. 원화가 강해지면 같은 달러를 받아도 이익이 줄어요.</p>
+    <div class="alt-out" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><div><small>미국 사업 손익분기 환율</small><b>${f.be > 0 ? Math.round(f.be).toLocaleString() + "원" : "-"}</b></div><div><small>지금 환율 (1달러)</small><b>${f.x.toLocaleString()}원<em> · 손익분기까지 ${f.be > 0 ? (f.room >= 0 ? "" : "−") + pct(Math.abs(f.room)) : "-"}</em></b></div><div><small>2028 영업이익 (지금 환율)</small><b class="${f.p < 0 ? "neg-v" : ""}">${won(f.p)}</b></div></div>
+    <p class="alt-say"><span class="badge ${tone === "red" ? "red" : tone === "warn" ? "track" : "ok"}">${say}</span> 원화가 손익분기보다 강해지면(환율이 내려가면) 관세를 빼고 남는 이익이 사라져요.</p>
+    <div class="alt-in"><label>견적·계약 때 환율 (원가 기준)<input id="fxQ" type="number" step="0.1" min="500" value="${F.q}"></label>
+      <label>선금 비율 (%)<input id="fxPre" type="number" step="5" min="0" max="100" value="${F.pre}"></label>
+      <label>헤지 비율 (%) · 선물환·환변동보험<input id="fxH" type="number" step="10" min="0" max="100" value="${F.hedge}"></label>
+      <label>헤지 환율<input id="fxHr" type="number" step="0.1" min="500" value="${F.hr}"></label></div>
+    <div class="row" style="margin:6px 0 12px"><button type="button" class="btn ghost" id="fxLive">최신 환율 불러오기</button><span class="muted" id="fxLiveMsg">기본값: 2026.12.1 매매기준율 1,333.70원 (서울외국환중개)</span></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>지금 대비 환율</th><th class="n">환율</th><th class="n">2028 영업이익</th><th class="n">이익률</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <details style="margin-top:12px"><summary>환율은 언제 기준이에요? · 계약서마다 달라요</summary>
+      <ul class="muted" style="margin:8px 0 0;padding-left:18px;line-height:1.7">
+        <li><b>원가</b>: 견적·계약 때 원화로 정해져요 → 위 '견적·계약 때 환율'</li>
+        <li><b>실제로 손에 쥐는 돈</b>: 선금·중도금·잔금이 들어온 날 환율이에요. 금형은 보통 나눠 받아요 → '선금 비율'만큼은 계약 때 환율로 고정</li>
+        <li><b>회계 매출</b>: 물건 통제가 넘어가는 날(FOB·FCA는 보통 선적일) 환율, 미리 받은 선수금은 받은 날 환율 그대로예요(K-IFRS 1115·1021). 차이는 외환차손익</li>
+        <li><b>미국 관세</b>: 달러 송장이면 환율 영향이 없어요. 원화 송장이면 미국 세관이 수출일 기준 뉴욕 연준 환율로 바꿔요(19 CFR 159). DDP로 우리가 관세를 내면 낸 날 환율로 원화 부담이 정해져요</li>
+      </ul>
+      <p class="muted" style="margin:8px 0 0"><b>대응</b> ① 계약서에 기준 환율을 적고 ±5% 넘게 움직이면 단가를 다시 정하는 조항 ② 선금 비율 높이기 ③ 선물환·환변동보험으로 미래 입금분 고정. 실제 손익은 바이어별 결제 일정에 따라 달라요.</p></details>`;
+}
+$("fxr").addEventListener("change", (e) => {
+  const F = S.fxr, v = +e.target.value, id = e.target.id;
+  if (id === "fxQ") F.q = Math.max(500, v || FX0); else if (id === "fxPre") F.pre = Math.min(100, Math.max(0, v || 0)); else if (id === "fxH") F.hedge = Math.min(100, Math.max(0, v || 0)); else if (id === "fxHr") F.hr = Math.max(500, v || FX0); else return;
+  save(); renderFx(); renderNoti();
+});
+$("fxr").addEventListener("click", async (e) => {
+  if (e.target.id !== "fxLive") return;
+  try { const r = await fetch("https://open.er-api.com/v6/latest/USD"), j = await r.json(), k = j && j.rates && j.rates.KRW; if (!k) throw 0;
+    S.fx = Math.round(k * 100) / 100; save(); renderAll(); toast(`최신 환율로 바꿨어요 · 1달러 = ${S.fx.toLocaleString()}원`);
+  } catch (err) { toast("지금은 환율을 불러올 수 없어요. '세율 가정 바꾸기'에서 직접 넣어 주세요"); }
+});
 
 /* ---------- 품목별 대응 전략 (2028년 기준 분기) ---------- */
 const STRAT = [
@@ -608,16 +643,16 @@ $("simPanel").addEventListener("input", (e) => { if (e.target.id !== "simM") ret
 /* ---------- 바이어가 다른 걸 요구하면? ---------- */
 function renderAlt() {
   const rows = negRows(), rev = sum(rows, (x) => x.r.rev), dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut), extra = sum(rows, (x) => x.extra);
-  S.alt = S.alt || { tab: "pay", days: 60, rate: 6 };
+  S.alt = S.alt || { tab: "pay", days: 60, rate: 4.63 };
   const a = S.alt, bm = BUYERS[S.buyer], who = S.buyer === "__all" ? "모든 바이어" : S.buyer.replace(/\s*\(.*\)/, "");
   let body = "";
   if (a.tab === "pay") {
     const cost = rev * (a.rate / 100) * (a.days / 365), eq = dFut ? cost / dFut : 0;
     body = `<div class="alt-in"><label>늘려 달라는 결제기일<select id="altDays">${[30, 60, 90, 120].map((d) => `<option value="${d}" ${a.days === d ? "selected" : ""}>${d}일 더</option>`).join("")}</select></label>
-      <label>우리 회사 대출 금리 (연 %)<input id="altRate" type="number" min="0" max="20" step="0.5" value="${a.rate}"></label></div>
+      <label>우리 회사 대출 금리 (연 %)<input id="altRate" type="number" min="0" max="20" step="0.01" value="${a.rate}"></label></div>
       <div class="alt-out"><div><small>돈이 늦게 들어와 생기는 이자 비용</small><b>${usd(cost)}<em>/년</em></b></div><div><small>2028년 관세로 치면</small><b>${pct(eq)}<em>를 우리가 더 떠안는 셈</em></b></div></div>
       <p class="alt-say">${esc(who)}가 관세를 나누는 대신 결제기일을 ${a.days}일 늘려 달라고 하면, 1년에 ${usd(cost)}만큼 손해예요.${extra > 0 ? ` 바이어가 관세를 ${S.ratio}% 나눠 주면 우리는 ${usd(extra)}를 받는데, 연장은 오히려 ${usd(cost)}를 내는 셈이라 차이가 ${usd(extra + cost)}예요. 연장을 받아들이더라도 단가 조정과 묶어서 협상하세요.` : ""}</p>
-      <p class="muted">연 매출 ${usd(rev)} × 금리 ${a.rate}% × ${a.days}/365일로 계산했어요. 실제로는 바이어 신용, 무역보험 한도도 함께 봐야 해요.</p>`;
+      <p class="muted">연 매출 ${usd(rev)} × 금리 ${a.rate}% × ${a.days}/365일로 계산했어요. 기본 금리 4.63%는 한국은행 2026년 9월 중소기업 대출금리(신규취급)예요. 실제로는 바이어 신용, 무역보험 한도도 함께 봐야 해요.</p>`;
   } else {
     const disc = dNow, newRev = rev - disc, r28 = rev ? dFut / rev : 0, buyerCost = newRev * (1 + r28), up = rev ? buyerCost / rev - 1 : 0;
     const now = sum(rows, (x) => x.r.pNow);
@@ -778,6 +813,7 @@ function notis() {
   return [
     { icon: "cal", t: `세율 인상까지 D-${days}`, s: "2028년 1월 1일부터 부속서 III 금형이 15% → 25%로 올라요", when: "오늘", go: "analysis", act: true },
     loss.length && { icon: "alert", tone: "red", t: `적자로 바뀌는 품목 ${loss.length}개`, s: loss.map((x) => x.it.name).join(", "), when: "오늘", go: "analysis", act: true },
+    (() => { const f = fxCalc(); return f.be > 0 && f.room < .03 && { icon: "alert", tone: f.room < 0 ? "red" : "", t: f.room < 0 ? `환율이 손익분기(${Math.round(f.be).toLocaleString()}원) 아래예요` : `환율이 손익분기까지 ${pct(f.room)} 남았어요`, s: `지금 1달러 = ${S.fx.toLocaleString()}원 · 2028년 기준 미국 사업 손익분기 ${Math.round(f.be).toLocaleString()}원`, when: "오늘", go: "analysis", act: true }; })(),
     pend.length && { icon: "spark", t: `코드 확인 전 품목 ${pend.length}개`, s: "확인하면 관세 계산이 확정돼요", when: "오늘", go: "classify", act: true },
     buyers.length && { icon: "deal", t: `협상 메일을 아직 안 쓴 바이어 ${buyers.length}곳`, s: buyers.join(", "), when: "오늘", go: "negotiate", act: true },
     ...allEvents().filter((e) => e.d && e.d >= ymd(new Date()) && dday(e.d) <= 31).map((e) => ({ icon: "cal", tone: e.cat === "s" ? "green" : "", t: `${e.t} · D-${dday(e.d)}`, s: e.s || "", when: e.d.slice(5).replace("-", "/"), go: "news", act: true })),
@@ -845,7 +881,7 @@ function faq(q) {
   if (/뉴스|소식|기사/.test(t)) return { text: `최근 관세 소식 중에 사장님 회사에 중요한 건 이거예요.\n${NEWS.filter((n) => n.hot).map((n) => `· ${n.d.slice(5).replace("-", "/")} ${n.title}\n  → ${n.impact}`).join("\n")}\n자세한 건 일정·뉴스 화면에서 볼 수 있어요.`, go: "news" };
   if (/일정|언제까지|마감|캘린더|달력/.test(t)) { const up = allEvents().filter((e) => e.d && e.d >= ymd(new Date())).slice(0, 4); return { text: `다가오는 주요 일정이에요.\n${up.map((e) => `· ${e.d.replace(/-/g, ".")} ${e.t} (D-${dday(e.d)})`).join("\n")}\n일정·뉴스 화면에서 구글 캘린더에 바로 넣을 수 있어요.`, go: "news" }; }
   if (/지원|바우처|정부|보조|도움/.test(t)) return { text: "중기부 수출바우처에 관세 대응 패키지가 합쳐져 있어요. 관세 피해 컨설팅, 대체 공급망 찾기 같은 서비스를 쓸 수 있고, 관세 대응 패키지를 쓰면 기업당 최대 5천만 원까지 한도를 더 받을 수 있어요.\n2026년 사용 기간은 11월 30일까지라, 2027년 공고가 나오면 알려드릴게요. 관세 분석 화면의 '받을 수 있는 정부 지원'에서 자세히 볼 수 있어요.", go: "analysis" };
-  if (/환율|원화|원으로/.test(t)) return { text: `위쪽의 '원' 버튼을 누르면 모든 금액을 원화로 바꿔서 보여드려요. 지금은 1달러 = ${(S.fx || 1350).toLocaleString()}원으로 계산해요. 환율은 관세 분석 화면 맨 아래 '세율 가정 바꾸기'에서 바꿀 수 있어요.`, go: "analysis" };
+  if (/환율|원화|원으로/.test(t)) return { text: `위쪽의 '원' 버튼을 누르면 모든 금액을 원화로 바꿔서 보여드려요. 지금은 1달러 = ${(S.fx || FX0).toLocaleString()}원으로 계산해요. 환율은 관세 분석 화면 맨 아래 '세율 가정 바꾸기'에서 바꿀 수 있어요.\n원가는 원화라서 원화가 강해지면 이익이 줄어요. 관세 분석 화면 '환율 리스크'에서 손익분기 환율을 볼 수 있어요.`, go: "analysis" };
   if (/볼트|너트|밸브|펌프|베어링|기어|커플링|프레스|다른품목|코드표/.test(t)) return { text: "금형 말고도 프레스 금형, 볼트·너트, 밸브, 펌프, 베어링, 기어까지 관세 코드표에 넣어 뒀어요.\n· 볼트·너트(7318)는 부속서 I-A라 지금도 50%예요.\n· 밸브·펌프 부품, 베어링, 기어 일부는 부속서 I-B(25%)예요.\n· 프레스 금형(8207.30)과 축 커플링 일부는 부속서 III라 2028년에 15% → 25%로 올라요.\n품목 분류 화면의 '관세 코드표 보기'에서 다 볼 수 있어요.", go: "classify" };
   if (/FTA|겹|중복|상호관세|같이/.test(t)) return { text: "232조 관세는 한미 FTA와 따로 붙어요. FTA로 기본 관세가 0%여도 232조 관세는 그대로 내요.\n대신 232조가 붙는 철강·금속 제품에는 상호관세가 겹쳐서 붙지 않아요. 한 물건에는 232조 세율이 하나만 적용돼요.\n자세한 건 관세사와 한 번 더 확인해 주세요.", go: "classify" };
   if (/HTS|코드|분류|HS/i.test(t)) return { text: "HTS 코드는 미국이 물건마다 붙이는 10자리 번호예요. 이 번호로 관세가 정해져요.\n한국은 사출·압축 금형을 8480.71-0000 하나로 신고하지만, 미국은 여러 줄로 나누고 줄마다 관세가 달라요. 그래서 마지오가 제품 설명을 보고 미국 코드를 골라드리고, 사장님이 확인하시면 돼요.", go: "classify" };
@@ -921,7 +957,7 @@ $("micBtn").onclick = () => {
 function applyCur() { document.querySelectorAll("[data-cur]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cur === S.cur))); $("fx").value = S.fx; }
 document.querySelector(".cur").addEventListener("click", (e) => { const b = e.target.closest("[data-cur]"); if (!b || b.dataset.cur === S.cur) return; S.cur = b.dataset.cur; save();
   document.querySelectorAll("[data-v]").forEach((el) => el.removeAttribute("data-v")); renderAll(); toast(S.cur === "krw" ? `원화로 보여드려요 · 1달러 = ${S.fx.toLocaleString()}원` : "달러로 보여드려요"); });
-$("fx").addEventListener("change", (e) => { S.fx = Math.max(500, +e.target.value || 1350); save(); renderAll(); toast(`환율을 1달러 = ${S.fx.toLocaleString()}원으로 바꿨어요`); });
+$("fx").addEventListener("change", (e) => { S.fx = Math.max(500, +e.target.value || FX0); save(); renderAll(); toast(`환율을 1달러 = ${S.fx.toLocaleString()}원으로 바꿨어요`); });
 
 /* ---------- 공통 모달 ---------- */
 function openModal(title, sub, icon, html, tone = "") {
@@ -1302,7 +1338,7 @@ function route() {
   document.querySelectorAll("#nav a").forEach((a) => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   renderJourney(v); renderCta(v);
 }
-function renderAll() { applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderStrat(); renderComp(); renderNeg(); renderAlt(); renderCal(); renderNews(); renderNoti(); route(); }
+function renderAll() { applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderStrat(); renderComp(); renderFx(); renderNeg(); renderAlt(); renderCal(); renderNews(); renderNoti(); route(); }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 $("krSel").insertAdjacentHTML("beforeend", [...new Set(CODES.map((c) => c.kr))].map((k) => `<option>${k}</option>`).join(""));
 applyBig(); renderAll();
@@ -1413,7 +1449,7 @@ $("su").addEventListener("click", (e) => {
 function renderCo() {
   const c = S.company;
   $("sampleNote").innerHTML = c ? `${esc(c.name)} · ${S.items.some((x) => /^s\d/.test(x.id)) ? '지금 보이는 품목은 예시예요 · <button type="button" class="link" data-co="up">우리 품목 올리기</button> · ' : ""}숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요.`
-    : `예시 회사 (가상) 이화정밀금형 · 숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요. <button type="button" class="link" data-co="reg">우리 회사 등록하기</button>`;
+    : `예시 회사 (가상) 이화정밀금형 · 직원 10명 · 단가·원가율은 실제 통계(수출 kg당 단가, 금형 업종 평균), 회사 구성은 가정이에요. 실제 신고 전에 관세사 확인이 필요해요. <button type="button" class="link" data-co="reg">우리 회사 등록하기</button>`;
   $("coBtnTx").textContent = c ? c.name : "회사 등록"; $("coBtn").classList.toggle("on", !c);
   $("coBox").innerHTML = c ? `<h3>회사 정보</h3><div class="co-card"><b>${esc(c.name)}</b><small>사업자 ${esc(bizFmt(c.biz).slice(0, 7))}***** · ${esc((c.groups || []).join(", "))}</small></div><div class="row"><button type="button" class="btn ghost" data-co="edit">고치기</button><button type="button" class="btn ghost" data-co="welcome">첫 화면 다시 보기</button></div>`
     : `<h3>회사 정보</h3><p class="muted" style="margin:0 0 8px">지금은 예시 회사(이화정밀금형)로 보고 있어요.</p><button type="button" class="btn wide" data-co="reg">우리 회사 등록하기</button>`;

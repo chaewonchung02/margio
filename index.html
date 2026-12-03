@@ -100,7 +100,7 @@
 </header>
 
 <main>
-<p class="sample" id="sampleNote">예시 회사 (가상) 이화정밀금형 · 숫자와 2028 세율은 가정값이에요. 실제 신고 전에 관세사 확인이 필요해요.</p>
+<p class="sample" id="sampleNote">예시 회사 (가상) 이화정밀금형 · 직원 10명 · 단가·원가율은 실제 통계(수출 kg당 단가, 금형 업종 평균), 회사 구성은 가정이에요. 실제 신고 전에 관세사 확인이 필요해요.</p>
 <ol class="journey" id="journey" aria-label="진행 단계" hidden></ol>
 
 <!-- 1. 품목 분류 -->
@@ -156,12 +156,13 @@
     <div class="scroll"><table class="tbl" id="anaTbl"></table></div>
   </div>
   <div class="panel" id="comp"></div>
+  <div class="panel" id="fxr"></div>
   <details class="panel assume">
     <summary>세율 가정 바꾸기</summary>
     <div class="scroll"><table class="tbl" id="rateTbl"></table></div>
     <p class="muted">부속서 III는 기본관세 합산 15%(2027년까지, <button type="button" class="term" data-term="ntr">한국만이 아니라 정상교역국 모두</button>) → 현행 포고문대로 2028년 1월 1일부터 25%로 계산했어요. 부속서 I-A(볼트·너트 등)는 50%, I-B(밸브·펌프 부품, 베어링, 기어 등)는 25%예요. 232조 관세는 <button type="button" class="term" data-term="fta">FTA와 상관없이</button> 붙어요.</p>
     <button class="btn ghost" type="button" data-open-modal="codes">관세 코드표 보기</button>
-    <label style="max-width:260px">원화 환산 환율 (원/달러)<input id="fx" type="number" step="10" min="500"></label>
+    <label style="max-width:260px">원화 환산 환율 (원/달러)<input id="fx" type="number" step="0.1" min="500"></label>
     <button class="btn ghost" id="reset" type="button">예시 데이터로 되돌리기</button>
   </details>
 </section>
@@ -282,6 +283,6 @@
 <div class="scrim" id="scrim" hidden></div>
 <div class="su" id="su" hidden role="dialog" aria-modal="true" aria-label="회사 등록"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

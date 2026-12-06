@@ -686,7 +686,7 @@ function renderNeg() {
   document.querySelectorAll("input[name=basis]").forEach((x) => { x.checked = x.value === S.basis; });
   const rows = negRows(), keep = keepLine(rows);
   $("ratio").value = S.ratio; $("ratioV").textContent = S.ratio + "%";
-  const keepP = Math.min(100, Math.ceil(keep * 20) * 5);
+  const keepP = Math.min(100, Math.ceil(keep * 100 - 1e-9));
   $("quick").innerHTML = [[0, "0%"], [25, "25%"], [50, "50%"], ...(S.basis === "all" && keepP < 100 && ![0, 25, 50].includes(keepP) ? [[keepP, `유지선 ${keepP}%`]] : []), [100, "100%"]]
     .map(([v, l]) => `<button type="button" data-q="${v}" aria-pressed="${S.ratio === v}">${l}</button>`).join("");
   const now = sum(rows, (x) => x.r.pNow), base = sum(rows, (x) => x.r.pFut), prof = sum(rows, (x) => x.profit);

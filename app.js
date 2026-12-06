@@ -8,14 +8,14 @@ const CODES = [
   { hts: "8480.71.8045", kr: "8480.71-0000", name: "고무·플라스틱용 사출 금형", grp: "금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "inject" },
   { hts: "8480.71.8060", kr: "8480.71-0000", name: "고무·플라스틱용 압축 금형", grp: "금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "press" },
   { hts: "8480.79.9010", kr: "8480.79-0000", name: "고무·플라스틱용 블로우 금형", grp: "금형", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "bottle" },
-  { hts: "8480.41.00", kr: "8480.41-0000", name: "금속용 사출·압축 금형 (다이캐스팅)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
-  { hts: "8480.20.00", kr: "8480.20-0000", name: "몰드베이스", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "base" },
-  { hts: "8480.49.0090", kr: "8480.49-0000", name: "금속용 금형 (원심주조 외 기타)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
-  { hts: "8480.79.9090", kr: "8480.79-0000", name: "고무·플라스틱용 금형 (블로우 외 기타)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "inject" },
-  { hts: "8480.10.00", kr: "8480.10-0000", name: "금속 주조용 주형틀 (플라스크)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "base" },
-  { hts: "8480.30.00", kr: "8480.30-0000", name: "주형용 모형 (패턴)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
-  { hts: "8480.50.00", kr: "8480.50-0000", name: "유리 성형용 금형", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "bottle" },
-  { hts: "8480.60.00", kr: "8480.60-0000", name: "광물 성형용 금형 (콘크리트·세라믹)", grp: "금형", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "press" },
+  { hts: "8480.41.00", kr: "8480.41-0000", name: "금속용 사출·압축 금형 (다이캐스팅)", grp: "금형", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
+  { hts: "8480.20.00", kr: "8480.20-0000", name: "몰드베이스", grp: "금형", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "base" },
+  { hts: "8480.49.0090", kr: "8480.49-0000", name: "금속용 금형 (원심주조 외 기타)", grp: "금형", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
+  { hts: "8480.79.9090", kr: "8480.79-0000", name: "고무·플라스틱용 금형 (블로우 외 기타)", grp: "금형", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "inject" },
+  { hts: "8480.10.00", kr: "8480.10-0000", name: "금속 주조용 주형틀 (플라스크)", grp: "금형", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "base" },
+  { hts: "8480.30.00", kr: "8480.30-0000", name: "주형용 모형 (패턴)", grp: "금형", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "cast" },
+  { hts: "8480.50.00", kr: "8480.50-0000", name: "유리 성형용 금형", grp: "금형", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "bottle" },
+  { hts: "8480.60.00", kr: "8480.60-0000", name: "광물 성형용 금형 (콘크리트·세라믹)", grp: "금형", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "press" },
   { hts: "8207.30.6095", kr: "8207.30-0000", name: "프레스·스탬핑·펀칭 금형 (다이)", grp: "프레스 금형·다이", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록 (8207.30.6062도 등재)", icon: "die" },
   { hts: "8207.20.0070", kr: "8207.20-0000", name: "금속 인발·압출용 다이", grp: "프레스 금형·다이", annex: "부속서 III", src: "2026년 4월·6월 부속서 III 목록", icon: "die" },
   { hts: "7318.15.80", kr: "7318.15-0000", name: "철강 볼트·나사 (지름 6mm 이상)", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
@@ -24,10 +24,10 @@ const CODES = [
   { hts: "7318.22.00", kr: "7318.22-0000", name: "철강 와셔", grp: "볼트·너트", annex: "부속서 I-A", src: "2026년 4월 부속서 I-A 목록 (철강 파생)", icon: "bolt" },
   { hts: "8481.90.9060", kr: "8481.90-0000", name: "밸브 몸체 (바디)", grp: "밸브", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (알루미늄 파생)", icon: "valve" },
   { hts: "8481.90.9085", kr: "8481.90-0000", name: "밸브·콕 부품 (기타)", grp: "밸브", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (알루미늄 파생)", icon: "valve" },
-  { hts: "8481.80", kr: "8481.80-0000", name: "산업용 밸브 완제품", grp: "밸브", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "valve" },
+  { hts: "8481.80", kr: "8481.80-0000", name: "산업용 밸브 완제품", grp: "밸브", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "valve" },
   { hts: "8413.81.00", kr: "8413.81-0000", name: "액체용 펌프 (기타)", grp: "펌프", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "pump" },
   { hts: "8413.91.9096", kr: "8413.91-0000", name: "펌프 부품 (기타)", grp: "펌프", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "pump" },
-  { hts: "8413.70", kr: "8413.70-0000", name: "원심펌프 완제품", grp: "펌프", annex: "일반(301조)", src: "부속서 미등재 (추론, 확인 필요)", icon: "pump" },
+  { hts: "8413.70", kr: "8413.70-0000", name: "원심펌프 완제품", grp: "펌프", annex: "미검증 세율 가정", src: "부속서 미등재 (추론, 확인 필요)", icon: "pump" },
   { hts: "8482.10.5068", kr: "8482.10-0000", name: "볼베어링 (기타)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
   { hts: "8482.10.5012", kr: "8482.10-0000", name: "리니어 볼베어링", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
   { hts: "8482.99.35", kr: "8482.99-0000", name: "볼베어링 부품 (기타)", grp: "베어링", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (철강 파생)", icon: "bearing" },
@@ -133,7 +133,7 @@ const CODES = [
   { hts: "7616.99.5140", kr: "7616.99-0000", name: "알루미늄 제품 (통계 5140)", grp: "알루미늄 제품", annex: "부속서 I-B", src: "2026년 4월 부속서 I-B 목록 (알루미늄 파생)", icon: "cast" }
 ];
 const GRPS = [...new Set(CODES.map((c) => c.grp))];
-const RATES0 = { "부속서 I-A": [.5, .5], "부속서 I-B": [.25, .25], "부속서 III": [.15, .25], "일반(301조)": [.125, .125] };
+const RATES0 = { "부속서 I-A": [.5, .5], "부속서 I-B": [.25, .25], "부속서 III": [.15, .25], "미검증 세율 가정": [.125, .125] };
 const THR = .15, D28 = new Date(2028, 0, 1);
 /* 예시 회사: (가상) 이화정밀금형 · 직원 10명
    - 단가 = 금형 무게(가정) × 2025년 한국→미국 kg당 실제 수출단가 (UN Comtrade, 한국 관세청 보고치)
@@ -159,18 +159,20 @@ const DATA_VER = 5;
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const usdx = (n) => (n < 0 ? "-" : "") + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
-const krw = (n) => { const v = Math.round(Math.abs(n) * (S.fx || FX0)), sg = n < 0 ? "-" : ""; if (v >= 1e8) { const e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return `${sg}${e}억${m ? " " + m.toLocaleString() + "만" : ""}원`; } if (v >= 1e4) return `${sg}${Math.round(v / 1e4).toLocaleString()}만원`; return `${sg}${v.toLocaleString()}원`; };
+const unitUSD = (n) => Number.isFinite(n) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) : "산출 보류";
+const targetUSD = (n) => unitUSD(Math.ceil((n - 1e-9) * 100) / 100);
+const usdx = (n) => !Number.isFinite(n) ? "산출 보류" : (n < 0 ? "-" : "") + "$" + Math.round(Math.abs(n)).toLocaleString("en-US");
+const krw = (n) => { if (!Number.isFinite(n)) return "산출 보류"; const v = Math.round(Math.abs(n) * (S.fx || FX0)), sg = n < 0 ? "-" : ""; if (v >= 1e8) { const e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return `${sg}${e}억${m ? " " + m.toLocaleString() + "만" : ""}원`; } if (v >= 1e4) return `${sg}${Math.round(v / 1e4).toLocaleString()}만원`; return `${sg}${v.toLocaleString()}원`; };
 const usd = (n) => (typeof S !== "undefined" && S.cur === "krw") ? krw(n) : usdx(n);
-const pct = (n) => { const v = n * 100; return (Math.abs(v % 1) > 0.05 ? v.toFixed(1) : Math.round(v)) + "%"; };
+const pct = (n) => { if (!Number.isFinite(n)) return "산출 보류"; const v = n * 100; return (Math.abs(v % 1) > 0.05 ? v.toFixed(1) : Math.round(v)) + "%"; };
 const money = (n) => `<span class="${n < 0 ? "neg-v" : ""}">${usd(n)}</span>`;
 const ic = (name, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const code = (h) => CODES.find((c) => c.hts === h) || CODES.find((c) => c.hts === "8480.20.00");
+const code = (h) => CODES.find((c) => c.hts === h) || { hts: h || "미입력", kr: "", name: "지원 범위 밖", grp: "미지원", annex: "미지원", src: "코드·세율 확인 필요", icon: "alert", unsupported: true };
 /* 72·73·74·76류(철강·구리·알루미늄 제품)는 금속 무게 기준 없이 그대로, 그 밖의 I-B·III 물건은 금속 15% 미만이면 일반 트랙 */
 const NOTHR = /^(72|73|74|76)/;
 const hasThr = (c) => (c.annex === "부속서 III" || c.annex === "부속서 I-B") && !NOTHR.test(c.hts);
-const track = (c, metal) => hasThr(c) && metal < THR ? "일반(301조)" : c.annex;
-const ruleText = (c, metal) => c.annex === "일반(301조)" ? "부속서 목록에 없어서 일반(301조) 트랙으로 계산해요."
+const track = (c, metal) => hasThr(c) && metal < THR ? "미검증 세율 가정" : c.annex;
+const ruleText = (c, metal) => c.annex === "미검증 세율 가정" ? "부속서 미등재만으로 다른 관세가 확정되지는 않아요. 기존 12.5%는 비교용 미검증 가정으로만 유지해요."
   : !hasThr(c) ? `${c.annex}는 금속 무게 기준 없이 전체 가격에 매겨요.`
   : `금속 무게 ${fmtM(metal)}${metal >= THR ? "가 기준(15%) 이상이라 부속서에 남아요." : "가 기준(15%) 미만이라 부속서에서 빠져 일반 트랙이 돼요."}`;
 const ruleShort = (c, metal) => hasThr(c) ? `금속 ${fmtM(metal)} ${metal >= THR ? "≥ 15% → 부속서 유지" : "< 15% → 일반 트랙"}<br>` : c.annex === "부속서 I-A" ? "I-A는 금속 무게 기준 없음<br>" : "";
@@ -256,6 +258,7 @@ const fresh = () => ({
 let S = fresh();
 try { const v = JSON.parse(localStorage.getItem("margio-v3") || "null"); if (v && Array.isArray(v.items)) {
   if ((v.dataVer || 1) < DATA_VER) { const f = fresh(), own = v.items.filter((x) => !/^s\d+$/.test(x.id)); v.items = [...f.items, ...own]; v.buyer = f.buyer; v.sel = f.sel; v.mailed = {}; v.open = {}; v.fx = f.fx; v.fxr = f.fxr; v.alt = null; }
+  if (v.rates && v.rates["일반(301조)"]) { v.rates["미검증 세율 가정"] = v.rates["일반(301조)"]; delete v.rates["일반(301조)"]; }
   S = { ...S, ...v }; } } catch (e) { }
 if (S.dataVer !== DATA_VER) { S.dataVer = DATA_VER; try { localStorage.setItem("margio-v3", JSON.stringify(S)); } catch (e) { } }
 const save = () => { try { localStorage.setItem("margio-v3", JSON.stringify(S)); } catch (e) { } };
@@ -280,15 +283,40 @@ function blogo(b, size = 44) {
 }
 
 /* ---------- 계산 ---------- */
-/* 관세 내는 쪽: us(우리·DDP) / buyer(바이어가 수입자·FCA·FOB·DAP) / ""(미확인 → 우리가 낸다고 가정) */
-const payerOf = (it) => it.payer === "us" || it.payer === "buyer" ? it.payer : (S.company && (S.company.payer === "us" || S.company.payer === "buyer") ? S.company.payer : "");
+/* 관세 내는 쪽: us(우리·DDP) / buyer(바이어가 수입자·FCA·FOB·DAP) / ""(미확인 → 계산 보류) */
+const payerOf = (it) => Object.prototype.hasOwnProperty.call(it, "payer") ? (["us", "buyer"].includes(it.payer) ? it.payer : "") : (S.company && ["us", "buyer"].includes(S.company.payer) ? S.company.payer : "");
 const PYL = { us: "우리 회사 부담", buyer: "바이어 부담", "": "부담자 미확인" };
 /* c* = 미국 통관 때 붙는 관세 전체, d*·inc = 그중 우리 회사가 직접 내는 몫, p* = 우리 이익 */
+function decisionInput(it) {
+  const c = code(it.hts), t = track(c, it.metal), rates = S.rates[t] || [NaN, NaN];
+  return { sale: it.salePrice, customs: it.price, cost: it.cost, logistics: it.logistics ?? 0,
+    qty: it.qty, payer: payerOf(it), nowRate: rates[0], futureRate: rates[1],
+    passThrough: (it.indirectPct ?? 0) / 100, customsLink: it.customsLink ?? 0,
+    variableCost: it.variableCost };
+}
+function migrateContracts() {
+  S.items = S.items.map((it) => MargioEngine.migrateItem(it, (S.rates[track(code(it.hts), it.metal)] || [NaN])[0], payerOf(it)));
+  S.logicVersion = 1;
+}
+migrateContracts(); save();
 function calc(it) {
-  const c = code(it.hts), t = track(c, it.metal), r = S.rates[t], py = payerOf(it), mine = py === "buyer" ? 0 : 1;
-  const L = it.price * r[0], M = it.price * r[1], q = it.qty, add = it.incl && mine ? L : 0, K = it.price + add - it.cost;
-  /* price = 미국 과세가격(관세 뺀 값). incl이면 지금 관세(add)를 판매가에 얹어 받는 DDP 계약 */
-  return { c, t, now: r[0], fut: r[1], K, L, M, py, mine, add, base: it.price * q, rev: (it.price + add) * q, cNow: L * q, cFut: M * q, cInc: (M - L) * q, dNow: L * q * mine, dFut: M * q * mine, inc: (M - L) * q * mine, pNow: (K - L * mine) * q, pFut: (K - M * mine) * q };
+  const c = code(it.hts), t = track(c, it.metal), x = decisionInput(it), py = x.payer, mine = py === "us" ? 1 : 0;
+  const n = MargioEngine.evaluate(x, { future: false }), f = MargioEngine.evaluate(x);
+  const directFuture = MargioEngine.evaluate(x, { sale: x.sale });
+  const q = it.qty, L = x.customs * x.nowRate, M = x.customs * x.futureRate;
+  const issues = [];
+  if (!n.valid || !f.valid) issues.push("입력 누락·범위 오류: " + [...new Set([...n.errors, ...f.errors])].join(", "));
+  if (c.unsupported) issues.push("지원 범위 밖 HTS");
+  if (it.status !== "ok" || it.need) issues.push("품목 분류 미확인");
+  if (t === "미검증 세율 가정") issues.push("세율 근거 미검증");
+  if (it.priceSource === "legacy-assumption") issues.push("기존 단가에서 계약가격을 추정함");
+  const valid = n.valid && f.valid && !c.unsupported;
+  return { c, t, now: x.nowRate, fut: x.futureRate, K: x.sale - x.cost - x.logistics, L, M, py, mine,
+    add: x.sale - x.customs, sale: x.sale, futureSale: f.sale, base: x.customs * q, rev: n.revenue, futureRev: f.revenue,
+    cNow: n.duty, cFut: f.duty, cInc: f.duty - n.duty, dNow: n.sellerDuty, dFut: f.sellerDuty,
+    inc: f.sellerDuty - n.sellerDuty, indirectLoss: (x.sale - f.sale) * q,
+    pNow: n.profit, pFut: f.profit, pFutDirect: directFuture.profit, contribution: f.contribution,
+    thresholds: MargioEngine.thresholds(x), valid, issues, checked: valid && issues.length === 0 };
 }
 /* 적자 전환 = 지금 이익 0 이상 → 2028 이익 0 미만 (원래 적자인 품목은 빼요) */
 const newLoss = (r) => r.pNow >= 0 && r.pFut < 0;
@@ -298,6 +326,7 @@ const todo = () => S.items.filter((x) => x.status !== "ok");
 
 /* ---------- 공통 UI: 숫자 모션, 토스트, 하단 버튼 ---------- */
 function countUp(el, to, fmt) {
+  if (!Number.isFinite(to)) { el.textContent = "산출 보류"; delete el.dataset.v; return; }
   const from = +(el.dataset.v || 0); el.dataset.v = to;
   if (reduce || from === to) { el.innerHTML = fmt(to); return; }
   const t0 = performance.now(), dur = 600;
@@ -376,15 +405,20 @@ function renderDetail() {
   if (!it) { $("detail").innerHTML = '<p class="empty">품목을 추가해 주세요.</p>'; return; }
   S.sel = it.id;
   const r = calc(it), diff = it.status === "ok" && it.hts !== it.aiHts, n = todo().length;
-  const field = (k, label, v, step) => `<label>${label}<input data-f="${k}" type="number" step="${step}" value="${v}"></label>`;
+  const field = (k, label, v, step) => `<label>${label}<input data-f="${k}" type="number" min="0" step="${step}" value="${v}"></label>`;
   $("detail").innerHTML = `
     <div class="d-head">${tile(it)}<div>
       <h2>${esc(it.name)} ${it.status === "ok" ? `<span class="badge ok">${ic("check")}사용자 확인 완료</span>` : `<span class="badge ai">${ic("spark")}${it.by === "ai" ? "AI 추천" : "규칙 추천"} · 확인 전</span>`}</h2>
-      <p>${esc(it.desc)}</p><p class="muted">한국 HS ${esc(it.kr || "모름")} · 바이어 ${esc(it.buyer)}</p><div class="payseg">미국 관세 내는 쪽 ${[["us", "우리 (DDP)"], ["buyer", "바이어 (FCA·FOB·DAP)"], ["", "모름"]].map(([v, l]) => `<button type="button" data-pay="${v}" aria-pressed="${(it.payer || "") === v}">${l}</button>`).join("")}${payerOf(it) ? "" : `<small class="muted">모르면 우리가 낸다고 보고 계산해요</small>`}</div>${BUYERS[it.buyer] && BUYERS[it.buyer].note ? `<p class="bnote">${ic("alert")}${esc(BUYERS[it.buyer].note)}</p>` : ""}</div></div>
-    <div class="dl">${field("metal", "금속 무게 (%)", +(it.metal * 100).toFixed(2), 0.01)}${field("price", "단가 (USD)", it.price, 100)}${field("cost", "원가 (USD)", it.cost, 100)}${field("qty", "연간 수량", it.qty, 1)}</div>
+      <p>${esc(it.desc)}</p><p class="muted">한국 HS ${esc(it.kr || "모름")} · 바이어 ${esc(it.buyer)}</p><div class="payseg">미국 관세 내는 쪽 ${[["us", "우리 (DDP)"], ["buyer", "바이어 (FCA·FOB·DAP)"], ["", "모름"]].map(([v, l]) => `<button type="button" data-pay="${v}" aria-pressed="${(it.payer || "") === v}">${l}</button>`).join("")}${payerOf(it) ? "" : `<small class="muted">모르면 부담자를 확인할 때까지 손익 계산을 보류해요</small>`}</div>${BUYERS[it.buyer] && BUYERS[it.buyer].note ? `<p class="bnote">${ic("alert")}${esc(BUYERS[it.buyer].note)}</p>` : ""}</div></div>
+    <div class="dl">${field("metal", "금속 무게 (%)", +(it.metal * 100).toFixed(2), 0.01)}${field("price", "과세가격 / 개 (USD)", it.price, 0.01)}${field("salePrice", "실제 계약 판매가 / 개 (USD)", it.salePrice, 0.01)}${field("cost", "제품원가＋배부 판관비 / 개 (USD)", it.cost, 0.01)}${field("logistics", "별도 판매자 물류비 / 개 (USD)", it.logistics ?? 0, 0.01)}${field("qty", "연간 수량", it.qty, 1)}</div>
+    <p class="muted">한 행은 동일 바이어·계약조건의 연간 거래예요. 원가에 이미 포함된 물류비·관세를 중복 입력하지 마세요. 계약가격은 세율·부담자를 바꿔도 자동 변경되지 않아요.</p>
+    <div class="dl">${field("indirectPct", "바이어 추가 관세의 단가 인하 전가율 (%)", it.indirectPct ?? 0, 1)}${field("variableCost", "선택: 제품 변동비 / 개 (USD)", it.variableCost ?? "", 0.01)}
+    <label>가격 변경 시 과세가격 가정<select data-f="customsLink"><option value="0" ${!it.customsLink ? "selected" : ""}>과세가격 고정 (민감도 분석)</option><option value="1" ${it.customsLink === 1 ? "selected" : ""}>계약가격 증감액만큼 과세가격 변경</option></select></label></div>
+    <p class="muted">전가율은 바이어가 관세를 부담하는 거래에만 적용해요. 과세가격 가정은 법적 판정이 아니며, 실제 계약 변경 시 재확인이 필요해요. 변동비를 넣으면 공헌이익을 계산해요. 공헌이익 0 가격은 최종 최소 수용가가 아니에요.</p>
+    ${r.issues.length ? `<p class="needbox">${esc(r.issues.join(" · "))}</p>` : '<p class="muted">사용자가 확인한 입력 기준 계산 · 세관 확정 결과 아님</p>'}
     <h2 class="mini" style="margin:0">미국 HTS 후보</h2>
     <div class="cands">${candidates(it).map((c) => {
-      const t = track(c, it.metal), rr = S.rates[t], chosen = c.hts === it.hts, isAi = c.hts === it.aiHts, done = chosen && it.status === "ok";
+      const t = track(c, it.metal), rr = S.rates[t] || [NaN, NaN], chosen = c.hts === it.hts, isAi = c.hts === it.aiHts, done = chosen && it.status === "ok";
       return `<div class="cand ${chosen ? "pick" : ""}"><span class="tile ${chosen ? "" : "gray"}">${ic(c.icon)}</span>
         <div class="body"><span class="code">${esc(c.hts)}</span> ${isAi ? `<span class="badge ai">${ic("spark")}${it.by === "ai" ? "AI 추천" : "규칙 추천"}</span>` : ""} ${done ? `<span class="badge ok">${ic("check")}확인됨</span>` : ""}
           <div class="meta">${esc(c.name)} · ${esc(t)} · 지금 ${pct(rr[0])} → 2028 ${pct(rr[1])}</div></div>
@@ -409,12 +443,12 @@ $("q").addEventListener("input", (e) => { S.q = e.target.value; renderList(); })
 $("itemList").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (!b) return; S.sel = b.dataset.id; save(); renderList(); renderDetail(); });
 $("detail").addEventListener("click", async (e) => {
   const it = S.items.find((x) => x.id === S.sel); if (!it) return;
-  const pb = e.target.closest("[data-pay]"); if (pb) { it.payer = pb.dataset.pay; save(); renderAll(); toast(pb.dataset.pay ? `관세를 ${pb.dataset.pay === "us" ? "우리가" : "바이어가"} 내는 걸로 계산해요` : "관세 내는 쪽을 '모름'으로 바꿨어요. 우리가 낸다고 보고 계산해요"); return; }
+  const pb = e.target.closest("[data-pay]"); if (pb) { it.payer = pb.dataset.pay; save(); renderAll(); toast(pb.dataset.pay ? `관세를 ${pb.dataset.pay === "us" ? "우리가" : "바이어가"} 내는 걸로 계산해요` : "관세 내는 쪽을 '모름'으로 바꿨어요. 부담자를 확인할 때까지 계산을 보류해요"); return; }
   if (e.target.closest("[data-next]")) { goNext(); return; }
   const c = e.target.closest("[data-confirm]");
   if (c) {
     const prev = { hts: it.hts, status: it.status }, wasAi = c.dataset.confirm === it.aiHts;
-    it.hts = c.dataset.confirm; it.status = "ok"; save();
+    it.hts = c.dataset.confirm; it.status = "ok"; it.need = false; save();
     toast(`'${it.name}' 코드를 확인했어요`, "되돌리기", () => { Object.assign(it, prev); S.sel = it.id; save(); renderAll(); });
     if (wasAi && todo().length) goNext(); else renderAll();
     return;
@@ -429,8 +463,16 @@ $("detail").addEventListener("click", async (e) => {
 });
 $("detail").addEventListener("change", (e) => {
   const k = e.target.dataset.f; if (!k) return;
-  const it = S.items.find((x) => x.id === S.sel); const v = +e.target.value || 0;
-  it[k] = k === "metal" ? v / 100 : v; save(); renderAll();
+  const it = S.items.find((x) => x.id === S.sel); if (!it) return;
+  const raw = e.target.value, v = Number(raw);
+  if (k === "variableCost" && raw === "") { delete it.variableCost; save(); renderAll(); return; }
+  if (raw === "" || !Number.isFinite(v) || v < 0 || (["metal", "indirectPct"].includes(k) && v > 100) || (k === "qty" && (v < 1 || !Number.isInteger(v))) || (k === "variableCost" && v > it.cost) || (k === "cost" && it.variableCost != null && v < it.variableCost)) {
+    toast("0 이상 숫자를 입력하세요. 비율은 0~100%, 수량은 1 이상 정수, 변동비는 제품원가 이하여야 해요."); renderDetail(); return;
+  }
+  it[k] = k === "metal" ? v / 100 : v;
+  if (k === "salePrice") it.priceSource = "user";
+  if (k === "metal") { it.status = "ai"; }
+  save(); renderAll();
 });
 $("addForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -439,7 +481,7 @@ $("addForm").addEventListener("submit", async (e) => {
   const desc = String(f.get("desc")), kr = String(f.get("kr"));
   const o = (await aiClassify(desc, kr)) || ruleClassify(desc, kr);
   if (o.need) { btn.disabled = false; btn.innerHTML = `${ic("spark")}AI로 분류하고 추가`; toast("설명에서 금형 종류를 못 찾았어요. 사출·압축·다이캐스팅·프레스처럼 무엇을 만드는 금형인지 적어 주세요"); e.target.querySelector("textarea").focus(); return; }
-  const it = { id: "u" + Date.now(), payer: String(f.get("payer") || ""), name: String(f.get("name")), desc, kr: kr || code(o.hts).kr, hts: o.hts, aiHts: o.hts, metal: (+f.get("metal") || 0) / 100, price: +f.get("price") || 0, cost: +f.get("cost") || 0, buyer: String(f.get("buyer") || "신규 바이어"), qty: +f.get("qty") || 1, status: "ai", conf: o.confidence, reason: o.reason, ask: o.ask, by: o.by };
+  const it = { id: "u" + Date.now(), payer: String(f.get("payer") || ""), name: String(f.get("name")), desc, kr: kr || code(o.hts).kr, hts: o.hts, aiHts: o.hts, metal: (+f.get("metal") || 0) / 100, price: +f.get("price") || 0, salePrice: +f.get("salePrice"), priceSource: "user", logistics: +f.get("logistics") || 0, cost: +f.get("cost") || 0, buyer: String(f.get("buyer") || "신규 바이어"), qty: +f.get("qty") || 1, status: "ai", conf: o.confidence, reason: o.reason, ask: o.ask, by: o.by };
   S.items.push(it); S.sel = it.id; S.filter = "all"; save(); e.target.reset(); $("addBox").open = false;
   btn.disabled = false; btn.innerHTML = `${ic("spark")}AI로 분류하고 추가`; renderAll(); toast(`'${it.name}'을 추가했어요. 코드를 확인해 주세요`);
 });
@@ -451,23 +493,24 @@ function renderAnalysis() {
   const dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut), be = dFut ? 1 - dNow / dFut : 0;
   const cInc = sum(rows, (x) => x.r.cInc), cNow = sum(rows, (x) => x.r.cNow), cFut = sum(rows, (x) => x.r.cFut), unk = rows.filter((x) => !x.r.py).length;
   const days = Math.max(0, Math.ceil((D28 - new Date()) / 864e5)), pend = todo().length;
+  const indirect = sum(rows, (x) => x.r.indirectLoss), recovery = Math.max(0, now - fut);
   $("dday").innerHTML = `${ic("cal")}세율 인상까지 D-${days}`;
   if (!$("k1")) $("kpis").innerHTML = `
     <div class="kpi"><span class="tile">${ic("coin")}</span><div><div class="l">2028년 우리가 더 내는 관세 (1년)</div><div class="v" id="k1"></div><div class="s" id="k1s"></div></div></div>
     <div class="kpi"><span class="tile">${ic("chart")}</span><div><div class="l">그대로 두면 2028년 이익</div><div class="v" id="k2"></div><div class="s" id="k2s"></div></div></div>
-    <div class="kpi"><span class="tile">${ic("deal")}</span><div><div class="l">이익 유지에 필요한 바이어 부담</div><div class="v" id="k3"></div><div class="s">관세 전체 기준 · 늘어난 관세 기준이면 100%</div></div></div>`;
+    <div class="kpi"><span class="tile">${ic("deal")}</span><div><div class="l">기존 이익 회복에 필요한 순개선액</div><div class="v" id="k3"></div><div class="s">직접·간접 부담 포함 · 실제 제안가는 협상 화면에서</div></div></div>`;
   countUp($("k1"), inc, (v) => "+" + usd(v)); $("k1s").textContent = `미국 통관 전체로는 +${usd(cInc)}`;
   countUp($("k2"), fut, (v) => money(v)); $("k2s").textContent = `지금 ${usd(now)} 대비 ${pct(now ? (fut - now) / now : 0)}`;
-  countUp($("k3"), be, (v) => pct(v));
+  countUp($("k3"), recovery, (v) => usd(v));
   const loss = rows.filter((x) => newLoss(x.r)), top = rows.slice().sort((a, b) => b.r.inc - a.r.inc)[0];
   $("insights").innerHTML = `
     <div class="ins"><span class="tile ${loss.length ? "red" : "green"}">${ic(loss.length ? "alert" : "check")}</span><p><b>${loss.length ? `적자로 바뀌는 품목 ${loss.length}개` : "적자로 바뀌는 품목 없음"}</b>2028년 관세 인상 때문에</p>${loss.length ? `<button type="button" data-ins="loss">${S.lossOnly ? "전체 보기" : "모아 보기"}</button>` : ""}</div>
     <div class="ins"><span class="tile">${ic("coin")}</span><p><b>${top ? esc(top.it.name) : "-"}</b>관세가 가장 많이 늘어요 · +${top ? usd(top.r.inc) : "$0"}</p>${top ? `<button type="button" data-ins="top" data-id="${esc(top.it.id)}">근거 보기</button>` : ""}</div>
-    <div class="ins"><span class="tile ${pend ? "" : "green"}">${ic(pend ? "spark" : "check")}</span><p><b>${pend ? `코드 확인 전 ${pend}개` : "모든 코드 확인 완료"}</b>${pend ? "확인하면 숫자가 바뀔 수 있어요" : "계산이 확정됐어요"}</p>${pend ? '<button type="button" data-ins="todo">확인하기</button>' : ""}</div>`;
+    <div class="ins"><span class="tile ${pend ? "" : "green"}">${ic(pend ? "spark" : "check")}</span><p><b>${pend ? `코드 확인 전 ${pend}개` : "모든 코드 확인 완료"}</b>${pend ? "확인하면 숫자가 바뀔 수 있어요" : "코드 확인과 세율 근거 검증은 별도예요"}</p>${pend ? '<button type="button" data-ins="todo">확인하기</button>' : ""}</div>`;
   const lossAll = rows.filter((x) => newLoss(x.r));
   $("heroA").innerHTML = `<svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg><div class="ht"><div class="who">${esc(CN())} 사장님,</div>
     <div class="big">2028년부터 1년에 <em>${usd(inc)}</em>를<br>관세로 더 내요</div>
-    <p class="sub">그대로 두면 이익이 지금의 ${pct(now ? Math.max(0, fut) / now : 0)}만 남아요${lossAll.length ? ` · ${lossAll.length}개 품목은 적자로 바뀌어요` : ""}</p>${cInc - inc > 0.5 || unk ? `<p class="sub" style="margin-top:4px">미국 통관 때 늘어나는 관세는 +${usd(cInc)}예요.${cInc - inc > 0.5 ? ` 이 중 ${usd(cInc - inc)}는 바이어가 수입자로 직접 내요(FCA·FOB·DAP 품목).` : ""}${unk ? ` 관세 내는 쪽을 모르는 ${unk}개는 우리가 낸다고 보고 계산했어요.` : ""}</p>` : ""}</div>${gaugeHTML("gA")}`;
+    <p class="sub">그대로 두면 이익이 지금의 ${pct(now ? Math.max(0, fut) / now : 0)}만 남아요${lossAll.length ? ` · ${lossAll.length}개 품목은 적자로 바뀌어요` : ""}</p>${cInc - inc > 0.5 || unk ? `<p class="sub" style="margin-top:4px">미국 통관 때 늘어나는 관세는 +${usd(cInc)}예요.${cInc - inc > 0.5 ? ` 이 중 ${usd(cInc - inc)}는 바이어가 수입자로 직접 내요(FCA·FOB·DAP 품목).` : ""}${unk ? ` 부담자를 모르는 ${unk}개 때문에 합계 산출을 보류했어요.` : ""}</p>` : ""}</div>${gaugeHTML("gA")}`;
   if (!S.items.length) $("heroA").innerHTML = `<svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg><div class="ht"><div class="who">${esc(CN())} 사장님,</div><div class="big">품목을 올리면<br>2028년 영향을 계산해 드려요</div><p class="sub">품목 분류 화면에서 엑셀로 한 번에 올리거나 하나씩 추가해 주세요.</p></div><a class="btn" href="#classify">품목 올리러 가기 ${ic("next")}</a>`;
   setGauge("gA", now ? fut / now : 0, "지금 이익 대비");
   const byInc = rows.slice().sort((a, b) => b.r.inc - a.r.inc).slice(0, 5);
@@ -488,13 +531,17 @@ function renderAnalysis() {
       <td class="n">${usd(r.cNow)}</td><td class="n">${usd(r.cFut)}</td><td class="n"><span class="incbar"><i><b style="width:${Math.round(r.inc / maxInc * 100)}%"></b></i>+${usd(r.inc)}</span></td><td class="n">${money(r.pNow)}</td><td class="n">${money(r.pFut)}</td></tr>`;
     const detail = open ? `<tr class="basis"><td colspan="10"><div class="calc">
       <div><h4>① 세율 판단</h4><p>${esc(it.hts)} → ${esc(r.c.annex)}<br>${ruleShort(r.c, it.metal)}지금 ${pct(r.now)} → 2028 ${pct(r.fut)}</p></div>
-      <div><h4>② 관세 계산</h4><p>과세가격 ${usd(it.price)} × ${it.qty}개 = ${usd(r.base)}<br>지금 ${usd(r.base)} × ${pct(r.now)} = ${usd(r.cNow)}<br>2028 ${usd(r.base)} × ${pct(r.fut)} = ${usd(r.cFut)}${r.add ? `<br><small class="muted">DDP 판매가 ${usd(it.price + r.add)}에는 지금 관세 ${usd(r.add)}가 들어 있어요. 미국 과세가격은 관세를 뺀 금액이에요.</small>` : ""}</p></div>
-      <div><h4>③ 이익 계산 · ${esc(PYL[r.py])}</h4><p>개당 마진 ${usd(r.K)} × ${it.qty}개 = ${usd(r.K * it.qty)}<br>${r.mine ? `지금 ${usd(r.K * it.qty)} − ${usd(r.dNow)} = ${money(r.pNow)}<br>2028 ${usd(r.K * it.qty)} − ${usd(r.dFut)} = ${money(r.pFut)}${r.py ? "" : "<br><small>관세 내는 쪽을 몰라서 우리가 낸다고 가정했어요</small>"}` : "관세는 바이어가 수입자로 내서 우리 이익에서 빼지 않아요"}<br><span class="payseg">관세 내는 쪽 ${["us", "buyer"].map((v) => `<button type="button" data-pay="${v}" data-pid="${esc(it.id)}" aria-pressed="${r.py === v}">${v === "us" ? "우리(DDP)" : "바이어"}</button>`).join("")}</span></p></div>
+      <div><h4>② 가격과 관세</h4><p>계약 판매가 ${usd(r.sale)}/개<br>과세가격 ${usd(it.price)}/개 × ${it.qty}개<br>현재 통관 관세 ${usd(r.cNow)} → 시나리오 ${usd(r.cFut)}<br>바이어 단가 인하 요구 ${usd(r.indirectLoss)}/년</p></div>
+      <div><h4>③ 예상 거래손익</h4><p>매출 ${usd(r.futureRev)} − 제품원가 ${usd(it.cost * it.qty)} − 별도 물류비 ${usd((it.logistics || 0) * it.qty)} − 판매자 관세 ${usd(r.dFut)} = ${money(r.pFut)}<br>공헌이익: ${r.contribution === null ? "변동비 입력 필요" : usd(r.contribution)}<br>${esc(r.issues.join(" · ") || "사용자 확인 입력 기준")}</p></div>
       </div><p class="muted" style="margin:8px 0 0">근거: ${esc(r.c.src)}${it.status !== "ok" ? " · 추천 코드라 품목 분류에서 확인이 필요해요" : ""}</p></td></tr>` : "";
     return main + detail;
   }).join("") || `<tr><td colspan="10" class="empty">적자로 바뀌는 품목이 없어요</td></tr>`;
   const foot = `<tfoot><tr><td>합계${pend ? ` <span class="muted">(확인 전 ${pend}개 포함)</span>` : ""}</td><td></td><td></td><td></td><td></td><td class="n">${usd(cNow)}</td><td class="n">${usd(cFut)}</td><td class="n">+${usd(inc)}</td><td class="n">${money(now)}</td><td class="n">${money(fut)}</td></tr></tfoot>`;
   $("anaTbl").innerHTML = head + "<tbody>" + body + "</tbody>" + foot;
+  const checked = rows.filter((x) => x.r.checked), pending = rows.filter((x) => !x.r.checked), blocked = rows.filter((x) => !x.r.valid);
+  $("qualitySummary").innerHTML = `<h2>계산 범위와 간접 부담</h2><p>위 합계는 <b>가정 포함 시나리오</b>예요. 사용자 확인 입력 ${checked.length}건 / 추가 확인 ${pending.length}건 / 산출 보류 ${blocked.length}건.</p>
+    <div class="alt-out"><div><small>사용자 확인 입력만의 예상 손익 (${checked.length}건)</small><b>${checked.length ? money(sum(checked, (x) => x.r.pFut)) : "해당 없음"}</b></div><div><small>바이어 단가 인하 요구 합계</small><b>${usd(indirect)}</b></div><div><small>직접 부담만 반영한 손익</small><b>${money(sum(rows, (x) => x.r.pFutDirect))}</b></div></div>
+    <p class="muted">분류 확인은 세율의 법적 검증을 뜻하지 않아요. 미검증 세율은 기존 비교를 위한 가정값이며, 미지원 코드·부담자 미확인은 합계도 보류해요. 간접 부담은 매출에서 한 번만 차감해요.</p>`;
   $("rateTbl").innerHTML = `<thead><tr><th>트랙</th><th class="n">지금 ~ 2027 (%)</th><th class="n">2028 ~ (%)</th></tr></thead><tbody>` + Object.entries(S.rates).map(([k, v]) =>
     `<tr><td>${esc(k)}</td>${[0, 1].map((j) => `<td class="n"><input aria-label="${esc(k)} ${j ? "2028" : "지금"} 세율" data-rate="${esc(k)}" data-j="${j}" type="number" step="0.5" value="${+(v[j] * 100).toFixed(1)}"></td>`).join("")}</tr>`).join("") + "</tbody>";
 }
@@ -507,7 +554,7 @@ $("insights").addEventListener("click", (e) => {
 });
 $("sorts").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.sort) S.sort = b.dataset.sort; if (b.hasAttribute("data-loss")) S.lossOnly = !S.lossOnly; save(); renderAnalysis(); });
 $("anaTbl").addEventListener("click", (e) => { const pb = e.target.closest("[data-pay]"); if (pb) { const it = S.items.find((x) => x.id === pb.dataset.pid); if (it) { it.payer = pb.dataset.pay; save(); renderAll(); toast(`'${it.name}' 관세를 ${pb.dataset.pay === "us" ? "우리가" : "바이어가"} 내는 걸로 바꿨어요`); } return; } const b = e.target.closest("[data-open]"); if (!b) return; S.open[b.dataset.open] = !S.open[b.dataset.open]; save(); renderAnalysis(); const nb = document.querySelector(`[data-open="${CSS.escape(b.dataset.open)}"]`); if (nb) nb.focus(); });
-$("rateTbl").addEventListener("change", (e) => { const t = e.target; if (!t.dataset.rate) return; S.rates[t.dataset.rate][+t.dataset.j] = (+t.value || 0) / 100; save(); renderAll(); toast("세율 가정을 바꿨어요. 모든 계산에 반영했어요"); });
+$("rateTbl").addEventListener("change", (e) => { const t = e.target; if (!t.dataset.rate) return; if (t.value === "" || !Number.isFinite(+t.value) || +t.value < 0) { toast("세율은 0 이상 숫자여야 해요"); renderAnalysis(); return; } S.rates[t.dataset.rate][+t.dataset.j] = +t.value / 100; save(); renderAll(); toast("세율 가정을 바꿨어요. 모든 계산에 반영했어요"); });
 $("reset").onclick = () => { const old = JSON.stringify(S); S = fresh(); save(); renderAll(); toast("예시 데이터로 되돌렸어요", "취소", () => { S = JSON.parse(old); save(); renderAll(); }); };
 
 /* ---------- 경쟁국과 비교 (부속서 III 금형) ---------- */
@@ -537,30 +584,30 @@ const won = (v) => krw(v / (S.fx || FX0));
 function fxCalc(fx) {
   const F = S.fxr || (S.fxr = { q: FX0, pre: 30, hedge: 0, hr: FX0 }), x = fx || S.fx || FX0, pre = F.pre / 100, h = F.hedge / 100;
   const rows = S.items.map((it) => ({ it, r: calc(it) }));
-  const cost = sum(rows, (o) => o.it.cost * o.it.qty), rev28 = sum(rows, (o) => o.r.rev), duty28 = sum(rows, (o) => o.r.dFut);
+  const cost = sum(rows, (o) => o.it.cost * o.it.qty), rev28 = sum(rows, (o) => o.r.futureRev), duty28 = sum(rows, (o) => o.r.dFut + (o.it.logistics || 0) * o.it.qty);
   const locked = rev28 * (pre * F.q + (1 - pre) * h * F.hr), open = rev28 * (1 - pre) * (1 - h) - duty28, costW = cost * F.q;
   const prof = (z) => locked + open * z - costW;
-  const be = open > 0 ? (costW - locked) / open : 0;
+  const be = open !== 0 ? (costW - locked) / open : NaN;
   return { x, rev28, cost, duty28, locked, open, costW, prof, be, room: be > 0 ? x / be - 1 : 1, p: prof(x) };
 }
 function renderFx() {
   const F = S.fxr || (S.fxr = { q: FX0, pre: 30, hedge: 0, hr: FX0 }), f = fxCalc();
-  const tone = f.room < 0 ? "red" : f.room < .03 ? "warn" : "ok", say = f.room < 0 ? "지금 환율이면 2028년 미국 사업이 적자예요" : f.room < .03 ? "원화가 조금만 더 강해져도 적자예요" : "아직 여유가 있어요";
+  const tone = f.room < 0 ? "red" : f.room < .03 ? "warn" : "ok", say = !Number.isFinite(f.p) ? "입력 확인 전 손익 산출 보류" : f.open < 0 ? "순달러 지급 노출: 환율 상승 시 불리해요" : f.room < 0 ? "지금 환율이면 2028년 미국 사업이 적자예요" : f.room < .03 ? "원화가 조금만 더 강해져도 적자예요" : "아직 여유가 있어요";
   const rows = [-.1, -.05, 0, .05, .1].map((d) => { const z = f.x * (1 + d), p = f.prof(z); return `<tr><td>${d > 0 ? "+" : ""}${Math.round(d * 100)}%</td><td class="n">${Math.round(z).toLocaleString()}원</td><td class="n ${p < 0 ? "neg-v" : ""}">${won(p)}</td><td class="n">${f.rev28 ? pct(p / (f.rev28 * z)) : "-"}</td></tr>`; }).join("");
-  $("fxr").innerHTML = `<div class="panel-head"><h2>${ic("chart")}환율 리스크 · 2028년 기준</h2><span class="muted">원가는 원화, 매출과 관세는 달러</span></div>
+  $("fxr").innerHTML = `<div class="panel-head"><h2>${ic("chart")}환율 리스크 · 2028년 기준</h2><span class="muted">제품원가는 원화, 매출·관세·별도 물류비는 달러로 가정</span></div>
     <p class="muted hint">금형 원가(인건비·소재비)는 계약 때 원화로 정해지는데, 돈은 달러로 나중에 들어와요. 원화가 강해지면 같은 달러를 받아도 이익이 줄어요.</p>
-    <div class="alt-out" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><div><small>미국 사업 손익분기 환율</small><b>${f.be > 0 ? Math.round(f.be).toLocaleString() + "원" : "-"}</b></div><div><small>지금 환율 (1달러)</small><b>${f.x.toLocaleString()}원<em> · 손익분기까지 ${f.be > 0 ? (f.room >= 0 ? "" : "−") + pct(Math.abs(f.room)) : "-"}</em></b></div><div><small>2028 영업이익 (지금 환율)</small><b class="${f.p < 0 ? "neg-v" : ""}">${won(f.p)}</b></div></div>
+    <div class="alt-out" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><div><small>가정상 손익분기 환율</small><b>${f.be > 0 ? Math.round(f.be).toLocaleString() + "원" : "-"}</b></div><div><small>지금 환율 (1달러)</small><b>${f.x.toLocaleString()}원<em> · 손익분기까지 ${f.be > 0 ? (f.room >= 0 ? "" : "−") + pct(Math.abs(f.room)) : "-"}</em></b></div><div><small>2028 예상 거래손익 (지금 환율)</small><b class="${f.p < 0 ? "neg-v" : ""}">${won(f.p)}</b></div></div>
     <p class="alt-say"><span class="badge ${tone === "red" ? "red" : tone === "warn" ? "track" : "ok"}">${say}</span> 원화가 손익분기보다 강해지면(환율이 내려가면) 관세를 빼고 남는 이익이 사라져요.</p>
     <div class="alt-in"><label>견적·계약 때 환율 (원가 기준)<input id="fxQ" type="number" step="0.1" min="500" value="${F.q}"></label>
-      <label>선금 비율 (%)<input id="fxPre" type="number" step="5" min="0" max="100" value="${F.pre}"></label>
-      <label>헤지 비율 (%) · 선물환·환변동보험<input id="fxH" type="number" step="10" min="0" max="100" value="${F.hedge}"></label>
+      <label>환전 완료 선금 비율 (%)<input id="fxPre" type="number" step="5" min="0" max="100" value="${F.pre}"></label>
+      <label>미수취 매출 헤지 비율 (%) · 매도 선물환 가정<input id="fxH" type="number" step="10" min="0" max="100" value="${F.hedge}"></label>
       <label>헤지 환율<input id="fxHr" type="number" step="0.1" min="500" value="${F.hr}"></label></div>
     <div class="row" style="margin:6px 0 12px"><button type="button" class="btn ghost" id="fxLive">최신 환율 불러오기</button><span class="muted" id="fxLiveMsg">기본값: 2026.12.1 매매기준율 1,333.70원 (서울외국환중개)</span></div>
-    <div class="scroll"><table class="tbl"><thead><tr><th>지금 대비 환율</th><th class="n">환율</th><th class="n">2028 영업이익</th><th class="n">이익률</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>가정 환율 변화</th><th class="n">환율</th><th class="n">2028 예상 거래손익</th><th class="n">이익률</th></tr></thead><tbody>${rows}</tbody></table></div>
     <details style="margin-top:12px"><summary>환율은 언제 기준이에요? · 계약서마다 달라요</summary>
       <ul class="muted" style="margin:8px 0 0;padding-left:18px;line-height:1.7">
         <li><b>원가</b>: 견적·계약 때 원화로 정해져요 → 위 '견적·계약 때 환율'</li>
-        <li><b>실제로 손에 쥐는 돈</b>: 선금·중도금·잔금이 들어온 날 환율이에요. 금형은 보통 나눠 받아요 → '선금 비율'만큼은 계약 때 환율로 고정</li>
+        <li><b>실제로 손에 쥐는 돈</b>: 선금·중도금·잔금이 들어온 날 환율이에요. 금형은 보통 나눠 받아요 → '환전 완료 선금 비율'만큼은 입력한 계약 환율로 고정 (동일 환율 가정)</li>
         <li><b>회계 매출</b>: 물건 통제가 넘어가는 날(FOB·FCA는 보통 선적일) 환율, 미리 받은 선수금은 받은 날 환율 그대로예요(K-IFRS 1115·1021). 차이는 외환차손익</li>
         <li><b>미국 관세</b>: 달러 송장이면 환율 영향이 없어요. 원화 송장이면 미국 세관이 수출일 기준 뉴욕 연준 환율로 바꿔요(19 CFR 159). DDP로 우리가 관세를 내면 낸 날 환율로 원화 부담이 정해져요</li>
       </ul>
@@ -580,18 +627,20 @@ $("fxr").addEventListener("click", async (e) => {
 
 /* ---------- 품목별 대응 전략 (2028년 기준 분기) ---------- */
 const STRAT = [
+  { k: "verify", t: "입력·분류 확인 필요", tone: "warn", icon: "alert", act: "입력 확인", go: "verify", when: "협상 전", why: "미지원 코드·부담자 누락·분류 미확인 거래예요. 가정 결과를 확정된 협상 근거로 쓰지 마세요." },
   { k: "loss", t: "적자로 바뀌는 품목", tone: "red", icon: "alert", act: "단가 재협상", go: "neg", when: "지금 바로", why: "2028년 관세가 마진보다 커져요. 이 품목부터 바이어와 가격을 다시 정하세요." },
   { k: "iii", t: "15% → 25% 오르는 금형 (우리 부담)", tone: "", icon: "inject", act: "관세 나누기 협상", go: "neg", when: "2027년 상반기", why: "이익은 남지만 크게 줄어요. 2027년 안에 바이어와 나눌 비율을 정하세요." },
-  { k: "byr", t: "바이어가 관세를 내는 품목", tone: "", icon: "deal", act: "인하 요구 대비", go: "neg", when: "협상 전", why: "늘어난 관세는 바이어가 내요. 우리 이익은 그대로지만 단가를 깎아 달라는 요구가 올 수 있어요." },
+  { k: "byr", t: "바이어가 관세를 내는 품목", tone: "", icon: "deal", act: "인하 요구 대비", go: "neg", when: "협상 전", why: "늘어난 관세는 바이어가 내요. 입력한 단가 인하 전가율에 따라 우리 이익도 줄어들 수 있어요. 협상 시나리오를 비교하세요." },
   { k: "edge", t: "금속 15% 경계 품목", tone: "", icon: "machine", act: "금속 무게 바꿔 보기", go: "sim", when: "설계 검토 때", why: "금속 무게를 15% 밑으로 낮추면 232조가 빠지고 일반 트랙이 돼요." },
   { k: "ia", t: "지금도 50%인 품목 (부속서 I-A)", tone: "", icon: "bolt", act: "코드표에서 확인", go: "codes", when: "관세사 확인 때", why: "세율이 가장 높지만 2028년에 더 오르진 않아요. 단가 반영 여부와 다른 코드 가능성을 확인하세요." },
   { k: "ib", t: "25% 그대로인 부품 (부속서 I-B)", tone: "", icon: "valve", act: "지금 단가 점검", go: "neg", when: "여유 있을 때", why: "2028년에도 세율은 같아요. 이미 내는 관세가 지금 단가에 들어가 있는지만 보세요." },
-  { k: "gen", t: "232조 밖 (일반 트랙)", tone: "green", icon: "check", act: "뉴스로 지켜보기", go: "news", when: "2027년 1월", why: "12.5%로 봤어요. 과잉생산 301조 공청회(2027년 1월) 결과로 바뀔 수 있어요." }
+  { k: "gen", t: "별도 세율 확인 필요", tone: "warn", icon: "alert", act: "코드·근거 확인", go: "codes", when: "계약 검토 전", why: "12.5%는 미검증 비교 가정이에요. 실제 적용 근거부터 확인하세요." }
 ];
 function stratKey(it, r) {
+  if (!r.valid || it.status !== "ok" || it.need) return "verify";
   if (newLoss(r)) return "loss";
   if (!r.mine && r.cInc > 0) return "byr";
-  if (hasThr(r.c) && r.t !== "일반(301조)" && it.metal < .3) return "edge";
+  if (hasThr(r.c) && r.t !== "미검증 세율 가정" && it.metal < .3) return "edge";
   return { "부속서 III": "iii", "부속서 I-A": "ia", "부속서 I-B": "ib" }[r.t] || "gen";
 }
 const simCands = () => S.items.filter((it) => hasThr(code(it.hts))).sort((x, y) => x.metal - y.metal);
@@ -604,8 +653,8 @@ function simHTML() {
   return `<div class="sim-in"><label>품목<select id="simItem">${list.map((x) => `<option value="${esc(x.id)}" ${x.id === it.id ? "selected" : ""}>${esc(x.name)} · 지금 금속 ${fmtM(x.metal)}</option>`).join("")}</select></label>
     <label>바꾼 뒤 금속 무게 <b id="simMv">${S.strat.m}%</b><input id="simM" type="range" min="0" max="100" step="1" value="${S.strat.m}"></label></div>
     <div class="alt-out" id="simOut"><div><small>지금 설계 (금속 ${fmtM(it.metal)})</small><b>${esc(t0)} · ${pct(S.rates[t0][1])}<em>2028 관세 ${usd(d0)}/년</em></b></div>
-      <div><small>바꾼 설계 (금속 ${S.strat.m}%)</small><b class="${save > 0 ? "good" : ""}">${esc(t1)} · ${pct(S.rates[t1][1])}<em>${save > 0 ? `1년에 ${usd(save)} 아껴요` : "세율이 그대로예요"}</em></b></div></div>
-    <p class="alt-say">${save > 0 ? `금속 무게를 ${fmtM(it.metal)} → ${S.strat.m}%로 낮추면 232조에서 빠져요. 다만 원가가 1년에 ${usd(save)}보다 더 오르면 손해예요.` : `금속 무게가 15% 이상이면 세율이 같아요. 15% 밑으로 내려야 일반 트랙(${pct(S.rates["일반(301조)"][1])})이 돼요.`}</p>
+      <div><small>바꾼 설계 (금속 ${S.strat.m}%)</small><b class="${save > 0 ? "good" : ""}">${esc(t1)} · ${pct(S.rates[t1][1])}<em>${save > 0 ? `가정상 차이 ${usd(save)}/년` : "세율이 그대로예요"}</em></b></div></div>
+    <p class="alt-say">${save > 0 ? `금속 비중 변경 시 미검증 세율 가정과 비교한 차이는 ${usd(save)}예요. 실제 절감액으로 사용할 수 없으며 적용세율·원가를 재확인해야 해요.` : `금속 무게가 15% 이상이면 세율이 같아요. 15% 미만에서는 다른 관세를 별도로 확인해야 해요. 비교용 세율 ${pct(S.rates["미검증 세율 가정"][1])}는 미검증 가정이에요.`}</p>
     <p class="muted">미국 세관 안내(CSMS 68253075): 부속서 I-B·III 물건이라도 72·73·74·76류가 아니고 철강·알루미늄·구리를 합친 무게가 15% 미만이면 232조가 빠져요. 금형은 대부분 강재라 현실적으로 어렵고, 금속이 적은 부품·조립품에서 쓸 만해요. 성능·바이어 승인·원가를 함께 보고 관세사와 확인하세요.</p>`;
 }
 let stratOpen = new Set(["loss"]);
@@ -632,6 +681,7 @@ $("stratSum").addEventListener("click", (e) => { const a = e.target.closest("[da
 $("strat").addEventListener("click", (e) => {
   const b = e.target.closest("[data-sgo]"); if (!b) return;
   const rows = S.items.map((it) => ({ it, r: calc(it) })).filter((x) => stratKey(x.it, x.r) === b.dataset.sk);
+  if (b.dataset.sgo === "verify") { if (rows[0]) S.sel = rows[0].it.id; save(); location.hash = "classify"; renderAll(); return; }
   if (b.dataset.sgo === "neg") { const by = {}; rows.forEach((x) => { by[x.it.buyer] = (by[x.it.buyer] || 0) + x.r.inc; }); const top = Object.entries(by).sort((a, c) => c[1] - a[1])[0]; if (top) S.buyer = top[0]; save(); location.hash = "negotiate"; renderAll(); window.scrollTo(0, 0); }
   else if (b.dataset.sgo === "sim") { if (rows[0]) { S.strat = { id: rows[0].it.id }; $("sim").innerHTML = simHTML(); } $("simPanel").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
   else if (b.dataset.sgo === "codes") openCodes();
@@ -642,119 +692,108 @@ $("simPanel").addEventListener("input", (e) => { if (e.target.id !== "simM") ret
 
 /* ---------- 바이어가 다른 걸 요구하면? ---------- */
 function renderAlt() {
-  const rows = negRows(), rev = sum(rows, (x) => x.r.rev), dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut), extra = sum(rows, (x) => x.extra);
-  S.alt = S.alt || { tab: "pay", days: 60, rate: 4.63 };
-  const a = S.alt, bm = BUYERS[S.buyer], who = S.buyer === "__all" ? "모든 바이어" : S.buyer.replace(/\s*\(.*\)/, "");
-  let body = "";
-  if (a.tab === "pay") {
-    const cost = rev * (a.rate / 100) * (a.days / 365), eq = dFut ? cost / dFut : 0;
-    body = `<div class="alt-in"><label>늘려 달라는 결제기일<select id="altDays">${[30, 60, 90, 120].map((d) => `<option value="${d}" ${a.days === d ? "selected" : ""}>${d}일 더</option>`).join("")}</select></label>
-      <label>우리 회사 대출 금리 (연 %)<input id="altRate" type="number" min="0" max="20" step="0.01" value="${a.rate}"></label></div>
-      <div class="alt-out"><div><small>돈이 늦게 들어와 생기는 이자 비용</small><b>${usd(cost)}<em>/년</em></b></div><div><small>2028년 관세로 치면</small><b>${pct(eq)}<em>를 우리가 더 떠안는 셈</em></b></div></div>
-      <p class="alt-say">${esc(who)}가 관세를 나누는 대신 결제기일을 ${a.days}일 늘려 달라고 하면, 1년에 ${usd(cost)}만큼 손해예요.${extra > 0 ? ` 바이어가 관세를 ${S.ratio}% 나눠 주면 우리는 ${usd(extra)}를 받는데, 연장은 오히려 ${usd(cost)}를 내는 셈이라 차이가 ${usd(extra + cost)}예요. 연장을 받아들이더라도 단가 조정과 묶어서 협상하세요.` : ""}</p>
-      <p class="muted">연 매출 ${usd(rev)} × 금리 ${a.rate}% × ${a.days}/365일로 계산했어요. 기본 금리 4.63%는 한국은행 2026년 9월 중소기업 대출금리(신규취급)예요. 실제로는 바이어 신용, 무역보험 한도도 함께 봐야 해요.</p>`;
-  } else {
-    const disc = dNow, newRev = rev - disc, r28 = rev ? dFut / rev : 0, buyerCost = newRev * (1 + r28), up = rev ? buyerCost / rev - 1 : 0;
-    const now = sum(rows, (x) => x.r.pNow);
-    body = `<div class="alt-out"><div><small>단가를 이만큼 낮춰도 지금 이익 유지</small><b>${usd(disc)}<em>/년 (평균 ${pct(rev ? disc / rev : 0)} 인하)</em></b></div><div><small>바이어가 직접 내는 2028 관세 포함 총비용</small><b>${up >= 0 ? "+" : ""}${pct(up)}<em> 지금 대비</em></b></div></div>
-      <p class="alt-say">DDP를 FCA·FOB로 바꾸면 2028년 관세(${usd(dFut)})를 ${esc(who)}가 수입자로서 직접 내요. 우리는 지금 내고 있는 관세(${usd(dNow)})만큼 단가를 낮춰 줘도 이익이 ${usd(now)} 그대로예요. 바이어 입장에선 관세까지 합쳐 지금보다 ${pct(Math.max(0, up))} 더 드는 거라, '관세 전체 나누기'로 단가를 올리는 것과 비교해 설명하기 좋아요.</p>
-      <p class="muted">${bm ? `이 바이어 지금 조건: ${esc(bm.term)}. ` : ""}관세를 매기는 가격 기준이 조건마다 달라서 실제 금액은 조금 다를 수 있어요. 계약서 인도조건(Incoterms)은 관세사·변호사와 함께 바꾸세요.</p>`;
+  const rows = negRows();
+  S.alt = { days: 60, rate: 4.63, credit: 100, discount: 100, logistics: 0, ...S.alt };
+  const a = S.alt, totals = Array.from({ length: 4 }, () => ({ economic: 0, revenue: 0, duty: 0, funding: 0, buyerCost: 0 }));
+  for (const row of rows) {
+    const options = MargioEngine.alternatives(decisionInput(row.it), row.newPrice, { creditShare: a.credit / 100, days: a.days, annualRate: a.rate / 100, dutyDiscountShare: a.discount / 100, transferLogistics: a.logistics / 100 });
+    options.forEach((o, i) => { for (const key of Object.keys(totals[i])) totals[i][key] += key === "duty" ? o.sellerDuty : o[key]; });
   }
-  $("alt").innerHTML = `<div class="panel-head"><h2>${ic("deal")}바이어가 다른 걸 요구하면?</h2><span class="muted">${esc(who)} 기준</span></div>
-    <p class="muted hint">조사해 보니 바이어는 단가만이 아니라 결제기일 연장, 인도조건 변경으로도 관세 부담을 넘겨요.</p>
-    <div class="chips" id="altTabs" style="margin-bottom:14px"><button type="button" data-alt="pay" aria-pressed="${a.tab === "pay"}">결제기일 연장</button><button type="button" data-alt="fca" aria-pressed="${a.tab === "fca"}">인도조건 바꾸기 (DDP → FCA)</button></div>${body}`;
+  const labels = ["A · 변경 후 조건 유지", "B · 현재 가격 협상안", "C · B안 + 결제 연장", "D · B안 + 관세·물류 부담 이전"];
+  const ddp = rows.filter((r) => r.r.mine).length;
+  $("alt").innerHTML = `<div class="panel-head"><h2>계약 대안 통합 비교</h2><span class="muted">${esc(S.buyer === "__all" ? "전체 바이어" : S.buyer)} · 연간 동일 물량</span></div>
+    <div class="dl"><label>결제 연장일<input id="altDays" type="number" min="0" step="1" value="${a.days}"></label><label>연 금융비용률 (%)<input id="altRate" type="number" min="0" step="0.01" value="${a.rate}"></label><label>연장 대상 외상 비율 (%)<input id="altCredit" type="number" min="0" max="100" value="${a.credit}"></label><label>D안: 기존 판매자 관세만큼 가격 인하 (%)<input id="altDiscount" type="number" min="0" max="100" value="${a.discount}"></label><label>D안: 판매자 물류비 이전 비율 (%)<input id="altLogistics" type="number" min="0" max="100" value="${a.logistics}"></label></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>대안</th><th>판매자 수취액</th><th>판매자 관세</th><th>추가 금융비용</th><th>예상 경제적 손익</th><th>A안 대비 개선</th><th>바이어 비용*</th></tr></thead><tbody>${totals.map((v,i) => `<tr><td>${labels[i]}${i === 3 && !ddp ? " (이전 대상 없음)" : ""}</td><td>${usd(v.revenue)}</td><td>${usd(v.duty)}</td><td>${usd(v.funding)}</td><td>${money(v.economic)}</td><td>${money(v.economic - totals[0].economic)}</td><td>${usd(v.buyerCost)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="muted">금융비용 = B안 수취액 × 외상 비율 × 연 금리 × 연장일/365. 기존 결제조건 대비 추가 비용이며 회계상 영업이익과 달라요. 선금은 외상 비율에서 제외하세요.</p>
+    <p class="muted">D안은 판매자 관세 부담 거래 ${ddp}건만 바이어 부담으로 전환하고, 이전한 물류비도 판매가에서 차감해요. 완전한 FCA 계약 판정이 아닌 비용 이전 시나리오예요. 과세가격은 품목별 선택 가정으로 재계산해요.</p>
+    <p class="muted">*바이어 비용 = 판매자에게 지급할 대금 + 바이어 관세 + 이번에 이전한 물류비. 기존 바이어 물류비·보험료·통관 수수료 등은 포함하지 않은 비교용 금액이에요. 미검증 입력은 가정이며, 음수 가격·과세가격이 발생하면 산출을 보류해요.</p>`;
 }
-$("alt").addEventListener("click", (e) => { const b = e.target.closest("[data-alt]"); if (!b) return; S.alt.tab = b.dataset.alt; save(); renderAlt(); });
-$("alt").addEventListener("change", (e) => { if (e.target.id === "altDays") S.alt.days = +e.target.value; if (e.target.id === "altRate") S.alt.rate = Math.max(0, +e.target.value || 0); save(); renderAlt(); });
+$("alt").addEventListener("change", (e) => {
+  const keys = { altDays: "days", altRate: "rate", altCredit: "credit", altDiscount: "discount", altLogistics: "logistics" }, k = keys[e.target.id];
+  if (!k) return;
+  const v = Number(e.target.value);
+  if (e.target.value === "" || !Number.isFinite(v) || v < 0 || (["credit", "discount", "logistics"].includes(k) && v > 100) || (k === "days" && !Number.isInteger(v))) { toast("범위에 맞는 값을 입력해 주세요"); renderAlt(); return; }
+  S.alt[k] = v; save(); renderAlt();
+});
 
-/* ---------- 3. 가격 협상 ---------- */
+/* ---------- 3. 가격 협상: all results use the same scenario engine ---------- */
 function negRows(buyer = S.buyer) {
   return S.items.filter((it) => buyer === "__all" || it.buyer === buyer).map((it) => {
-    const r = calc(it), base = (S.basis === "inc" ? (r.M - r.L) : r.M) * r.mine, per = base * S.ratio / 100;
-    return { it, r, per, extra: per * it.qty, newPrice: it.price + per, profit: r.pFut + per * it.qty };
+    const r = calc(it), x = decisionInput(it);
+    const base = (S.basis === "inc" ? Math.max(0, r.M - r.L) : r.M) * r.mine;
+    const per = base * S.ratio / 100, newPrice = Math.round((r.futureSale + per) * 100) / 100;
+    const result = MargioEngine.evaluate(x, { sale: newPrice });
+    return { it, r, per, extra: (newPrice - r.sale) * it.qty, newPrice, profit: result.profit, result };
   });
 }
-function keepLine(rows) { const dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut); return S.basis === "inc" ? (dFut > dNow ? 1 : 0) : (dFut ? 1 - dNow / dFut : 0); }
+function keepLine(rows) {
+  const missing = sum(rows, (x) => x.r.pNow - x.r.pFut);
+  const gain = sum(rows, (x) => (S.basis === "inc" ? Math.max(0, x.r.M - x.r.L) : x.r.M) * x.r.mine * x.it.qty * (1 - x.r.fut * (x.it.customsLink || 0)));
+  return missing <= 0 ? 0 : gain > 0 ? missing / gain : NaN;
+}
 function renderNeg() {
   const buyers = [...new Set(S.items.map((x) => x.buyer))];
   if (S.buyer !== "__all" && !buyers.includes(S.buyer)) S.buyer = buyers[0] || "__all";
   $("buyers").innerHTML = ["__all", ...buyers].map((b) => {
-    const rows = negRows(b), inc = sum(rows, (x) => x.r.inc);
-    const [nm, ind] = b === "__all" ? ["전체 바이어", `${buyers.length}곳`] : splitBuyer(b), meta = BUYERS[b];
-    return `<button type="button" role="radio" data-buyer="${esc(b)}" aria-checked="${S.buyer === b}">${blogo(b)}<span class="bt"><b>${esc(nm)}</b><span class="ind">${esc(ind)}</span></span><span class="foot"><span class="amt">+${usd(inc)}<em>/년</em></span><span class="cnt">${rows.length}개 품목${meta ? ` · ${esc(meta.term)}` : ""}</span></span>${S.mailed[b] ? `<span class="badge ok" style="margin-top:6px">${ic("mail")}초안 작성</span>` : ""}</button>`;
+    const rows = negRows(b), impact = sum(rows, (x) => x.r.pNow - x.r.pFut);
+    const [nm, ind] = b === "__all" ? ["전체 바이어", `${buyers.length}곳`] : splitBuyer(b);
+    return `<button type="button" role="radio" data-buyer="${esc(b)}" aria-checked="${S.buyer === b}">${blogo(b)}<span class="bt"><b>${esc(nm)}</b><span class="ind">${esc(ind)}</span></span><span class="foot"><span class="amt">${usd(impact)}<em>이익 감소 / 년</em></span><span class="cnt">${rows.length}개 거래</span></span></button>`;
   }).join("");
   document.querySelectorAll("input[name=basis]").forEach((x) => { x.checked = x.value === S.basis; });
-  const rows = negRows(), keep = keepLine(rows);
+  const rows = negRows(), keep = keepLine(rows), keepP = Math.ceil(keep * 100 - 1e-9);
   $("ratio").value = S.ratio; $("ratioV").textContent = S.ratio + "%";
-  const keepP = Math.min(100, Math.ceil(keep * 100 - 1e-9));
-  $("quick").innerHTML = [[0, "0%"], [25, "25%"], [50, "50%"], ...(S.basis === "all" && keepP < 100 && ![0, 25, 50].includes(keepP) ? [[keepP, `유지선 ${keepP}%`]] : []), [100, "100%"]]
-    .map(([v, l]) => `<button type="button" data-q="${v}" aria-pressed="${S.ratio === v}">${l}</button>`).join("");
-  const now = sum(rows, (x) => x.r.pNow), base = sum(rows, (x) => x.r.pFut), prof = sum(rows, (x) => x.profit);
-  const extra = sum(rows, (x) => x.extra), rev = sum(rows, (x) => x.r.rev);
-  if (!$("negHero")) $("negOut").innerHTML = `
-    <div class="panel-head"><h2 id="negTitle"></h2><span class="muted" id="negCnt"></span></div><p class="bnote" id="negNote" hidden></p>
-    <div class="neg-grid"><div>${gaugeHTML("gN")}</div><div>
-      <p class="neg-say" id="negSay"></p>
-      <div class="muted">2028년 우리 연간 이익</div>
-      <div class="hero"><span class="v" id="negHero"></span><span class="delta" id="negDelta"></span></div>
-    </div></div>
-    <div class="res"><div><div class="l">지금 이익 (2027까지)</div><div class="v" id="r1"></div></div><div><div class="l">바이어 추가 부담</div><div class="v" id="r2"></div></div><div><div class="l">평균 단가 인상</div><div class="v" id="r3"></div></div></div>
-    <div class="meter" aria-hidden="true"><b id="mB"></b><i id="mI"></i></div>
-    <div class="meter-l"><span>바이어 부담 0%</span><span id="mL"></span><span>100%</span></div>
-    <div class="verdict" id="verdict"></div>`;
-  const keepPct = now ? prof / now : 0;
-  setGauge("gN", keepPct, "지금 이익 대비");
-  $("negSay").innerHTML = `${esc(S.buyer === "__all" ? "모든 바이어" : S.buyer.replace(/\s*\(.*\)/, ""))}와 ${S.basis === "inc" ? "늘어난 관세" : "관세 전체"}를 ${S.ratio}% 나누면<br>지금 이익의 <em>${pct(Math.max(0, keepPct))}</em>를 지켜요`;
-  const bm = BUYERS[S.buyer]; $("negTitle").innerHTML = `${blogo(S.buyer, 30)}<span>${esc(S.buyer === "__all" ? "전체 바이어" : S.buyer)} · 2028년 기준${bm ? `<small class="muted" style="font-weight:500"> · ${esc(bm.city)} · ${esc(bm.term)}</small>` : ""}</span>`; $("negNote").hidden = !(bm && bm.note); $("negNote").innerHTML = bm && bm.note ? ic("alert") + esc(bm.note) : ""; $("negCnt").textContent = `${rows.length}개 품목`;
-  countUp($("negHero"), prof, (v) => money(v));
-  $("negDelta").textContent = `안 나눌 때보다 +${usd(prof - base)}`;
-  $("r1").textContent = usd(now); countUp($("r2"), extra, (v) => usd(v) + "/년"); $("r3").textContent = pct(rev ? extra / rev : 0);
-  $("mB").style.width = S.ratio + "%"; $("mI").style.left = `calc(${Math.min(100, keep * 100)}% - 1px)`; $("mL").textContent = `지금 이익 유지선 ${pct(keep)}`;
-  const ok = prof >= now - 0.5, vd = $("verdict");
-  vd.className = "verdict" + (ok ? " ok" : "");
-  vd.innerHTML = ok ? `${ic("check")}이 비율이면 지금 이익을 지킬 수 있어요` : `${ic("alert")}지금 이익보다 ${usd(now - prof)} 적어요 · 유지선까지 ${Math.max(0, Math.ceil(keep * 100 - S.ratio))}%p 더 필요해요`;
-  $("negTbl").innerHTML = `<thead><tr><th>품목</th><th class="n">수량</th><th class="n">지금 단가</th><th class="n">바이어 부담/개</th><th class="n">제안 단가</th><th class="n">2028 이익 (연)</th></tr></thead><tbody>` +
-    rows.map((x) => `<tr><td>${esc(x.it.name)}</td><td class="n">${x.it.qty}</td><td class="n">${usd(x.it.price)}</td><td class="n">${x.r.mine ? `+${usd(x.per)}` : '<span class="muted">바이어가 관세 직접 냄</span>'}</td><td class="n">${usd(x.newPrice)}</td><td class="n">${money(x.profit)}</td></tr>`).join("") + "</tbody>";
-  if (S.alt) renderAlt();
-  if (madeKey && madeKey !== draftKey()) { madeKey = null; $("dSubj").value = ""; $("dBody").value = ""; $("draftInfo").textContent = "계산 조건이 바뀌어서 이전 초안을 숨겼어요. 다시 만들어 주세요"; $("btnDraft").innerHTML = `${ic("spark")}AI로 초안 쓰기`; }
+  const quick = [...new Set([0, 25, 50, 100, ...(Number.isFinite(keepP) && keepP >= 0 && keepP <= 200 ? [keepP] : [])])].sort((a,b) => a-b);
+  $("quick").innerHTML = quick.map((v) => `<button type="button" data-q="${v}" aria-pressed="${S.ratio === v}">${v}%${v === keepP ? " · 이익 회복선" : ""}</button>`).join("");
+  const now = sum(rows, (x) => x.r.pNow), base = sum(rows, (x) => x.r.pFut), prof = sum(rows, (x) => x.profit), extra = sum(rows, (x) => x.extra);
+  const pending = rows.filter((x) => !x.r.checked).length, blocked = rows.some((x) => !x.result.valid);
+  $("negOut").innerHTML = `<h2>${esc(S.buyer === "__all" ? "전체 바이어" : S.buyer)} · 협상 결과</h2>
+    <p class="muted">가정 포함 시나리오 · 추가 확인 ${pending}건${blocked ? " · 계산 보류 있음" : ""}</p>
+    <div class="alt-out"><div><small>현재 연간 거래손익</small><b>${money(now)}</b></div><div><small>협상 전 예상 거래손익</small><b>${money(base)}</b></div><div><small>협상 후 예상 거래손익</small><b>${money(prof)}</b></div></div>
+    <p>현재 계약 대비 수취액 증감 <b>${money(extra)}</b> · 협상 전 대비 손익 개선 <b>${money(prof-base)}</b></p>
+    <p class="verdict ${prof >= now ? "ok" : ""}">${!Number.isFinite(prof) ? "누락·오류 입력을 먼저 확인해 주세요." : prof >= now - .005 ? "선택한 가정에서 기존 이익을 회복해요." : `기존 이익까지 ${usd(now-prof)} 부족해요.`}</p>
+    <p class="muted">${Number.isFinite(keep) ? `가격 조정액이 기준 관세액의 ${pct(keep)}일 때 이익 회복 (${keep > 2 ? "슬라이더 범위 초과 · 거래별 목표가 참고" : "선택한 과세가격 가정 기준"}).` : "이 조정 방식만으로 이익 회복선을 산출할 수 없어요. 거래별 목표가격을 확인하세요."} 비율은 분담 성공률이 아니에요. 바이어 부담 거래의 단가 인하율은 품목 분류에서 입력해요.</p>`;
+  $("negTbl").innerHTML = `<thead><tr><th>거래</th><th>수량</th><th>현재 계약가 / 개 (USD)</th><th>과세가격 / 개 (USD)</th><th>제안 계약가 / 개 (USD)</th><th>제안 후 관세 (통관)</th><th>예상 연간 손익</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(x.it.name)}<small>${x.r.checked ? "사용자 확인 입력" : "추가 확인 필요"}</small></td><td>${x.it.qty}</td><td>${unitUSD(x.r.sale)}</td><td>${unitUSD(x.it.price)}</td><td>${unitUSD(x.newPrice)}</td><td>${usd(x.result.duty)}</td><td>${money(x.profit)}</td></tr>`).join("")}</tbody>`;
+  $("thresholds").innerHTML = `<h2>거래별 협상 기준가격 (USD)</h2><div class="scroll"><table class="tbl"><thead><tr><th>거래</th><th>배부원가 손익분기 / 개</th><th>기존 이익 회복 / 개</th><th>공헌이익 0 / 개</th><th>변경 후 공헌이익 / 년</th></tr></thead><tbody>${rows.map(({it,r}) => `<tr><td>${esc(it.name)}</td><td>${r.thresholds.breakEven == null ? "산출 불가" : targetUSD(r.thresholds.breakEven)}</td><td>${r.thresholds.recover == null ? "산출 불가" : targetUSD(r.thresholds.recover)}</td><td>${r.thresholds.contributionFloor == null ? "변동비 입력·조건 확인 필요" : targetUSD(r.thresholds.contributionFloor)}</td><td>${r.contribution == null ? "변동비 입력 필요" : usd(r.contribution)}</td></tr>`).join("")}</tbody></table></div><p class="muted">가격은 동일 물량·비용 및 품목별 과세가격 가정 기준이에요. 공헌이익 0 가격은 회피 가능한 고정비·대체 수주·중단 비용을 포함하지 않으므로 최종 최소 수용가나 거래 중단 권고가 아니에요.</p>`;
+  renderAlt();
+  $("btnDraft").disabled = blocked || !rows.length;
+  if (madeKey && madeKey !== draftKey()) { madeKey = null; $("dSubj").value = ""; $("dBody").value = ""; $("draftInfo").textContent = "계산 조건이 바뀌어 이전 초안을 숨겼어요. 다시 만들어 주세요."; }
 }
 $("buyers").addEventListener("click", (e) => { const b = e.target.closest("[data-buyer]"); if (!b) return; S.buyer = b.dataset.buyer; save(); renderNeg(); });
 document.querySelectorAll("input[name=basis]").forEach((x) => x.onchange = () => { S.basis = x.value; save(); renderNeg(); });
 $("ratio").oninput = (e) => { S.ratio = +e.target.value; save(); renderNeg(); };
 $("quick").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (!b) return; S.ratio = +b.dataset.q; save(); renderNeg(); });
 
-const TRK_EN = { "부속서 III": "Section 232 Annex III", "부속서 I-B": "Section 232 Annex I-B", "부속서 I-A": "Section 232 Annex I-A", "일반(301조)": "the general rate (incl. Section 301)" };
+const TRK_EN = { "부속서 III": "Section 232 Annex III", "부속서 I-B": "Section 232 Annex I-B", "부속서 I-A": "Section 232 Annex I-A", "미검증 세율 가정": "an unverified illustrative duty assumption" };
 function draftFacts() {
-  const rows = negRows(), mine = rows.filter((x) => x.r.mine), up = mine.filter((x) => x.r.inc > 0);
-  const tr = [...new Set(up.map((x) => x.r.t))].map((t) => { const x = up.find((y) => y.r.t === t); return { t, en: TRK_EN[t] || t, now: x.r.now, fut: x.r.fut, items: up.filter((y) => y.r.t === t).map((y) => y.it.name) }; });
-  return { buyer: S.buyer === "__all" ? "our partners" : S.buyer.replace(/\s*\(.*\)/, "").replace(/^([A-Z])사$/, "$1 Co."), items: rows.map((x) => x.it.name), extra: sum(rows, (x) => x.extra), inc: sum(rows, (x) => x.r.inc), rev: sum(rows, (x) => x.r.rev), ratio: S.ratio, basis: S.basis, tr, buyerPays: rows.length - mine.length, n: rows.length };
+  const rows = negRows();
+  return { buyer: S.buyer === "__all" ? "our partners" : S.buyer, items: rows.map((x) => x.it.name),
+    extra: sum(rows,(x)=>x.extra), inc: sum(rows,(x)=>x.r.inc), rev: sum(rows,(x)=>x.r.rev),
+    profit: sum(rows,(x)=>x.profit), pending: rows.filter((x)=>!x.r.checked).length,
+    details: rows.map((x)=>({ name: x.it.name, qty: x.it.qty, current: x.r.sale, proposed: x.newPrice, duty: x.result.duty })),
+    ratio: S.ratio, basis: S.basis, tr: [], buyerPays: rows.filter((x)=>!x.r.mine).length, n: rows.length };
 }
-const draftKey = () => { const f = draftFacts(); return [S.buyer, S.basis, S.ratio, Math.round(f.extra), Math.round(f.inc)].join("|"); };
+const draftKey = () => JSON.stringify({ buyer: S.buyer, facts: draftFacts(), items: S.items, rates: S.rates, alt: S.alt });
 let madeKey = null;
 function template(f) {
-  const close = `\n\nWe would be glad to walk you through the numbers in a short call. Please let us know a time that works for you.\n\nBest regards,\n${CNen()}`;
-  if (f.extra <= 0.5) {
-    const why = f.inc <= 0.5 ? (f.buyerPays === f.n ? "As you clear these items as the importer of record, the duty change does not add to our own costs." : "Based on our review, the 2028 U.S. tariff changes do not increase the duty we bear on the items we supply to you.") : "We have reviewed the 2028 U.S. tariff changes and have decided to absorb the added duty on our side for now.";
-    return { subject: "Our 2028 pricing: no change planned", body: `Dear ${f.buyer} team,\n\nThank you for your continued partnership.\n\n${why} We therefore propose to keep our current prices for 2028.${close}` };
-  }
-  const share = f.basis === "inc" ? `${f.ratio}% of the added duty` : `${f.ratio}% of the total duty`;
-  const rates = f.tr.map((x) => `${x.en} items (${x.items.length}): from ${pct(x.now)} to ${pct(x.fut)}`).join("; ");
-  return {
-    subject: "Proposal on the 2028 Section 232 tariff change",
-    body: `Dear ${f.buyer} team,\n\nThank you for your continued partnership.\n\nUnder the current U.S. Section 232 rules, the duty on some of the items we supply is expected to rise from January 1, 2028 (${rates}). For this year's volumes, the added duty we bear would be about ${usdx(f.inc)} per year.\n\nTo keep our pricing stable and our partnership sustainable, we would like to propose sharing ${share}. This would mean about ${usdx(f.extra)} per year, or an average unit price adjustment of ${pct(f.rev ? f.extra / f.rev : 0)}, from January 2028.${close}`
-  };
+  const lines = f.details.map((x)=>`${x.name}: ${x.qty} units/year; current contract price ${unitUSD(x.current)}/unit; proposed contract price ${unitUSD(x.proposed)}/unit.`).join("\n");
+  return { subject: "Draft pricing proposal for review", body: `Dear ${f.buyer} team,\n\nThank you for your continued partnership. We would like to discuss the following pricing scenario for the annual volumes listed below.\n\n${lines}\n\nThe total annual change in payments to us would be ${usdx(f.extra)}. This proposal uses scenario assumptions, including customs valuation and duty rates, which require confirmation before any agreement. It does not incorporate the separate payment-extension or cost-transfer alternatives.\n\nWe welcome your feedback on the price and payment terms.\n\nBest regards,\n${CNen()}` };
 }
 $("btnDraft").onclick = async () => {
-  const f = draftFacts(), tone = $("tone").value, btn = $("btnDraft");
+  const f = draftFacts(), tone = $("tone").value, btn = $("btnDraft"), startedKey = draftKey();
   btn.disabled = true; btn.innerHTML = `${ic("spark")}AI가 쓰고 있어요`; $("skel").hidden = false; $("draftBody").hidden = true;
   let o = null; const sample = await ai();
   if (sample) {
-    const q = `한국 금형 회사가 미국 바이어에게 보내는 영어 이메일을 써줘.\n바이어: ${f.buyer}\n품목: ${f.items.join(", ")}\n사실: ${f.tr.length ? f.tr.map((x) => `${x.en} 품목(${x.items.join(", ")})은 2028.1.1부터 ${pct(x.now)} → ${pct(x.fut)} (현행 포고문 기준 가정)`).join(" / ") : "이 바이어 품목은 우리 회사가 내는 관세가 2028년에 늘지 않음"}${f.buyerPays ? ` / ${f.buyerPays}개 품목은 바이어가 수입자로 관세를 직접 냄 (인상 근거로 쓰지 말 것)` : ""}\n우리 회사가 더 내는 연간 관세: ${usdx(f.inc)}\n제안: ${f.extra > 0.5 ? `${f.basis === "inc" ? "늘어난 관세" : "관세 전체"}의 ${f.ratio}%를 바이어가 부담 → 연 ${usdx(f.extra)}, 평균 단가 ${pct(f.rev ? f.extra / f.rev : 0)} 인상, 2028년 1월부터` : "2028년 단가를 지금대로 유지 (인상 요청 없음)"}\n말투: ${tone}\n회사명: ${CNen()}\n숫자는 위에 준 것만 써. 200단어 이내.\nJSON만 답해: {"subject":"...","body":"..."}`;
-    try { const res = await sample(q, { modelTier: "default" }); const m = (res.text || "").match(/\{[\s\S]*\}/); if (m) o = JSON.parse(m[0]); if (o && !(o.subject && o.body)) o = null; } catch (e) { o = null; }
+    try {
+      const res = await sample(`Write one brief English opening sentence for a business pricing discussion. Tone: ${tone}. No numbers, prices, dates, promises, legal claims, names or terms. Return JSON {"opening":"..."}.`, { modelTier: "default" });
+      const m = (res.text || "").match(/\{[\s\S]*\}/), v = m ? JSON.parse(m[0]) : null;
+      if (v && typeof v.opening === "string" && v.opening.length <= 250 && !/[0-9$%€£]/.test(v.opening)) o = v;
+    } catch (e) { o = null; }
   }
-  const out = o || template(f);
+  if (startedKey !== draftKey()) { $("skel").hidden = true; $("draftBody").hidden = false; renderNeg(); toast("계산 조건이 바뀌었어요. 새 조건으로 초안을 다시 작성하세요."); return; }
+  const out = template(f);
+  if (o) out.body = out.body.replace("Thank you for your continued partnership.", o.opening);
   $("dSubj").value = out.subject; $("dBody").value = out.body; $("skel").hidden = true; $("draftBody").hidden = false;
-  $("draftInfo").textContent = o ? "AI가 쓴 초안이에요. 보내기 전에 고쳐 쓰세요." : "기본 템플릿이에요 (AI 연결 안 됨). 보내기 전에 고쳐 쓰세요.";
+  $("draftInfo").textContent = `${o ? "도입 문장만 AI 작성" : "기본 템플릿"} · 숫자는 계산 결과에서 삽입 · 추가 확인 ${f.pending}건 · 발송 전 검토 필요`;
   madeKey = draftKey(); S.mailed[S.buyer] = true; save(); renderNeg(); renderJourney(currentView());
   btn.disabled = false; btn.innerHTML = `${ic("spark")}다시 쓰기`; toast("메일 초안을 만들었어요", "복사", copyDraft);
 };
@@ -797,6 +836,7 @@ function gaugeHTML(id) {
 }
 function setGauge(id, v, label) {
   const g = $(id); if (!g) return;
+  if (!Number.isFinite(v)) { g.querySelector(".read b").textContent = "산출 보류"; g.querySelector(".read small").textContent = "입력 확인 필요"; return; }
   const f = Math.max(0, Math.min(GMAX, v)) / GMAX, prog = g.querySelector(".prog");
   prog.setAttribute("stroke-dasharray", `${(f * GL).toFixed(1)} ${GL.toFixed(1)}`);
   prog.setAttribute("stroke", v < 0 ? "#E5484D" : v >= 1 ? "#1FA971" : `url(#${id}g)`);
@@ -851,12 +891,12 @@ function ctx() {
   const rows = S.items.map((it) => ({ it, r: calc(it) }));
   const inc = sum(rows, (x) => x.r.inc), now = sum(rows, (x) => x.r.pNow), fut = sum(rows, (x) => x.r.pFut), dNow = sum(rows, (x) => x.r.dNow), dFut = sum(rows, (x) => x.r.dFut);
   const nr = negRows(), nNow = sum(nr, (x) => x.r.pNow), nProf = sum(nr, (x) => x.profit);
-  return { rows, inc, now, fut, dNow, dFut, be: dFut ? 1 - dNow / dFut : 0, loss: rows.filter((x) => newLoss(x.r)), pend: todo(), days: Math.max(0, Math.ceil((D28 - new Date()) / 864e5)), nr, nNow, nProf };
+  return { rows, inc, now, fut, dNow, dFut, be: keepLine(rows.map((x) => ({...x}))), loss: rows.filter((x) => newLoss(x.r)), pend: todo(), days: Math.max(0, Math.ceil((D28 - new Date()) / 864e5)), nr, nNow, nProf };
 }
 function ctxText(c) {
   return `회사: ${CNfull()}, 미국에 금형 수출
-세율 가정: 부속서 III 금형은 2027년까지 한국 합산 최대 15%, 2028년 1월 1일부터 25%. 부속서에 없는 8480 금형은 일반(301조) 12.5%로 추론. 부속서 III는 금속 무게 15% 미만이면 빠짐.
-전체: 관세 지금 ${usdx(c.dNow)} → 2028 ${usdx(c.dFut)} (연 +${usdx(c.inc)}), 이익 지금 ${usdx(c.now)} → 그대로 두면 ${usdx(c.fut)}. 지금 이익을 지키려면 관세 전체의 ${pct(c.be)}를 바이어가 내야 함. 인상까지 D-${c.days}.
+세율 가정: 부속서 III 금형은 2027년까지 한국 합산 최대 15%, 2028년 1월 1일부터 25%. 부속서에 없는 품목의 12.5%는 미검증 예시 가정. 미등재만으로 301조 적용을 판단하지 말 것. 부속서 III는 금속 무게 15% 미만이면 빠짐.
+전체: 관세 지금 ${usdx(c.dNow)} → 2028 ${usdx(c.dFut)} (연 +${usdx(c.inc)}), 이익 지금 ${usdx(c.now)} → 그대로 두면 ${usdx(c.fut)}. 기존 이익 회복 순개선액 ${usdx(Math.max(0,c.now-c.fut))}. 실제 목표가격은 협상 화면에서 과세가격 가정별 계산. 인상까지 D-${c.days}.
 품목: ${c.rows.map((x) => `${x.it.name}(${x.it.hts}, ${x.r.t}, 바이어 ${x.it.buyer}, 관세 내는 쪽 ${PYL[x.r.py]}, 관세 +${usdx(x.r.inc)}/년, 2028 이익 ${usdx(x.r.pFut)}, ${x.it.status === "ok" ? "코드 확인" : "AI 추천·확인 전"})`).join("; ")}
 최근 관세 뉴스: ${NEWS.slice(0, 5).map((n) => `${n.d} ${n.title} (영향: ${n.impact})`).join(" / ")}
 다가오는 일정: ${allEvents().filter((e) => e.d && e.d >= ymd(new Date())).slice(0, 5).map((e) => `${e.d} ${e.t}`).join(" / ")}
@@ -865,7 +905,7 @@ function ctxText(c) {
 function faq(q) {
   const c = ctx(), t = q.replace(/\s/g, "");
   if (/자동차부품|차부품|자동차관세|자동차232|자동차회사|전기차회사/.test(t)) return { text: "바이어가 자동차 회사여도, 우리가 파는 게 금형이면 자동차 232조가 아니에요.\n자동차 232조(부품 15%)는 범퍼·도어 같은 자동차 부품(8708 등)에 붙어요. 금형은 8480·8207로 분류돼서 금속 232조가 붙어요. 사출 금형은 부속서 III라 지금 15%, 2028년 25%예요.\n반대로 부품 자체를 판다면 대부분 자동차 232조만 붙고 금속 232조는 겹치지 않아요. 애매하면 관세사에게 확인해 주세요.", go: "classify" };
-  if (/금속을줄|금속줄|설계변경|소재변경|15%밑|15%미만|경계/.test(t)) return { text: "네, 일부 품목은 그래요. 부속서 I-B·III 물건은 72·73·74·76류(철강·구리·알루미늄 제품)가 아니면, 철강·알루미늄·구리를 합친 무게가 15% 미만일 때 232조가 빠지고 일반 트랙(12.5%)이 돼요.\n금형은 대부분 강재라 현실적으로 어렵고, 금속 비중이 낮은 부품·조립품에서 쓸 만해요. 관세 분석 → 품목별 대응 전략에서 금속 무게를 바꿔 보면 1년에 얼마 아끼는지 바로 보여 드려요.\n성능, 바이어 승인, 원가도 같이 따져 보고 관세사와 확인하세요.", go: "analysis" };
+  if (/금속을줄|금속줄|설계변경|소재변경|15%밑|15%미만|경계/.test(t)) return { text: "네, 일부 품목은 별도 검토가 가능해요. 부속서 I-B·III 물건은 72·73·74·76류(철강·구리·알루미늄 제품)가 아니면, 철강·알루미늄·구리를 합친 무게가 15% 미만일 때 232조가 빠지고 다른 관세 적용 여부를 별도로 확인해야 해요. 앱의 12.5%는 미검증 비교 가정이에요.\n금형은 대부분 강재라 현실적으로 어렵고, 금속 비중이 낮은 부품·조립품에서 쓸 만해요. 관세 분석 → 품목별 대응 전략에서 금속 무게를 바꿔 보면 1년에 얼마 아끼는지 바로 보여 드려요.\n성능, 바이어 승인, 원가도 같이 따져 보고 관세사와 확인하세요.", go: "analysis" };
   if (/사출성형기|성형기|머시닝|로봇|컨베이어|설비|공작기계/.test(t)) return { text: "네, 금형뿐 아니라 사출성형기(8477.10), 성형기 부품(8477.90), 머시닝센터(8457.10), 압연기 롤(8455.30), 산업용 로봇(8428.70), 컨베이어(8428.33·39), 대형 변압기(8504.23)도 부속서 III예요.\n그래서 지금은 합산 15%, 2028년부터 25% 체계로 같이 올라요. 품목 분류 화면의 '관세 코드표'에서 '성형기·공작기계', '산업설비·공조'를 눌러 보세요.", go: "classify" };
   if (/플랜지|관이음|스프링|체인|단조|주물/.test(t)) return { text: "플랜지·관이음쇠(7307), 스프링(7320), 롤러 체인(7315), 단조·주조 철강 제품(7325·7326)은 부속서 I-A라 지금도 50%예요. 73류라 금속 무게 15% 기준도 없어요.\n관세 코드표의 '관이음·플랜지', '스프링·체인·단조품'에서 코드를 볼 수 있어요.", go: "classify" };
   if (/한국만|우리만|혜택|경쟁국|독일|일본|대만|다른나라/.test(t)) return { text: "아니에요. 금형이 들어간 부속서 III의 '합산 15%'는 정상교역국이면 어느 나라든 똑같이 받아요. 한국 이름이 따로 들어간 15% 상한은 이동식 기계(부속서 I-C)뿐이에요.\n그래서 2027년까지는 독일·일본·대만 금형과 같은 조건이고, 2028년엔 다 같이 25% 체계로 올라요. 다만 한국은 한미 FTA로 기본관세가 0%라, 기본관세(사출 금형 3.1%)를 내는 독일·대만보다 조금 유리할 수 있어요.\n관세 분석 화면의 '경쟁국과 비교'에서 볼 수 있어요.", go: "analysis" };
@@ -876,7 +916,7 @@ function faq(q) {
   if (/FCA|DDP|인도조건|조건바꾸|수입자/.test(t)) return { text: "DDP는 우리 회사가 미국 관세까지 내는 조건이고, FCA·FOB는 바이어가 수입자로 관세를 내요.\nFCA로 바꾸면 2028년 관세를 바이어가 직접 내는 대신, 보통 단가를 조금 낮춰 줘야 해요. 가격 협상 화면의 '바이어가 다른 걸 요구하면? → 인도조건 바꾸기'에서 얼마까지 낮춰도 되는지 볼 수 있어요.", go: "negotiate" };
   if (/301|과잉생산|공청회|12\.5/.test(t)) return { text: "부속서에 없는 품목은 232조 대신 301조 관세를 내요. 지금 한국은 12.5%(강제노동 301조)예요.\n11월 25일 USTR이 과잉생산 301조 관세안을 냈는데, 한국은 한미 합의대로 최대 15%예요. 의견서는 2027년 1월 5일까지, 공청회는 1월 25일이고 그 뒤 확정될 수 있어요. 232조가 붙는 금형에는 겹쳐 붙지 않아요.", go: "news" };
   if (/적자|손해|마이너스/.test(t)) return c.loss.length ? { text: `2028년에 적자로 바뀌는 품목은 ${c.loss.length}개예요.\n${c.loss.map((x) => `· ${x.it.name}: ${usd(x.r.pFut)}`).join("\n")}\n관세 분석 화면에서 '적자 품목만'을 누르면 모아서 볼 수 있어요.`, go: "analysis" } : { text: "지금 조건에서는 적자로 바뀌는 품목이 없어요.", go: "analysis" };
-  if (/바이어|협상|올려|인상해|메일|가격/.test(t)) return { text: `지금 이익을 그대로 지키려면 2028년 관세 전체의 ${pct(c.be)} 정도를 바이어가 내줘야 해요. 늘어난 관세만 나누는 방식이면 전부(100%)를 넘겨야 같은 이익이 나와요.\n가격 협상 화면에서 바이어별로 비율을 바꿔 보고, 그대로 영어 메일 초안까지 만들 수 있어요.`, go: "negotiate" };
+  if (/바이어|협상|올려|인상해|메일|가격/.test(t)) return { text: `선택한 시나리오에서 기존 이익 회복에 필요한 순개선액은 ${usd(Math.max(0,c.now-c.fut))}예요. 단가 조정 시 관세도 달라질 수 있으므로 협상 화면의 거래별 목표가격을 확인하세요.\n가격 협상 화면에서 바이어별로 비율을 바꿔 보고, 그대로 영어 메일 초안까지 만들 수 있어요.`, go: "negotiate" };
   if (/15|금속|무게/.test(t)) return { text: "부속서 I-B와 III에 있는 물건은 금속 무게가 전체의 15%보다 적으면 금속 관세 대상에서 빠져요.\n그런데 금형은 대부분 금속이라 85~98%예요. 그래서 설계를 바꿔 빠져나가기는 어려워요.", go: "classify" };
   if (/뉴스|소식|기사/.test(t)) return { text: `최근 관세 소식 중에 사장님 회사에 중요한 건 이거예요.\n${NEWS.filter((n) => n.hot).map((n) => `· ${n.d.slice(5).replace("-", "/")} ${n.title}\n  → ${n.impact}`).join("\n")}\n자세한 건 일정·뉴스 화면에서 볼 수 있어요.`, go: "news" };
   if (/일정|언제까지|마감|캘린더|달력/.test(t)) { const up = allEvents().filter((e) => e.d && e.d >= ymd(new Date())).slice(0, 4); return { text: `다가오는 주요 일정이에요.\n${up.map((e) => `· ${e.d.replace(/-/g, ".")} ${e.t} (D-${dday(e.d)})`).join("\n")}\n일정·뉴스 화면에서 구글 캘린더에 바로 넣을 수 있어요.`, go: "news" }; }
@@ -975,7 +1015,7 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); toast
 const TERMS = {
   HTS: ["HTS 코드", "미국이 수입하는 물건마다 붙이는 10자리 번호예요. 이 번호로 관세가 정해져요. 한국 HS 코드와 앞 6자리는 같지만, 뒤 4자리는 미국이 따로 나눠요."],
   "232": ["232조 관세", "미국이 '국가 안보'를 이유로 철강·알루미늄·구리가 들어간 물건에 매기는 관세예요. 2026년 4월부터 부속서(목록)별로 세율이 달라졌어요."],
-  track: ["트랙 (부속서)", "같은 금형이라도 어느 목록(부속서)에 들어가느냐에 따라 세율이 달라요. 마지오는 부속서 I-A(50%), I-B(25%), III(지금 15% → 2028년 25%), 일반(301조, 12.5%)으로 나눠 계산해요."],
+  track: ["트랙 (부속서)", "같은 금형이라도 어느 목록(부속서)에 들어가느냐에 따라 세율이 달라요. 마지오는 부속서 I-A(50%), I-B(25%), III(지금 15% → 2028년 25%), 미검증 세율 가정(12.5%)으로 나눠 계산해요."],
   DDP: ["누가 관세를 내나요? (DDP · FCA · DAP)", "DDP 조건이면 우리 회사가 미국 관세까지 내고 물건을 넘겨요. FCA·DAP 조건이면 미국 바이어가 수입자로서 관세를 내요. 계약 조건만 바꿔도 관세 부담이 바이어 쪽으로 넘어갈 수 있어요."],
   fta: ["FTA와 232조 관세", "232조 관세는 국가 안보 조치라서 한미 FTA 혜택과 상관없이 붙어요. FTA로 기본 관세가 0%여도 232조 관세는 내야 해요. 대신 232조가 붙는 철강 제품에는 상호관세가 겹치지 않아요."],
   ntr: ["부속서 III 15%는 누가 받나요?", "금형이 들어간 부속서 III의 '기본관세 합산 15%'는 정상교역(NTR) 국가면 모두 받아요. 한국만의 혜택이 아니에요. 러시아·북한처럼 정상교역 관계가 아닌 나라만 25%예요. 한국 이름이 들어간 15% 상한은 6월에 생긴 부속서 I-C(이동식 기계)예요."],
@@ -986,8 +1026,8 @@ document.addEventListener("click", (e) => { const t = e.target.closest(".term");
   $("askMore").onclick = () => { closePanels(); openChat(); ask(`${d[0]}가 뭐예요?`); }; });
 
 /* ---------- 엑셀로 한 번에 올리기 ---------- */
-const BULK_HEAD = ["품목명", "제품 설명", "한국 HS", "금속 무게(%)", "단가(USD)", "원가(USD)", "연간 수량", "바이어", "관세 내는 쪽(우리/바이어/모름)"];
-const BULK_EX = [["냉장고 도어 사출금형", "냉장고 문 손잡이용 플라스틱 사출금형", "8480.71-0000", "90", "70000", "52000", "6", "B사 (가전)", "우리"], ["샴푸 용기 블로우 금형", "샴푸 병을 부풀려 만드는 금형", "8480.79-0000", "88", "40000", "30000", "5", "C사 (화장품 용기)", "바이어"]];
+const BULK_HEAD = ["품목명", "제품 설명", "한국 HS", "금속 무게(%)", "과세가격(USD)", "원가(USD)", "연간 수량", "바이어", "관세 내는 쪽(우리/바이어/모름)", "실제 계약가(USD)", "별도 물류비(USD)", "단가 인하 전가율(%)"];
+const BULK_EX = [["냉장고 도어 사출금형", "냉장고 문 손잡이용 플라스틱 사출금형", "8480.71-0000", "90", "70000", "52000", "6", "B사 (가전)", "우리", "80500", "0", "0"], ["샴푸 용기 블로우 금형", "샴푸 병을 부풀려 만드는 금형", "8480.79-0000", "88", "40000", "30000", "5", "C사 (화장품 용기)", "바이어", "40000", "0", "30"]];
 function parseTable(txt) {
   const lines = txt.replace(/\r/g, "").split("\n").filter((l) => l.trim());
   const sep = lines[0] && lines[0].includes("\t") ? "\t" : ",";
@@ -1001,7 +1041,11 @@ function parseTable(txt) {
     if (isNaN(cost) || cost < 0) err.push("원가가 비었거나 0보다 작아요");
     if (isNaN(qty) || qty < 1 || !Number.isInteger(qty)) err.push("연간 수량은 1 이상 정수여야 해요");
     const pw = String(r[8] || ""), payer = /우리|DDP|us|수출/i.test(pw) ? "us" : /바이어|buyer|FCA|FOB|DAP|EXW|수입/i.test(pw) ? "buyer" : "";
-    return { row: i + 1, err, name: r[0], desc: r[1] || r[0], kr: r[2] || "", metal: metal / 100, price, cost, qty, buyer: r[7] || "신규 바이어", payer };
+    const salePrice = r[9] ? num(r[9]) : undefined, logistics = r[10] ? num(r[10]) : 0, indirectPct = r[11] ? num(r[11]) : 0;
+    if (salePrice !== undefined && (!Number.isFinite(salePrice) || salePrice < 0)) err.push("계약가격 오류");
+    if (!Number.isFinite(logistics) || logistics < 0) err.push("물류비 오류");
+    if (!Number.isFinite(indirectPct) || indirectPct < 0 || indirectPct > 100) err.push("전가율은 0~100%예요");
+    return { row: i + 1, err, salePrice, logistics, indirectPct, priceSource: salePrice === undefined ? "legacy-assumption" : "user", name: r[0], desc: r[1] || r[0], kr: r[2] || "", metal: metal / 100, price, cost, qty, buyer: r[7] || "신규 바이어", payer };
   });
 }
 async function aiBulk(list) {
@@ -1093,22 +1137,22 @@ function reportText(d) {
 2. 그대로 두면 이익이 ${usd(d.now)} → ${usd(d.fut)} (지금의 ${pct(d.now ? Math.max(0, d.fut) / d.now : 0)})
 3. 적자로 바뀌는 품목: ${d.loss.length ? d.loss.map((x) => x.it.name).join(", ") : "없음"}
 4. 관세가 많이 오르는 품목: ${d.top.map((x) => `${x.it.name}(+${usd(x.r.inc)})`).join(", ")}
-5. 지금 이익을 지키려면 관세 전체의 ${pct(d.be)}를 바이어가 부담해야 해요.
+5. 기존 이익 회복 순개선액 ${usd(Math.max(0,d.now-d.fut))}. 실제 목표가격은 계약가격·과세가격 연결 가정에 따라 달라져요.
 6. 할 일: 코드 확인 ${todo().length}개 → 관세사 확인 / 바이어 ${d.buyers.length}곳과 가격 협상 (큰 순서: ${d.buyers.slice(0, 3).map((x) => x.b).join(", ")}) / 수출바우처 관세 대응 패키지 신청 준비
-※ 세율은 가정값이에요. 실제 신고 전 관세사 확인이 필요해요.`;
+※ 가정 포함 시나리오예요. 계약가격·코드·세율의 확인 상태는 관세 분석 화면에서 확인하세요.`;
 }
 function openReport() {
   const d = reportData();
   openModal("한 장 요약 보고서", "경영회의·은행 상담 때 그대로 쓰세요", "chart", `
     <div class="rep"><h4>${esc(CNfull())} · 미국 관세 영향 요약</h4><div class="muted">${new Date().toLocaleDateString("ko-KR")} 기준 · 마지오</div>
-      <div class="grid3"><div><small>2028년 우리 부담 관세 증가</small><b>+${usd(d.inc)}</b><small>통관 전체 +${usd(d.cInc)}</small></div><div><small>그대로 두면 이익</small><b>${money(d.fut)}</b></div><div><small>이익 유지에 필요한 바이어 부담</small><b>${pct(d.be)}</b></div></div>
+      <div class="grid3"><div><small>2028년 우리 부담 관세 증가</small><b>+${usd(d.inc)}</b><small>통관 전체 +${usd(d.cInc)}</small></div><div><small>그대로 두면 이익</small><b>${money(d.fut)}</b></div><div><small>기존 이익 회복 순개선액</small><b>${usd(Math.max(0,d.now-d.fut))}</b></div></div>
       <b>꼭 봐야 할 것</b><ol>
         <li>세율 인상까지 D-${d.days} (2028.1.1, 부속서 III 15% → 25%)</li>
         <li>적자로 바뀌는 품목: ${d.loss.length ? esc(d.loss.map((x) => x.it.name).join(", ")) : "없음"}</li>
         <li>관세가 많이 오르는 품목: ${esc(d.top.map((x) => `${x.it.name} +${usd(x.r.inc)}`).join(", "))}</li>
         <li>협상 우선 바이어: ${esc(d.buyers.slice(0, 3).map((x) => `${x.b} +${usd(x.inc)}`).join(", "))}</li>
         <li>할 일: 코드 확인 ${todo().length}개, 바이어 협상, 수출바우처 관세 대응 패키지 준비</li></ol>
-      <p class="muted" style="margin:10px 0 0">세율은 가정값이에요. 실제 신고 전 관세사 확인이 필요해요.</p></div>
+      <p class="muted" style="margin:10px 0 0">가정 포함 시나리오예요. 입력 확인 상태와 미검증 세율은 관세 분석 화면에서 확인하세요.</p></div>
     <div class="row noprint"><button type="button" class="btn" id="repPrint">인쇄 · PDF 저장</button><button type="button" class="btn ghost" id="repCopy">글로 복사</button></div>`);
   $("repPrint").onclick = () => { try { window.print(); } catch (e) { toast("이 화면에서는 인쇄가 막혀 있어요. '글로 복사'를 써 주세요"); } };
   $("repCopy").onclick = () => copyText(reportText(d));
@@ -1203,7 +1247,7 @@ function codesHTML(g) {
   return `<div class="search" style="margin-bottom:10px">${ic("search")}<input id="codeQ" type="search" placeholder="코드나 품목 이름으로 찾기 (예: 8482, 볼트)" value="${esc(codeQ)}" aria-label="코드 찾기"></div><div class="chips" style="margin-bottom:12px">${[...(mine.length ? ["mine"] : []), "all", ...GRPS].map((x) => `<button type="button" data-cg="${esc(x)}" aria-pressed="${x === g}">${x === "all" ? "전체" : x === "mine" ? "우리 품목" : esc(x)} <em>${x === "all" ? CODES.length : x === "mine" ? CODES.filter((c) => mine.includes(c.grp)).length : CODES.filter((c) => c.grp === x).length}</em></button>`).join("")}</div>
   <div class="scroll"><table class="tbl" style="min-width:560px"><thead><tr><th>미국 HTS</th><th>품목</th><th>부속서</th><th class="n">지금~2027</th><th class="n">2028~</th></tr></thead><tbody>${list.length ? "" : '<tr><td colspan="5" class="empty">찾는 코드가 없어요</td></tr>'}${list.map((c) => { const r = S.rates[c.annex]; const inf = c.src.includes("추론");
     return `<tr><td class="num" style="white-space:nowrap">${esc(c.hts)}</td><td style="min-width:200px"><span style="display:flex;gap:10px;align-items:center"><span class="tile gray" style="width:30px;height:30px;flex:none">${ic(c.icon)}</span><span>${esc(c.name)}<br><span class="muted" style="font-size:12px">${esc(c.grp)}</span></span></span></td><td style="white-space:nowrap"><span class="badge ${inf ? "ai" : "track"}">${inf ? "추론 · " : ""}${esc(c.annex)}</span></td><td class="n">${pct(r[0])}</td><td class="n">${pct(r[1])}</td></tr>`; }).join("")}</tbody></table></div>
-  <p class="muted" style="margin:10px 0 0;line-height:1.6">· 확정: 2026년 4월 백악관 부속서(I-A·I-B·III)와 6월 관보(2026-11314)의 부속서 III 목록에 실린 코드예요.<br>· 추론: 목록에 없어서 일반(301조) 트랙으로 본 코드예요. 관세사 확인이 필요해요.<br>· I-B·III는 72·73·74·76류가 아니면 금속 무게 15% 미만일 때 일반 트랙이 돼요. 표는 금속 15% 이상 기준이에요.<br>· 건설·농업용 이동 장비(부속서 I-C, 2026년 6월 신설)는 이 표에 없어요.</p>`;
+  <p class="muted" style="margin:10px 0 0;line-height:1.6">· 기존 수록 근거: 2026년 4월 백악관 부속서(I-A·I-B·III)와 6월 관보(2026-11314)의 부속서 III 목록에 실린 코드예요.<br>· 미검증: 부속서 미등재만으로 다른 관세를 판정할 수 없어요. 12.5%는 기존 예시 비교용 가정이며 적용세율 확인이 필요해요.<br>· I-B·III는 72·73·74·76류가 아니면 금속 무게 15% 미만일 때 일반 트랙이 돼요. 표는 금속 15% 이상 기준이에요.<br>· 건설·농업용 이동 장비(부속서 I-C, 2026년 6월 신설)는 이 표에 없어요.</p>`;
 }
 function openCodes(g = (S.company && S.company.groups && S.company.groups.length) ? "mine" : "all") {
   openModal("관세 코드표", `금형부터 기계 부품까지 ${CODES.length}개 · 세율은 지금 가정 기준`, "sheet", codesHTML(g));
@@ -1263,7 +1307,7 @@ const NEWS = [
   { d: "2026-07-08", src: "산업통상부", tag: "sup", title: "긴급지원바우처 4차: 고환율·수출통제 피해기업 지원", sum: "환위험 보험료 선금 지원이 새로 생기고 무역보험 지원 한도가 1천만 원에서 2천만 원으로 늘었어요. 서비스는 12월 31일까지 끝내야 지원돼요.", impact: "환율 때문에 부담이 커졌다면, 남은 기간에 쓸 수 있는지 확인해 보세요.", url: "https://www.motir.go.kr/attach/down/aa4abe331409819421ff269b271f06a6/ec26b409bf1e7066828d6babe27cc67a/778bdbf5db9ced7c8fd52756c00bf0cd" },
   { d: "2025-12-10", src: "헬로티", tag: "sup", title: "2026 수출바우처 1,502억 원…관세 대응 바우처 통합", sum: "관세 피해 컨설팅, 대체 공급망 확보 같은 관세 대응 패키지를 상시로 쓸 수 있게 했고, 패키지를 쓰면 최대 5천만 원까지 한도를 더 줘요.", impact: "2027년 공고도 비슷한 시기(12월)에 나올 가능성이 커요.", url: "https://hellot.net/news/article.html?no=108100" },
   { d: "2026-08-07", src: "PlasticsToday", tag: "232", title: "상무부, 파생상품 14개 직권 추가 제안", sum: "4월 개편으로 생긴 '직권 추가' 권한을 처음 썼어요. 알루미늄 분말, 소화기, 농업용 트레일러 등 14개를 제안했고 의견은 8월 27일까지 받았어요. 코드로는 20개(알루미늄 분말 7603.10, 용접기 부품 8515.90, 전선 8544.49 등)이고 제안 세율은 15~50%, 대부분 25%예요. 6월엔 알루미늄 인쇄판·철제 선반이 이미 들어갔어요.", impact: "업계 신청 창구가 없어져서 언제든 품목이 늘 수 있어요. 마지오가 관보를 보고 금형·부품 코드가 들어가면 바로 알려드릴게요.", url: "https://www.plasticstoday.com/legislation-regulations/commerce-department-seeks-public-input-on-expanded-section-232-tariffs" },
-  { d: "2026-07-24", src: "파이낸셜뉴스", tag: "301", title: "강제노동 301조 관세 한국 12.5% 확정", sum: "대법원이 상호관세를 무효화한 뒤 USTR이 대체 관세로 강제노동 301조 관세를 확정했어요. 한국은 12.5%이고, 미국은 한미 합의 15% 상한을 지키겠다고 했어요.", impact: "부속서에 없는 금형(몰드베이스·다이캐스팅 등)은 이 12.5% 트랙이에요. 232조가 붙는 금형에는 겹쳐 붙지 않아요.", url: "https://www.fnnews.com/news/202607241157163816" },
+  { d: "2026-07-24", src: "파이낸셜뉴스", tag: "301", title: "강제노동 301조 관세 한국 12.5% 확정", sum: "대법원이 상호관세를 무효화한 뒤 USTR이 대체 관세로 강제노동 301조 관세를 확정했어요. 한국은 12.5%이고, 미국은 한미 합의 15% 상한을 지키겠다고 했어요.", impact: "해당 품목의 적용 여부와 중복 부과 규칙은 별도 검토가 필요해요. 앱의 12.5%는 미검증 비교 가정이에요.", url: "https://www.fnnews.com/news/202607241157163816" },
   { d: "2026-11-25", src: "서울경제", tag: "301", title: "과잉생산 301조, 의견서 1월 5일·공청회 1월 25일", sum: "USTR 관보에 '모든 한국산 품목에 최대 15%'를 검토한다고 적혀 있어요. 이의가 있으면 2027년 1월 5일까지 의견서를 내고, 공청회는 1월 25일이에요.", impact: "일정·뉴스 달력에 두 날짜를 넣어 뒀어요. 일반 트랙 품목이 있다면 결과를 꼭 확인하세요.", url: "https://m.sedaily.com/article/20119101" },
   { d: "2026-06-24", src: "뉴스1", tag: "232", hot: true, title: "파스너 50%·변속기 부품 25%…\"바이어가 결제기일 연장 요구\"", sum: "232조 개편 뒤 한 파스너 업체는 완제품 가격 전체에 50%를 내게 됐고, 미국 바이어는 관세를 나누는 대신 결제기일을 늘려 달라고 했어요. 변속기 부품 업체는 15%→25%가 됐고 바이어가 신규 프로젝트를 현지 업체에 먼저 묻는대요.", impact: "관세 압박은 단가만이 아니라 결제기일·계약 조건으로도 와요. 가격 협상 화면의 '바이어가 다른 걸 요구하면?'에서 비용을 비교해 보세요.", url: "https://www.news1.kr/industry/sb-founded/6205918" },
   { d: "2026-04-06", src: "산업통상부", tag: "232", title: "232조 개편, 한미 FTA로 경쟁국보다 유리한 면도", sum: "산업부는 개편으로 중소·중견기업의 계산 부담이 줄고, 파생상품의 한미 FTA 세율이 0%라 경쟁국보다 유리한 면이 있다고 했어요.", impact: "금형은 지금 15%로 경쟁국과 같지만, 2028년엔 기본관세가 있는 독일·대만산보다 3.1%p 낮을 수 있어요(관세 분석 → 경쟁국 비교).", url: "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171700/view" },
@@ -1338,7 +1382,7 @@ function route() {
   document.querySelectorAll("#nav a").forEach((a) => { if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   renderJourney(v); renderCta(v);
 }
-function renderAll() { applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderStrat(); renderComp(); renderFx(); renderNeg(); renderAlt(); renderCal(); renderNews(); renderNoti(); route(); }
+function renderAll() { migrateContracts(); save(); applyCur(); renderList(); renderHeroC(); renderDetail(); renderAnalysis(); renderStrat(); renderComp(); renderFx(); renderNeg(); renderAlt(); renderCal(); renderNews(); renderNoti(); route(); }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 $("krSel").insertAdjacentHTML("beforeend", [...new Set(CODES.map((c) => c.kr))].map((k) => `<option>${k}</option>`).join(""));
 applyBig(); renderAll();

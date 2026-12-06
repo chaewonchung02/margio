@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <!-- 아이콘 (두 톤, 둥근 모서리) -->
@@ -121,11 +121,13 @@
           <div class="two">
             <label>한국 HS<select name="kr" id="krSel"><option value="">모름</option></select></label>
             <label>금속 무게 (%)<input name="metal" type="number" min="0" max="100" step="0.01" value="90" required></label>
-            <label>단가 (USD)<input name="price" type="number" min="0" step="100" value="50000"></label>
+            <label>과세가격 / 개 (USD)<input name="price" type="number" min="0" step="0.01" value="50000" required></label>
+            <label>실제 계약 판매가 / 개 (USD)<input name="salePrice" type="number" min="0" step="0.01" value="50000" required></label>
+            <label>별도 판매자 물류비 / 개 (USD)<input name="logistics" type="number" min="0" step="0.01" value="0" required></label>
             <label>원가 (USD)<input name="cost" type="number" min="0" step="100" value="38000"></label>
             <label>연간 수량<input name="qty" type="number" min="1" value="1"></label>
             <label>바이어<input name="buyer" value="신규 바이어"></label>
-            <label>미국 관세 내는 쪽<select name="payer"><option value="">모름 (우리가 낸다고 계산)</option><option value="us">우리 회사 (DDP)</option><option value="buyer">바이어 (FCA·FOB·DAP)</option></select></label>
+            <label>미국 관세 내는 쪽<select name="payer"><option value="">모름 (손익 계산 보류)</option><option value="us">우리 회사 (DDP)</option><option value="buyer">바이어 (FCA·FOB·DAP)</option></select></label>
           </div>
           <button type="submit" class="btn wide"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>AI로 분류하고 추가</button>
         </form>
@@ -140,6 +142,7 @@
   <div class="sec-head"><div><h1>관세 분석</h1><p class="lead">2028년 1월 1일 <button type="button" class="term" data-term="232">232조</button> 세율이 바뀌면 품목별로 관세와 이익이 어떻게 달라지는지 봐요.</p></div><span class="dday" id="dday"></span></div>
   <div class="hero-card" id="heroA"></div>
   <div class="kpis" id="kpis"></div>
+  <div class="panel" id="qualitySummary"></div>
   <div class="insights" id="insights"></div>
   <h2 class="mini" style="margin:4px 0 10px">바로 할 수 있는 일</h2>
   <div class="todo-cards">
@@ -189,11 +192,11 @@
     <div class="panel form">
       <fieldset class="seg">
         <legend>부담 기준 <button type="button" class="term" data-term="DDP">누가 관세를 내나요?</button></legend>
-        <label><input type="radio" name="basis" value="inc" checked><span><b>늘어난 관세만 나누기</b><small>2028년에 더 내는 10%p만 나눠요</small></span></label>
-        <label><input type="radio" name="basis" value="all"><span><b>관세 전체 나누기</b><small>2028년 관세 25% 전체를 나눠요</small></span></label>
+        <label><input type="radio" name="basis" value="inc" checked><span><b>늘어난 관세만 나누기</b><small>입력한 세율 차이로 생긴 추가 직접 관세 기준</small></span></label>
+        <label><input type="radio" name="basis" value="all"><span><b>관세 전체 나누기</b><small>변경 후 판매자 직접 관세 총액 기준</small></span></label>
       </fieldset>
-      <label for="ratio" class="ratio-l">바이어 부담 비율 <b id="ratioV"></b></label>
-      <input id="ratio" type="range" min="0" max="100" step="5" value="50">
+      <label for="ratio" class="ratio-l">가격 조정액 / 기준 관세액 (%) <b id="ratioV"></b></label>
+      <input id="ratio" type="range" min="0" max="200" step="1" value="50">
       <div class="chips quick" id="quick" aria-label="빠른 선택"></div>
     </div>
     <div class="panel" id="negOut" aria-live="polite"></div>
@@ -202,6 +205,7 @@
     <div class="panel-head"><h2>이 바이어 품목</h2></div>
     <div class="scroll"><table class="tbl" id="negTbl"></table></div>
   </div>
+  <div class="panel" id="thresholds"></div>
   <div class="panel" id="alt"></div>
   <div class="panel draft" id="draft">
     <div class="panel-head"><h2><svg class="ic blue" aria-hidden="true"><use href="#i-mail"/></svg>협상 메일 초안</h2><span class="muted" id="draftInfo">위 계산 결과로 영어 메일을 써요</span></div>
@@ -283,6 +287,7 @@
 <div class="scrim" id="scrim" hidden></div>
 <div class="su" id="su" hidden role="dialog" aria-modal="true" aria-label="회사 등록"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
-<script src="app.js?v=21"></script>
+<script src="decision-engine.js?v=1"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

@@ -657,3 +657,10 @@ body.su-on .fab,body.su-on .bottom-cta{display:none!important}
 .sg-tbl{min-width:600px}.sg-tbl td:first-child{white-space:nowrap}.sg-tbl td:nth-child(2){white-space:nowrap}
 @media(max-width:900px){.sg-top{grid-template-columns:auto auto minmax(0,1fr)}.sg-n{justify-content:flex-start}}
 @media(max-width:600px){.ssum{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 4px}.ssum .ss{flex:none}.sg{padding:16px}.sg-t h3{font-size:16px}}
+
+/* Contract inputs and comparison tables */
+.dl select{width:100%;margin-top:4px;min-width:0}
+#negTbl small{display:block;color:var(--sub);font-size:12px}
+#alt .tbl,#thresholds .tbl{min-width:760px}
+#alt .dl{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#qualitySummary p{line-height:1.65}

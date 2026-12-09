@@ -831,8 +831,8 @@ function gaugeHTML(id) {
     <text x="${mt[0]}" y="${mt[1]}" font-size="11" font-weight="700" fill="#121A2E" text-anchor="middle">지금 이익</text>
     <text x="${e0[0]}" y="${+e0[1] + 20}" font-size="11" fill="#8A93A8" text-anchor="middle">0%</text>
     <text x="${e1[0]}" y="${+e1[1] + 20}" font-size="11" fill="#8A93A8" text-anchor="middle">150%</text>
-    <g class="needle" style="transform-origin:120px 120px;transform:rotate(135deg)"><path d="M120 115L188 120L120 125Z" fill="#121A2E"/><circle cx="120" cy="120" r="10" fill="#121A2E"/><circle cx="120" cy="120" r="4" fill="#fff"/></g>
-  </svg><div class="read" style="top:68%"><b></b><small></small></div></div>`;
+    <g class="needle" style="transform-origin:120px 120px;transform:rotate(135deg)"><path d="M120 115L176 120L120 125Z" fill="#121A2E"/><circle cx="120" cy="120" r="10" fill="#121A2E"/><circle cx="120" cy="120" r="4" fill="#fff"/></g>
+  </svg><div class="read" style="top:84%"><b></b><small></small></div></div>`;
 }
 function setGauge(id, v, label) {
   const g = $(id); if (!g) return;

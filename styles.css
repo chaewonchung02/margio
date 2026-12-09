@@ -277,9 +277,9 @@ fieldset.seg small{display:block;font-size:13px;color:var(--sub)}
 .gauge .needle{transition:transform .9s cubic-bezier(.25,1.4,.5,1)}
 .gauge .prog{transition:stroke-dasharray .7s var(--ease),stroke .3s}
 .gauge .read{position:absolute;left:0;right:0;top:50%;text-align:center}
-.gauge .read b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
-.gauge .read small{color:var(--sub);font-size:13px}
-.hero-card .gauge .read b{font-size:26px}
+.gauge .read b{display:inline-block;padding:0 6px;border-radius:8px;background:rgba(255,255,255,.88);font-size:24px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.gauge .read small{display:block;color:var(--sub);font-size:12px}
+.hero-card .gauge .read b{font-size:20px}
 .neg-grid{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px;align-items:center}
 .neg-say{font-size:22px;font-weight:800;line-height:1.4;letter-spacing:-.02em;margin:0 0 4px}
 .neg-say em{font-style:normal;color:var(--blue)}
